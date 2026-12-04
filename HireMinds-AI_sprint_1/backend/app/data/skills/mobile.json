@@ -1,0 +1,465 @@
+[
+  {
+    "name": "Android Development",
+    "category": "Mobile Development",
+    "aliases": [
+      "android development",
+      "android",
+      "android app development",
+      "android sdk",
+      "android apps",
+      "android native",
+      "aosp",
+      "android jetpack"
+    ]
+  },
+  {
+    "name": "iOS Development",
+    "category": "Mobile Development",
+    "aliases": [
+      "ios development",
+      "ios",
+      "ios app development",
+      "iphone development",
+      "ios sdk",
+      "cocoa touch",
+      "apple development",
+      "ios apps"
+    ]
+  },
+  {
+    "name": "React Native",
+    "category": "Mobile Development",
+    "aliases": [
+      "react native",
+      "react-native",
+      "reactnative",
+      "rn",
+      "expo",
+      "expo go",
+      "react native cli"
+    ],
+    "ambiguous_aliases": [
+      "rn"
+    ]
+  },
+  {
+    "name": "Flutter",
+    "category": "Mobile Development",
+    "aliases": [
+      "flutter",
+      "flutter sdk",
+      "flutter bloc",
+      "bloc pattern",
+      "riverpod",
+      "getx",
+      "provider flutter"
+    ]
+  },
+  {
+    "name": "SwiftUI",
+    "category": "Mobile Development",
+    "aliases": [
+      "swiftui",
+      "swift ui",
+      "combine framework",
+      "swift concurrency",
+      "async/await swift",
+      "swiftdata"
+    ]
+  },
+  {
+    "name": "Jetpack Compose",
+    "category": "Mobile Development",
+    "aliases": [
+      "jetpack compose",
+      "compose multiplatform",
+      "android compose",
+      "material 3",
+      "android architecture components",
+      "viewmodel",
+      "livedata",
+      "android mvvm"
+    ]
+  },
+  {
+    "name": "UIKit",
+    "category": "Mobile Development",
+    "aliases": [
+      "uikit",
+      "ui kit",
+      "storyboards",
+      "auto layout",
+      "autolayout",
+      "core animation",
+      "core graphics",
+      "interface builder",
+      "xib",
+      "cocoa",
+      "appkit",
+      "macos development"
+    ]
+  },
+  {
+    "name": "Xamarin",
+    "category": "Mobile Development",
+    "aliases": [
+      "xamarin",
+      "xamarin forms",
+      "xamarin.forms",
+      ".net maui",
+      "maui",
+      "net maui",
+      "uno platform",
+      "avalonia"
+    ]
+  },
+  {
+    "name": "Ionic",
+    "category": "Mobile Development",
+    "aliases": [
+      "ionic",
+      "ionic framework",
+      "capacitor",
+      "capacitorjs",
+      "cordova",
+      "apache cordova",
+      "phonegap",
+      "nativescript",
+      "hybrid mobile apps",
+      "hybrid apps"
+    ]
+  },
+  {
+    "name": "Kotlin Multiplatform",
+    "category": "Mobile Development",
+    "aliases": [
+      "kotlin multiplatform",
+      "kmp",
+      "kmm",
+      "kotlin multiplatform mobile",
+      "cross-platform development",
+      "cross platform development",
+      "cross-platform mobile",
+      "cross platform mobile apps"
+    ],
+    "ambiguous_aliases": [
+      "kmp"
+    ]
+  },
+  {
+    "name": "Android Studio",
+    "category": "Mobile Development",
+    "aliases": [
+      "android studio",
+      "gradle android",
+      "adb",
+      "android emulator",
+      "android debug bridge",
+      "logcat",
+      "proguard",
+      "r8"
+    ]
+  },
+  {
+    "name": "Xcode",
+    "category": "Mobile Development",
+    "aliases": [
+      "xcode",
+      "ios simulator",
+      "instruments",
+      "cocoapods",
+      "swift package manager",
+      "spm",
+      "carthage",
+      "xcodebuild",
+      "fastlane"
+    ]
+  },
+  {
+    "name": "Firebase Cloud Messaging",
+    "category": "Mobile Development",
+    "aliases": [
+      "firebase cloud messaging",
+      "fcm",
+      "push notifications",
+      "push notification",
+      "apns",
+      "apple push notification service",
+      "onesignal",
+      "notifee",
+      "remote notifications"
+    ]
+  },
+  {
+    "name": "Core Data",
+    "category": "Mobile Development",
+    "aliases": [
+      "core data",
+      "coredata",
+      "realm",
+      "realm database",
+      "room database",
+      "room persistence",
+      "sqldelight",
+      "greendao",
+      "watermelondb",
+      "local storage mobile",
+      "mobile data persistence",
+      "userdefaults"
+    ]
+  },
+  {
+    "name": "Retrofit",
+    "category": "Mobile Development",
+    "aliases": [
+      "retrofit",
+      "okhttp",
+      "alamofire",
+      "urlsession",
+      "dio",
+      "volley",
+      "ktor client",
+      "moshi",
+      "gson"
+    ]
+  },
+  {
+    "name": "Dagger Hilt",
+    "category": "Mobile Development",
+    "aliases": [
+      "dagger",
+      "dagger 2",
+      "hilt",
+      "dagger hilt",
+      "koin",
+      "dependency injection android",
+      "swinject",
+      "kodein"
+    ],
+    "ambiguous_aliases": [
+      "dagger",
+      "hilt",
+      "koin"
+    ]
+  },
+  {
+    "name": "Mobile App Development",
+    "category": "Mobile Development",
+    "aliases": [
+      "mobile app development",
+      "mobile development",
+      "mobile applications",
+      "mobile apps",
+      "mobile application development",
+      "app development",
+      "mobile engineering",
+      "native mobile development",
+      "mobile sdk"
+    ]
+  },
+  {
+    "name": "App Store Deployment",
+    "category": "Mobile Development",
+    "aliases": [
+      "app store deployment",
+      "app store connect",
+      "app store submission",
+      "testflight",
+      "app store optimization",
+      "aso",
+      "app store",
+      "ios provisioning",
+      "code signing",
+      "release management mobile",
+      "mobile ci/cd",
+      "bitrise",
+      "app center",
+      "codemagic"
+    ],
+    "ambiguous_aliases": [
+      "aso"
+    ]
+  },
+  {
+    "name": "Google Play Console",
+    "category": "Mobile Development",
+    "aliases": [
+      "google play console",
+      "google play",
+      "play store",
+      "play store deployment",
+      "play console",
+      "android app bundle",
+      "aab",
+      "apk",
+      "firebase app distribution",
+      "google play services"
+    ]
+  },
+  {
+    "name": "Mobile UI/UX",
+    "category": "Mobile Development",
+    "aliases": [
+      "mobile ui/ux",
+      "mobile ui",
+      "mobile ux",
+      "human interface guidelines",
+      "hig",
+      "material design guidelines",
+      "mobile design",
+      "adaptive layouts",
+      "touch interactions",
+      "mobile accessibility"
+    ],
+    "ambiguous_aliases": [
+      "hig"
+    ]
+  },
+  {
+    "name": "Unity",
+    "category": "Mobile Development",
+    "aliases": [
+      "unity",
+      "unity3d",
+      "unity 3d",
+      "unity engine",
+      "unity game development",
+      "c# unity",
+      "unity ar"
+    ],
+    "ambiguous_aliases": [
+      "unity"
+    ]
+  },
+  {
+    "name": "Unreal Engine",
+    "category": "Mobile Development",
+    "aliases": [
+      "unreal engine",
+      "unreal",
+      "unreal engine 5",
+      "ue5",
+      "ue4",
+      "godot",
+      "godot engine",
+      "cocos2d",
+      "libgdx",
+      "pygame",
+      "phaser"
+    ],
+    "ambiguous_aliases": [
+      "unreal",
+      "godot"
+    ]
+  },
+  {
+    "name": "Game Development",
+    "category": "Mobile Development",
+    "aliases": [
+      "game development",
+      "game dev",
+      "game programming",
+      "game design",
+      "gameplay programming",
+      "game engines",
+      "game physics",
+      "opengl",
+      "vulkan",
+      "directx",
+      "shaders",
+      "glsl",
+      "hlsl",
+      "metal api"
+    ]
+  },
+  {
+    "name": "AR/VR Development",
+    "category": "Mobile Development",
+    "aliases": [
+      "ar/vr",
+      "augmented reality",
+      "virtual reality",
+      "arkit",
+      "arcore",
+      "webxr",
+      "openxr",
+      "oculus",
+      "meta quest",
+      "xr development",
+      "mixed reality",
+      "hololens",
+      "vuforia",
+      "visionos"
+    ]
+  },
+  {
+    "name": "Wearable & IoT Apps",
+    "category": "Mobile Development",
+    "aliases": [
+      "wearos",
+      "wear os",
+      "watchos",
+      "apple watch",
+      "android wear",
+      "wearable development",
+      "bluetooth low energy",
+      "ble",
+      "core bluetooth",
+      "android auto",
+      "carplay",
+      "tvos",
+      "android tv"
+    ],
+    "ambiguous_aliases": [
+      "ble"
+    ]
+  },
+  {
+    "name": "Mobile Performance Optimization",
+    "category": "Mobile Development",
+    "aliases": [
+      "mobile performance",
+      "app performance",
+      "memory management ios",
+      "arc",
+      "mobile profiling",
+      "leak canary",
+      "battery optimization",
+      "offline-first",
+      "offline first",
+      "app startup time",
+      "crash reporting",
+      "crashlytics",
+      "firebase crashlytics"
+    ],
+    "ambiguous_aliases": [
+      "arc"
+    ]
+  },
+  {
+    "name": "Mobile Authentication & Payments",
+    "category": "Mobile Development",
+    "aliases": [
+      "biometric authentication",
+      "face id",
+      "touch id",
+      "google sign-in",
+      "sign in with apple",
+      "in-app purchases",
+      "in-app purchase",
+      "iap",
+      "storekit",
+      "google pay",
+      "apple pay",
+      "razorpay mobile",
+      "stripe mobile",
+      "deep linking",
+      "universal links",
+      "app links"
+    ],
+    "ambiguous_aliases": [
+      "iap"
+    ]
+  }
+]

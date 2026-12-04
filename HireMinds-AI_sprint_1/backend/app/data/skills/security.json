@@ -1,0 +1,997 @@
+[
+  {
+    "name": "Cybersecurity",
+    "category": "Security",
+    "aliases": [
+      "cybersecurity",
+      "cyber security",
+      "information security",
+      "infosec",
+      "it security",
+      "security engineering",
+      "security operations",
+      "cyber defense",
+      "cybersecurity analyst",
+      "security analyst"
+    ]
+  },
+  {
+    "name": "OWASP",
+    "category": "Security",
+    "aliases": [
+      "owasp",
+      "owasp top 10",
+      "owasp top ten",
+      "owasp asvs",
+      "web application security",
+      "xss",
+      "cross-site scripting",
+      "csrf",
+      "sql injection",
+      "sqli",
+      "ssrf",
+      "clickjacking",
+      "web vulnerabilities"
+    ]
+  },
+  {
+    "name": "Penetration Testing",
+    "category": "Security",
+    "aliases": [
+      "penetration testing",
+      "pen testing",
+      "pentesting",
+      "pentest",
+      "pen test",
+      "red teaming",
+      "red team",
+      "offensive security",
+      "oscp",
+      "web app pentesting",
+      "network pentesting",
+      "purple team",
+      "bug bounty"
+    ]
+  },
+  {
+    "name": "Ethical Hacking",
+    "category": "Security",
+    "aliases": [
+      "ethical hacking",
+      "ceh",
+      "certified ethical hacker",
+      "hacking",
+      "exploit development",
+      "ctf",
+      "capture the flag",
+      "hack the box",
+      "tryhackme",
+      "privilege escalation",
+      "reverse engineering",
+      "binary exploitation"
+    ],
+    "ambiguous_aliases": [
+      "ctf"
+    ]
+  },
+  {
+    "name": "Vulnerability Assessment",
+    "category": "Security",
+    "aliases": [
+      "vulnerability assessment",
+      "vulnerability management",
+      "vulnerability scanning",
+      "nessus",
+      "qualys",
+      "openvas",
+      "rapid7",
+      "nexpose",
+      "cve",
+      "cvss",
+      "patch management",
+      "vulnerability analysis"
+    ]
+  },
+  {
+    "name": "OAuth 2.0",
+    "category": "Security",
+    "aliases": [
+      "oauth",
+      "oauth 2.0",
+      "oauth2",
+      "oauth 2",
+      "openid connect",
+      "oidc",
+      "authorization code flow",
+      "pkce",
+      "oauth flows",
+      "authentication and authorization",
+      "authn and authz"
+    ]
+  },
+  {
+    "name": "JWT",
+    "category": "Security",
+    "aliases": [
+      "jwt",
+      "json web tokens",
+      "json web token",
+      "jwt authentication",
+      "token-based authentication",
+      "bearer tokens",
+      "refresh tokens",
+      "session management",
+      "cookies security",
+      "session authentication"
+    ]
+  },
+  {
+    "name": "Single Sign-On",
+    "category": "Security",
+    "aliases": [
+      "single sign-on",
+      "single sign on",
+      "sso",
+      "saml",
+      "saml 2.0",
+      "ws-federation",
+      "federated identity",
+      "identity federation",
+      "ldap",
+      "kerberos",
+      "ntlm",
+      "radius"
+    ]
+  },
+  {
+    "name": "Identity and Access Management",
+    "category": "Security",
+    "aliases": [
+      "identity and access management",
+      "iam",
+      "identity management",
+      "access management",
+      "privileged access management",
+      "pam",
+      "cyberark",
+      "sailpoint",
+      "identity governance",
+      "least privilege",
+      "iga"
+    ],
+    "ambiguous_aliases": [
+      "pam"
+    ]
+  },
+  {
+    "name": "Okta",
+    "category": "Security",
+    "aliases": [
+      "okta",
+      "auth0",
+      "keycloak",
+      "ping identity",
+      "pingfederate",
+      "forgerock",
+      "aws cognito security",
+      "firebase authentication",
+      "clerk auth",
+      "supertokens",
+      "passport.js",
+      "passportjs",
+      "nextauth",
+      "next-auth"
+    ]
+  },
+  {
+    "name": "Active Directory",
+    "category": "Security",
+    "aliases": [
+      "active directory",
+      "ad ds",
+      "adfs",
+      "azure ad security",
+      "microsoft entra",
+      "domain controller",
+      "group policy objects",
+      "gpo",
+      "ldap directory",
+      "windows security"
+    ],
+    "ambiguous_aliases": [
+      "gpo"
+    ]
+  },
+  {
+    "name": "Role-Based Access Control",
+    "category": "Security",
+    "aliases": [
+      "role-based access control",
+      "rbac",
+      "role based access control",
+      "abac",
+      "attribute-based access control",
+      "access control",
+      "access control lists",
+      "acl",
+      "permissions management",
+      "authorization models",
+      "access policies",
+      "opa",
+      "open policy agent",
+      "casbin"
+    ],
+    "ambiguous_aliases": [
+      "acl"
+    ]
+  },
+  {
+    "name": "Multi-Factor Authentication",
+    "category": "Security",
+    "aliases": [
+      "multi-factor authentication",
+      "mfa",
+      "2fa",
+      "two-factor authentication",
+      "two factor authentication",
+      "totp",
+      "webauthn",
+      "fido2",
+      "passkeys",
+      "passwordless authentication",
+      "biometric security",
+      "otp authentication"
+    ]
+  },
+  {
+    "name": "Cryptography",
+    "category": "Security",
+    "aliases": [
+      "cryptography",
+      "encryption",
+      "aes",
+      "rsa",
+      "hashing",
+      "sha-256",
+      "bcrypt",
+      "argon2",
+      "scrypt",
+      "pbkdf2",
+      "digital signatures",
+      "elliptic curve cryptography",
+      "ecc",
+      "end-to-end encryption",
+      "e2ee",
+      "public key cryptography",
+      "symmetric encryption",
+      "asymmetric encryption",
+      "data encryption",
+      "encryption at rest",
+      "kms",
+      "aws kms",
+      "hsm",
+      "hardware security modules"
+    ],
+    "ambiguous_aliases": [
+      "ecc",
+      "hsm"
+    ]
+  },
+  {
+    "name": "SSL/TLS",
+    "category": "Security",
+    "aliases": [
+      "ssl/tls",
+      "ssl",
+      "tls",
+      "https",
+      "ssl certificates",
+      "tls certificates",
+      "x.509",
+      "certificate management",
+      "lets encrypt",
+      "let's encrypt",
+      "mtls",
+      "mutual tls",
+      "openssl",
+      "certbot",
+      "pki",
+      "public key infrastructure",
+      "certificate authority"
+    ]
+  },
+  {
+    "name": "Network Security",
+    "category": "Security",
+    "aliases": [
+      "network security",
+      "firewalls",
+      "firewall",
+      "iptables",
+      "palo alto",
+      "palo alto networks",
+      "fortinet",
+      "fortigate",
+      "checkpoint firewall",
+      "pfsense",
+      "waf",
+      "web application firewall",
+      "modsecurity",
+      "ddos protection",
+      "ddos mitigation",
+      "network segmentation",
+      "nac",
+      "vpn",
+      "ipsec",
+      "openvpn",
+      "wireguard",
+      "network hardening"
+    ],
+    "ambiguous_aliases": [
+      "nac"
+    ]
+  },
+  {
+    "name": "Intrusion Detection",
+    "category": "Security",
+    "aliases": [
+      "intrusion detection",
+      "ids",
+      "ips",
+      "ids/ips",
+      "intrusion prevention",
+      "snort",
+      "suricata",
+      "zeek",
+      "bro ids",
+      "network monitoring security",
+      "edr",
+      "endpoint detection and response",
+      "crowdstrike",
+      "carbon black",
+      "sentinelone",
+      "microsoft defender",
+      "xdr",
+      "antivirus"
+    ],
+    "ambiguous_aliases": [
+      "ids",
+      "ips"
+    ]
+  },
+  {
+    "name": "SIEM",
+    "category": "Security",
+    "aliases": [
+      "siem",
+      "qradar",
+      "ibm qradar",
+      "arcsight",
+      "microsoft sentinel",
+      "azure sentinel",
+      "elastic siem",
+      "wazuh",
+      "log analysis security",
+      "security monitoring",
+      "threat hunting",
+      "threat detection",
+      "security analytics",
+      "splunk es"
+    ]
+  },
+  {
+    "name": "Security Operations Center",
+    "category": "Security",
+    "aliases": [
+      "security operations center",
+      "soc",
+      "soc analyst",
+      "soc operations",
+      "blue team",
+      "security monitoring operations",
+      "soar",
+      "cortex xsoar",
+      "phantom soar",
+      "security automation",
+      "tier 1 analyst",
+      "alert triage"
+    ],
+    "ambiguous_aliases": [
+      "soc"
+    ]
+  },
+  {
+    "name": "Incident Response",
+    "category": "Security",
+    "aliases": [
+      "incident response",
+      "incident handling",
+      "ir planning",
+      "csirt",
+      "cert",
+      "security incident management",
+      "breach response",
+      "dfir",
+      "forensic investigation",
+      "containment and eradication",
+      "playbooks security",
+      "cyber incident response"
+    ],
+    "ambiguous_aliases": [
+      "cert"
+    ]
+  },
+  {
+    "name": "Threat Modeling",
+    "category": "Security",
+    "aliases": [
+      "threat modeling",
+      "threat modelling",
+      "stride",
+      "stride threat model",
+      "dread",
+      "attack trees",
+      "mitre att&ck",
+      "mitre attack",
+      "att&ck framework",
+      "pasta threat modeling",
+      "cyber kill chain",
+      "threat intelligence",
+      "cti",
+      "attack surface analysis",
+      "security architecture review"
+    ],
+    "ambiguous_aliases": [
+      "stride",
+      "dread"
+    ]
+  },
+  {
+    "name": "Application Security",
+    "category": "Security",
+    "aliases": [
+      "application security",
+      "appsec",
+      "app security",
+      "secure sdlc",
+      "secure development lifecycle",
+      "ssdlc",
+      "security code review",
+      "secure design",
+      "api security",
+      "mobile app security",
+      "owasp mobile",
+      "security champions",
+      "product security"
+    ]
+  },
+  {
+    "name": "DevSecOps",
+    "category": "Security",
+    "aliases": [
+      "devsecops",
+      "dev sec ops",
+      "shift-left security",
+      "shift left security",
+      "security automation pipelines",
+      "supply chain security",
+      "sbom",
+      "software bill of materials",
+      "slsa",
+      "sigstore",
+      "cosign",
+      "security as code",
+      "policy as code"
+    ]
+  },
+  {
+    "name": "Secure Coding",
+    "category": "Security",
+    "aliases": [
+      "secure coding",
+      "secure coding practices",
+      "secure programming",
+      "input validation",
+      "output encoding",
+      "sanitization",
+      "memory safety",
+      "buffer overflow",
+      "cert secure coding",
+      "defensive programming",
+      "secrets management",
+      "secret scanning",
+      "hardcoded secrets",
+      "dependency scanning"
+    ]
+  },
+  {
+    "name": "Static Application Security Testing",
+    "category": "Security",
+    "aliases": [
+      "sast",
+      "static application security testing",
+      "static code analysis security",
+      "checkmarx",
+      "fortify",
+      "veracode",
+      "semgrep",
+      "codeql",
+      "bandit",
+      "brakeman",
+      "findsecbugs",
+      "sonarqube security",
+      "coverity",
+      "gosec"
+    ]
+  },
+  {
+    "name": "Dynamic Application Security Testing",
+    "category": "Security",
+    "aliases": [
+      "dast",
+      "dynamic application security testing",
+      "iast",
+      "rasp",
+      "interactive application security testing",
+      "acunetix",
+      "netsparker",
+      "appscan",
+      "invicti",
+      "arachni",
+      "w3af",
+      "nikto",
+      "sqlmap",
+      "wapiti"
+    ],
+    "ambiguous_aliases": [
+      "rasp"
+    ]
+  },
+  {
+    "name": "Burp Suite",
+    "category": "Security",
+    "aliases": [
+      "burp suite",
+      "burpsuite",
+      "burp pro",
+      "burp scanner",
+      "caido",
+      "fiddler",
+      "charles proxy",
+      "mitmproxy",
+      "proxy tools security"
+    ]
+  },
+  {
+    "name": "Metasploit",
+    "category": "Security",
+    "aliases": [
+      "metasploit",
+      "metasploit framework",
+      "msfconsole",
+      "meterpreter",
+      "cobalt strike",
+      "empire framework",
+      "bloodhound",
+      "mimikatz",
+      "impacket",
+      "hydra",
+      "john the ripper",
+      "hashcat",
+      "responder",
+      "crackmapexec",
+      "aircrack-ng"
+    ],
+    "ambiguous_aliases": [
+      "hydra"
+    ]
+  },
+  {
+    "name": "Nmap",
+    "category": "Security",
+    "aliases": [
+      "nmap",
+      "masscan",
+      "netcat",
+      "nc",
+      "port scanning",
+      "network scanning",
+      "network reconnaissance",
+      "osint",
+      "recon",
+      "shodan",
+      "maltego",
+      "theharvester",
+      "enumeration"
+    ],
+    "ambiguous_aliases": [
+      "nc",
+      "recon"
+    ]
+  },
+  {
+    "name": "Wireshark",
+    "category": "Security",
+    "aliases": [
+      "wireshark",
+      "tcpdump",
+      "packet analysis",
+      "packet capture",
+      "pcap",
+      "network forensics",
+      "tshark",
+      "network traffic analysis",
+      "ntopng"
+    ]
+  },
+  {
+    "name": "Kali Linux",
+    "category": "Security",
+    "aliases": [
+      "kali linux",
+      "kali",
+      "parrot os",
+      "parrot security",
+      "backtrack",
+      "security distributions",
+      "blackarch",
+      "metasploitable",
+      "dvwa",
+      "juice shop",
+      "owasp juice shop"
+    ],
+    "ambiguous_aliases": [
+      "kali"
+    ]
+  },
+  {
+    "name": "Snyk",
+    "category": "Security",
+    "aliases": [
+      "snyk",
+      "dependabot",
+      "renovate",
+      "trivy",
+      "aqua security",
+      "clair",
+      "grype",
+      "syft",
+      "anchore",
+      "twistlock",
+      "prisma cloud",
+      "whitesource",
+      "mend.io",
+      "black duck",
+      "owasp dependency-check",
+      "software composition analysis",
+      "sca",
+      "container scanning",
+      "image scanning"
+    ],
+    "ambiguous_aliases": [
+      "sca",
+      "clair"
+    ]
+  },
+  {
+    "name": "Zero Trust",
+    "category": "Security",
+    "aliases": [
+      "zero trust",
+      "zero trust architecture",
+      "zta",
+      "ztna",
+      "beyondcorp",
+      "microsegmentation",
+      "sase",
+      "casb",
+      "secure access service edge",
+      "zscaler",
+      "defense in depth",
+      "security architecture",
+      "security frameworks"
+    ]
+  },
+  {
+    "name": "Cloud Security",
+    "category": "Security",
+    "aliases": [
+      "cloud security",
+      "aws security",
+      "azure security",
+      "gcp security",
+      "cspm",
+      "cloud security posture management",
+      "cwpp",
+      "cnapp",
+      "guardduty",
+      "aws guardduty",
+      "security hub",
+      "aws waf",
+      "aws shield",
+      "azure defender",
+      "defender for cloud",
+      "security command center",
+      "container security",
+      "kubernetes security",
+      "kube-bench",
+      "falco",
+      "pod security"
+    ]
+  },
+  {
+    "name": "GDPR",
+    "category": "Security",
+    "aliases": [
+      "gdpr",
+      "general data protection regulation",
+      "data privacy",
+      "data protection",
+      "privacy compliance",
+      "ccpa",
+      "dpdp",
+      "dpdp act",
+      "privacy by design",
+      "dpia",
+      "data subject rights",
+      "pii protection",
+      "pii",
+      "data anonymization",
+      "data masking",
+      "data protection officer",
+      "dpo"
+    ],
+    "ambiguous_aliases": [
+      "dpo"
+    ]
+  },
+  {
+    "name": "SOC 2",
+    "category": "Security",
+    "aliases": [
+      "soc 2",
+      "soc2",
+      "soc 2 compliance",
+      "soc 2 type ii",
+      "ssae 16",
+      "iso 27001",
+      "iso27001",
+      "iso 27002",
+      "iso 27017",
+      "iso 22301",
+      "nist",
+      "nist 800-53",
+      "nist csf",
+      "nist cybersecurity framework",
+      "cis benchmarks",
+      "cis controls",
+      "fedramp",
+      "cobit",
+      "itil security",
+      "security certifications"
+    ]
+  },
+  {
+    "name": "HIPAA",
+    "category": "Security",
+    "aliases": [
+      "hipaa",
+      "hipaa compliance",
+      "phi",
+      "hitech",
+      "hitrust",
+      "phi protection",
+      "healthcare compliance",
+      "pci dss",
+      "pci-dss",
+      "pci compliance",
+      "pci",
+      "sox compliance",
+      "sox",
+      "glba",
+      "ferpa",
+      "ferpa compliance"
+    ],
+    "ambiguous_aliases": [
+      "phi",
+      "pci",
+      "sox"
+    ]
+  },
+  {
+    "name": "Malware Analysis",
+    "category": "Security",
+    "aliases": [
+      "malware analysis",
+      "malware reverse engineering",
+      "static malware analysis",
+      "dynamic malware analysis",
+      "ida pro",
+      "ghidra",
+      "x64dbg",
+      "ollydbg",
+      "yara",
+      "yara rules",
+      "virustotal",
+      "sandboxing",
+      "cuckoo sandbox",
+      "any.run",
+      "ransomware analysis",
+      "threat analysis",
+      "sigma rules"
+    ],
+    "ambiguous_aliases": [
+      "ghidra"
+    ]
+  },
+  {
+    "name": "Digital Forensics",
+    "category": "Security",
+    "aliases": [
+      "digital forensics",
+      "computer forensics",
+      "forensic analysis",
+      "memory forensics",
+      "volatility",
+      "autopsy",
+      "encase",
+      "ftk",
+      "ftk imager",
+      "sleuth kit",
+      "disk forensics",
+      "mobile forensics",
+      "evidence handling",
+      "chain of custody",
+      "e-discovery"
+    ],
+    "ambiguous_aliases": [
+      "volatility",
+      "autopsy"
+    ]
+  },
+  {
+    "name": "Security Risk Assessment",
+    "category": "Security",
+    "aliases": [
+      "risk assessment",
+      "security risk assessment",
+      "it risk management",
+      "information risk",
+      "security audit",
+      "security audits",
+      "it audit",
+      "grc",
+      "governance risk and compliance",
+      "risk register",
+      "security policies",
+      "security governance",
+      "third-party risk",
+      "vendor risk assessment",
+      "cissp",
+      "cism",
+      "cisa",
+      "security+",
+      "comptia security+",
+      "ciso"
+    ],
+    "ambiguous_aliases": [
+      "cisa",
+      "cism"
+    ]
+  },
+  {
+    "name": "Endpoint & Mobile Device Security",
+    "category": "Security",
+    "aliases": [
+      "endpoint security",
+      "mdm",
+      "mobile device management",
+      "intune",
+      "jamf",
+      "microsoft intune",
+      "bitlocker",
+      "device hardening",
+      "system hardening",
+      "server hardening",
+      "os hardening",
+      "selinux",
+      "apparmor",
+      "linux hardening",
+      "windows hardening",
+      "baseline configuration",
+      "dlp",
+      "data loss prevention"
+    ],
+    "ambiguous_aliases": [
+      "mdm",
+      "dlp"
+    ]
+  },
+  {
+    "name": "Email & Web Security",
+    "category": "Security",
+    "aliases": [
+      "email security",
+      "phishing",
+      "phishing analysis",
+      "spf dkim dmarc",
+      "dmarc",
+      "dkim",
+      "spf",
+      "secure email gateway",
+      "proofpoint",
+      "mimecast",
+      "web filtering",
+      "proxy servers",
+      "squid proxy",
+      "social engineering",
+      "security awareness training",
+      "anti-phishing"
+    ]
+  },
+  {
+    "name": "Spring Security",
+    "category": "Security",
+    "aliases": [
+      "spring security",
+      "spring security oauth",
+      "shiro",
+      "apache shiro",
+      "devise",
+      "devise ruby",
+      "django auth",
+      "django authentication",
+      "asp.net identity",
+      "identityserver",
+      "duende identityserver",
+      "passport strategies",
+      "helmet.js",
+      "helmet",
+      "cors",
+      "cors configuration",
+      "csp",
+      "content security policy",
+      "hsts",
+      "rate limiting security"
+    ],
+    "ambiguous_aliases": [
+      "helmet",
+      "cors",
+      "csp"
+    ]
+  },
+  {
+    "name": "Blockchain Security",
+    "category": "Security",
+    "aliases": [
+      "blockchain security",
+      "smart contract auditing",
+      "smart contract security",
+      "web3 security",
+      "slither",
+      "mythril",
+      "echidna",
+      "defi security",
+      "blockchain",
+      "web3",
+      "ethereum",
+      "hyperledger",
+      "hyperledger fabric",
+      "cryptocurrency",
+      "bitcoin",
+      "web3.js",
+      "ethers.js",
+      "hardhat",
+      "truffle",
+      "foundry",
+      "nft",
+      "defi",
+      "dapps"
+    ],
+    "ambiguous_aliases": [
+      "foundry",
+      "truffle",
+      "hardhat"
+    ]
+  }
+]

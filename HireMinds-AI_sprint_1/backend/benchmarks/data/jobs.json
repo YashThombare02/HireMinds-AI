@@ -1,0 +1,278 @@
+[
+  {
+    "id": "J01",
+    "title": "Backend Python Developer",
+    "company": "Nimbus Forge Technologies",
+    "description": "Nimbus Forge Technologies is hiring a Backend Python Developer. Our payments platform team is growing and needs a backend engineer who enjoys building reliable services. You will design and ship REST endpoints, own database schemas and keep services observable and fast. You will review pull requests, write tests and pair with frontend colleagues on API contracts. Requirements: at least 3 years of relevant experience and hands-on skills in Python, FastAPI, PostgreSQL, Docker, REST API. Experience with Redis, Amazon Web Services (AWS) is a plus. We offer a hybrid schedule, a learning budget and a calm, well-documented codebase. We work in a small, friendly team, join planning discussions together and share what we learn through short write-ups. Please apply with a current resume and links to relevant work.",
+    "required_skills": [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "Docker",
+      "REST API"
+    ],
+    "preferred_skills": [
+      "Redis",
+      "Amazon Web Services (AWS)"
+    ],
+    "min_experience_years": 3
+  },
+  {
+    "id": "J02",
+    "title": "Frontend React Developer",
+    "company": "Lumen Pixel Labs",
+    "description": "Lumen Pixel Labs is hiring a Frontend React Developer. Lumen Pixel Labs builds analytics dashboards used by retail teams every day. You will turn designs into fast, polished interfaces, build reusable components and keep the application state predictable. You will work closely with designers and backend engineers to shape the user experience. Requirements: at least 2 years of relevant experience and hands-on skills in JavaScript, React, HTML, CSS, TypeScript. Experience with Redux, Jest is a plus. Our team values clean code, small pull requests and honest retrospectives. We work in a small, friendly team, join planning discussions together and share what we learn through short write-ups. Please apply with a current resume and links to relevant work.",
+    "required_skills": [
+      "JavaScript",
+      "React",
+      "HTML",
+      "CSS",
+      "TypeScript"
+    ],
+    "preferred_skills": [
+      "Redux",
+      "Jest"
+    ],
+    "min_experience_years": 2
+  },
+  {
+    "id": "J03",
+    "title": "Full Stack JavaScript Developer",
+    "company": "Brightwave Systems",
+    "description": "Brightwave Systems is hiring a Full Stack JavaScript Developer. Brightwave Systems is a product studio shipping web applications for logistics and education clients. You will build features end to end, from the React interface to Node.js services and MongoDB collections. You will estimate work, ship weekly and help keep the pipeline healthy. Requirements: at least 3 years of relevant experience and hands-on skills in JavaScript, Node.js, React, MongoDB, REST API, Git. Experience with TypeScript, Docker is a plus. You will join a small team where ownership is expected and mentoring is encouraged. We work in a small, friendly team, join planning discussions together and share what we learn through short write-ups. Please apply with a current resume and links to relevant work.",
+    "required_skills": [
+      "JavaScript",
+      "Node.js",
+      "React",
+      "MongoDB",
+      "REST API",
+      "Git"
+    ],
+    "preferred_skills": [
+      "TypeScript",
+      "Docker"
+    ],
+    "min_experience_years": 3
+  },
+  {
+    "id": "J04",
+    "title": "Data Engineer",
+    "company": "Quarry Data Works",
+    "description": "Quarry Data Works is hiring a Data Engineer. Quarry Data Works helps utilities and insurers make sense of high volume operational data. You will build and monitor batch and streaming pipelines, model warehouse tables and make sure downstream analysts can trust the numbers. You will tune slow jobs and document lineage for every dataset you publish. Requirements: at least 3 years of relevant experience and hands-on skills in Python, SQL, Apache Spark, Apache Airflow, ETL. Experience with Kafka, Amazon Web Services (AWS), Snowflake is a plus. Expect real data volumes, thoughtful on-call rotations and room to propose better tooling. We work in a small, friendly team, join planning discussions together and share what we learn through short write-ups. Please apply with a current resume and links to relevant work.",
+    "required_skills": [
+      "Python",
+      "SQL",
+      "Apache Spark",
+      "Apache Airflow",
+      "ETL"
+    ],
+    "preferred_skills": [
+      "Kafka",
+      "Amazon Web Services (AWS)",
+      "Snowflake"
+    ],
+    "min_experience_years": 3
+  },
+  {
+    "id": "J05",
+    "title": "Machine Learning Engineer",
+    "company": "Helix Cognition",
+    "description": "Helix Cognition is hiring a Machine Learning Engineer. Helix Cognition develops forecasting and ranking models for e-commerce partners. You will take models from notebooks to production, build training pipelines, evaluate experiments and monitor drift. You will work with data scientists to turn research into maintainable services. Requirements: at least 3 years of relevant experience and hands-on skills in Python, Machine Learning, PyTorch, scikit-learn, SQL, Docker. Experience with MLflow, Kubernetes is a plus. We care about reproducibility, honest metrics and sensible model sizes. We work in a small, friendly team, join planning discussions together and share what we learn through short write-ups. Please apply with a current resume and links to relevant work.",
+    "required_skills": [
+      "Python",
+      "Machine Learning",
+      "PyTorch",
+      "scikit-learn",
+      "SQL",
+      "Docker"
+    ],
+    "preferred_skills": [
+      "MLflow",
+      "Kubernetes"
+    ],
+    "min_experience_years": 3
+  },
+  {
+    "id": "J06",
+    "title": "DevOps Engineer (SRE)",
+    "company": "Ironleaf Cloud Services",
+    "description": "Ironleaf Cloud Services is hiring a DevOps Engineer (SRE). Ironleaf Cloud Services runs infrastructure for fintech customers who expect high availability. You will automate provisioning, improve deployment pipelines, define service level objectives and lead incident reviews. You will harden clusters and reduce toil through better tooling and runbooks. Requirements: at least 4 years of relevant experience and hands-on skills in Linux, Docker, Kubernetes, Terraform, CI/CD, Amazon Web Services (AWS). Experience with Prometheus, Grafana, Python is a plus. This is a hands-on role with a supportive on-call culture and a clear career path. We work in a small, friendly team, join planning discussions together and share what we learn through short write-ups. Please apply with a current resume and links to relevant work.",
+    "required_skills": [
+      "Linux",
+      "Docker",
+      "Kubernetes",
+      "Terraform",
+      "CI/CD",
+      "Amazon Web Services (AWS)"
+    ],
+    "preferred_skills": [
+      "Prometheus",
+      "Grafana",
+      "Python"
+    ],
+    "min_experience_years": 4
+  },
+  {
+    "id": "J07",
+    "title": "Android Developer",
+    "company": "Tangerine Apps",
+    "description": "Tangerine Apps is hiring a Android Developer. Tangerine Apps makes consumer finance and travel apps with millions of installs. You will build new screens, improve app startup time and fix crashes found through analytics. You will follow modern Android architecture, write tests and collaborate with designers on smooth interactions. Requirements: at least 2 years of relevant experience and hands-on skills in Kotlin, Android, Jetpack Compose, REST API, Git. Experience with Firebase, Java is a plus. We ship every two weeks and treat app quality as everyone's job. We work in a small, friendly team, join planning discussions together and share what we learn through short write-ups. Please apply with a current resume and links to relevant work.",
+    "required_skills": [
+      "Kotlin",
+      "Android",
+      "Jetpack Compose",
+      "REST API",
+      "Git"
+    ],
+    "preferred_skills": [
+      "Firebase",
+      "Java"
+    ],
+    "min_experience_years": 2
+  },
+  {
+    "id": "J08",
+    "title": "QA Automation Engineer",
+    "company": "Verity Test Labs",
+    "description": "Verity Test Labs is hiring a QA Automation Engineer. Verity Test Labs provides quality engineering for web and API products across several industries. You will design automated suites, keep them stable in the pipeline, triage failures and report defects clearly. You will also advise developers on testability and help define release criteria. Requirements: at least 2 years of relevant experience and hands-on skills in Selenium, Python, Test Automation, CI/CD, Git, Jira. Experience with Pytest, API Testing is a plus. We reward curiosity, careful thinking and clear written communication. We work in a small, friendly team, join planning discussions together and share what we learn through short write-ups. Please apply with a current resume and links to relevant work.",
+    "required_skills": [
+      "Selenium",
+      "Python",
+      "Test Automation",
+      "CI/CD",
+      "Git",
+      "Jira"
+    ],
+    "preferred_skills": [
+      "Pytest",
+      "API Testing"
+    ],
+    "min_experience_years": 2
+  },
+  {
+    "id": "J09",
+    "title": "Data Analyst",
+    "company": "Sundial Analytics",
+    "description": "Sundial Analytics is hiring a Data Analyst. Sundial Analytics supports marketing and operations teams with reporting and insight. You will pull data with queries, clean it, build dashboards and present findings to non-technical stakeholders. You will help define metrics and spot trends before they become problems. Requirements: at least 1 years of relevant experience and hands-on skills in SQL, Excel, Tableau, Python, Statistics. Experience with Power BI is a plus. This is a good role for someone who likes asking why and explaining the answer simply. We work in a small, friendly team, join planning discussions together and share what we learn through short write-ups. Please apply with a current resume and links to relevant work.",
+    "required_skills": [
+      "SQL",
+      "Excel",
+      "Tableau",
+      "Python",
+      "Statistics"
+    ],
+    "preferred_skills": [
+      "Power BI"
+    ],
+    "min_experience_years": 1
+  },
+  {
+    "id": "J10",
+    "title": "Java Spring Backend Developer",
+    "company": "Granite Ledger Technologies",
+    "description": "Granite Ledger Technologies is hiring a Java Spring Backend Developer. Granite Ledger Technologies builds core banking components used by regional lenders. You will develop and maintain services, design database access layers, write thorough tests and support production releases. You will take part in design discussions and help retire legacy modules. Requirements: at least 4 years of relevant experience and hands-on skills in Java, Spring Boot, MySQL, REST API, Hibernate, Git. Experience with Kafka, Docker, Microservices is a plus. We offer stable projects, structured mentoring and a strong engineering culture. We work in a small, friendly team, join planning discussions together and share what we learn through short write-ups. Please apply with a current resume and links to relevant work.",
+    "required_skills": [
+      "Java",
+      "Spring Boot",
+      "MySQL",
+      "REST API",
+      "Hibernate",
+      "Git"
+    ],
+    "preferred_skills": [
+      "Kafka",
+      "Docker",
+      "Microservices"
+    ],
+    "min_experience_years": 4
+  },
+  {
+    "id": "J11",
+    "title": "Cloud Solutions Architect",
+    "company": "Cirrus Harbor Consulting",
+    "description": "Cirrus Harbor Consulting is hiring a Cloud Solutions Architect. Cirrus Harbor Consulting designs cloud platforms for enterprises moving off data centres. You will lead architecture workshops, produce reference designs, review cost and security trade-offs and guide delivery teams through migrations. You will present options clearly to technical and executive audiences. Requirements: at least 6 years of relevant experience and hands-on skills in Amazon Web Services (AWS), Terraform, Kubernetes, Microservices, Cloud Architecture. Experience with Python, Docker is a plus. Expect varied client work, travel a few times a year and room to specialise. We work in a small, friendly team, join planning discussions together and share what we learn through short write-ups. Please apply with a current resume and links to relevant work.",
+    "required_skills": [
+      "Amazon Web Services (AWS)",
+      "Terraform",
+      "Kubernetes",
+      "Microservices",
+      "Cloud Architecture"
+    ],
+    "preferred_skills": [
+      "Python",
+      "Docker"
+    ],
+    "min_experience_years": 6
+  },
+  {
+    "id": "J12",
+    "title": "Security Analyst",
+    "company": "Bastion Grid Security",
+    "description": "Bastion Grid Security is hiring a Security Analyst. Bastion Grid Security runs a managed detection service for mid-sized companies. You will monitor alerts, investigate suspicious activity, run scans and write clear incident reports. You will tune detection rules and recommend fixes to customer engineering teams. Requirements: at least 2 years of relevant experience and hands-on skills in SIEM, Incident Response, Network Security, Linux, Vulnerability Assessment. Experience with Python, Splunk is a plus. We run a shared analyst rota, fund certifications and encourage knowledge sharing. We work in a small, friendly team, join planning discussions together and share what we learn through short write-ups. Please apply with a current resume and links to relevant work.",
+    "required_skills": [
+      "SIEM",
+      "Incident Response",
+      "Network Security",
+      "Linux",
+      "Vulnerability Assessment"
+    ],
+    "preferred_skills": [
+      "Python",
+      "Splunk"
+    ],
+    "min_experience_years": 2
+  },
+  {
+    "id": "J13",
+    "title": "Technical Project Manager",
+    "company": "Compass Product Co",
+    "description": "Compass Product Co is hiring a Technical Project Manager. Compass Product Co ships software for field service teams and needs a delivery-minded product manager. You will own the roadmap, run planning ceremonies, clarify requirements with engineers and track progress in the backlog. You will use data to prioritise and keep stakeholders informed without surprises. Requirements: at least 4 years of relevant experience and hands-on skills in Agile, Scrum, Jira, Product Management, SQL. Experience with Confluence is a plus. You will report to the head of product and work with three cross-functional squads. We work in a small, friendly team, join planning discussions together and share what we learn through short write-ups. Please apply with a current resume and links to relevant work.",
+    "required_skills": [
+      "Agile",
+      "Scrum",
+      "Jira",
+      "Product Management",
+      "SQL"
+    ],
+    "preferred_skills": [
+      "Confluence"
+    ],
+    "min_experience_years": 4
+  },
+  {
+    "id": "J14",
+    "title": "UI/UX Designer",
+    "company": "Pebble Studio",
+    "description": "Pebble Studio is hiring a UI/UX Designer. Pebble Studio designs mobile and web products for health and education start-ups. You will run discovery interviews, map flows, create wireframes and polished interfaces and hand off specifications to developers. You will test ideas early and refine them with real feedback. Requirements: at least 2 years of relevant experience and hands-on skills in Figma, Wireframing, Prototyping, User Research, Design Systems. Experience with Adobe XD, HTML, CSS is a plus. Our studio is collaborative, critique is friendly and your portfolio will grow quickly. We work in a small, friendly team, join planning discussions together and share what we learn through short write-ups. Please apply with a current resume and links to relevant work.",
+    "required_skills": [
+      "Figma",
+      "Wireframing",
+      "Prototyping",
+      "User Research",
+      "Design Systems"
+    ],
+    "preferred_skills": [
+      "Adobe XD",
+      "HTML",
+      "CSS"
+    ],
+    "min_experience_years": 2
+  },
+  {
+    "id": "J15",
+    "title": "SAP Finance Consultant",
+    "company": "Meridian ERP Partners",
+    "description": "Meridian ERP Partners is hiring a SAP Finance Consultant. Meridian ERP Partners implements and supports SAP landscapes for manufacturing and retail clients. You will gather finance requirements, configure modules, write enhancements, run testing cycles and train end users. You will also support month-end close and resolve tickets within agreed service levels. Requirements: at least 3 years of relevant experience and hands-on skills in SAP, SAP FICO, ABAP, SAP S/4HANA, SQL. Experience with SAP MM is a plus. Travel is limited, certifications are sponsored and clients are long term. We work in a small, friendly team, join planning discussions together and share what we learn through short write-ups. Please apply with a current resume and links to relevant work.",
+    "required_skills": [
+      "SAP",
+      "SAP FICO",
+      "ABAP",
+      "SAP S/4HANA",
+      "SQL"
+    ],
+    "preferred_skills": [
+      "SAP MM"
+    ],
+    "min_experience_years": 3
+  }
+]

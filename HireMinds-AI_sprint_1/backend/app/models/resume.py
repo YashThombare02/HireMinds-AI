@@ -33,6 +33,12 @@ class Resume(Base):
     extracted_experience: Mapped[Dict[str, Any]] = mapped_column(JSON, default=dict, nullable=False)
     extracted_projects: Mapped[List[Dict[str, Any]]] = mapped_column(JSON, default=list, nullable=False)
 
+    # Structured parse (V4): dated experience entries, education, projects with tech
+    # stack, certifications. Nullable: resumes uploaded before V4 have none.
+    parsed_resume: Mapped[Optional[Dict[str, Any]]] = mapped_column(JSON, nullable=True)
+    total_experience_months: Mapped[Optional[int]] = mapped_column(Integer, nullable=True)
+    parser_version: Mapped[Optional[str]] = mapped_column(String(20), nullable=True)
+
     # Candidate review & corrections
     candidate_corrected_data: Mapped[Optional[Dict[str, Any]]] = mapped_column(JSON, nullable=True)
     is_reviewed_by_candidate: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)

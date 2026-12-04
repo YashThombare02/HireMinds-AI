@@ -42,6 +42,8 @@ from typing import Optional
 
 import numpy as np
 
+from app.services.embedding_cache import shared_cache
+
 logger = logging.getLogger(__name__)
 
 # ------------------------------------------------------------------ #
@@ -102,11 +104,15 @@ def compute_semantic_similarity_optional(
 
         # Encode both texts. convert_to_numpy=True returns numpy arrays.
         # show_progress_bar=False keeps logs clean in API context.
-        embeddings = model.encode(
+        # Cached by text hash: ranking N applicants for one job encodes the job once.
+        embeddings = shared_cache.embed(
             [text_a, text_b],
-            convert_to_numpy=True,
-            show_progress_bar=False,
-            normalize_embeddings=True,   # L2-normalise → dot product == cosine sim
+            lambda missing: model.encode(
+                missing,
+                convert_to_numpy=True,
+                show_progress_bar=False,
+                normalize_embeddings=True,   # L2-normalise → dot product == cosine sim
+            ),
         )
 
         # After L2 normalisation, cosine similarity = dot product

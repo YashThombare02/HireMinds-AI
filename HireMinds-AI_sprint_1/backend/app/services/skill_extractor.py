@@ -115,6 +115,25 @@ ALIAS_TO_CANONICAL = build_alias_to_canonical_map()
 
 def extract_skills_from_text(text: str) -> List[str]:
     """
+    Public entry point. Uses the taxonomy-driven extractor when
+    NEW_SKILL_EXTRACTOR_ENABLED is on, otherwise the legacy dictionary matcher.
+    """
+    from app.core.config import settings
+
+    if settings.NEW_SKILL_EXTRACTOR_ENABLED:
+        try:
+            from app.services.skill_extractor_v2 import extract_skills
+
+            return extract_skills(text)
+        except Exception:  # noqa: BLE001 - an upload must never fail because the new extractor did
+            import logging
+
+            logging.getLogger(__name__).exception("New skill extractor failed; using the legacy one")
+    return extract_skills_legacy(text)
+
+
+def extract_skills_legacy(text: str) -> List[str]:
+    """
     Extract technical skills from text using boundary-safe matching and alias normalization.
     Preserves unique skills in order of discovery.
     """

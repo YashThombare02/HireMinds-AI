@@ -1,0 +1,583 @@
+[
+  {
+    "name": "Python",
+    "category": "Programming Languages",
+    "aliases": [
+      "python",
+      "py",
+      "python3",
+      "python 3",
+      "python2",
+      "cpython"
+    ],
+    "ambiguous_aliases": [
+      "py"
+    ]
+  },
+  {
+    "name": "JavaScript",
+    "category": "Programming Languages",
+    "aliases": [
+      "javascript",
+      "js",
+      "ecmascript",
+      "es6",
+      "es2015",
+      "vanilla js",
+      "vanilla javascript"
+    ],
+    "ambiguous_aliases": [
+      "js"
+    ]
+  },
+  {
+    "name": "TypeScript",
+    "category": "Programming Languages",
+    "aliases": [
+      "typescript",
+      "ts"
+    ],
+    "ambiguous_aliases": [
+      "ts"
+    ]
+  },
+  {
+    "name": "Java",
+    "category": "Programming Languages",
+    "aliases": [
+      "java",
+      "core java",
+      "j2se",
+      "java se",
+      "java 8",
+      "java 11",
+      "java 17",
+      "java 21",
+      "j2ee"
+    ]
+  },
+  {
+    "name": "C++",
+    "category": "Programming Languages",
+    "aliases": [
+      "c++",
+      "cpp",
+      "c plus plus",
+      "c++11",
+      "c++14",
+      "c++17",
+      "c++20"
+    ]
+  },
+  {
+    "name": "C#",
+    "category": "Programming Languages",
+    "aliases": [
+      "c#",
+      "csharp",
+      "c sharp"
+    ]
+  },
+  {
+    "name": "C",
+    "category": "Programming Languages",
+    "aliases": [
+      "c language",
+      "c programming",
+      "ansi c",
+      "embedded c"
+    ],
+    "ambiguous_aliases": [
+      "c"
+    ]
+  },
+  {
+    "name": "Go",
+    "category": "Programming Languages",
+    "aliases": [
+      "go",
+      "golang",
+      "go language"
+    ],
+    "ambiguous_aliases": [
+      "go"
+    ]
+  },
+  {
+    "name": "Rust",
+    "category": "Programming Languages",
+    "aliases": [
+      "rust",
+      "rustlang",
+      "rust language"
+    ],
+    "ambiguous_aliases": [
+      "rust"
+    ]
+  },
+  {
+    "name": "Ruby",
+    "category": "Programming Languages",
+    "aliases": [
+      "ruby",
+      "ruby language"
+    ],
+    "ambiguous_aliases": [
+      "ruby"
+    ]
+  },
+  {
+    "name": "PHP",
+    "category": "Programming Languages",
+    "aliases": [
+      "php",
+      "php7",
+      "php8"
+    ]
+  },
+  {
+    "name": "Swift",
+    "category": "Programming Languages",
+    "aliases": [
+      "swift",
+      "swift language",
+      "swift 5"
+    ],
+    "ambiguous_aliases": [
+      "swift"
+    ]
+  },
+  {
+    "name": "Kotlin",
+    "category": "Programming Languages",
+    "aliases": [
+      "kotlin",
+      "kotlin coroutines"
+    ]
+  },
+  {
+    "name": "SQL",
+    "category": "Programming Languages",
+    "aliases": [
+      "sql",
+      "structured query language",
+      "sql queries",
+      "ansi sql",
+      "sql programming"
+    ]
+  },
+  {
+    "name": "R",
+    "category": "Programming Languages",
+    "aliases": [
+      "r programming",
+      "r language",
+      "rstudio",
+      "tidyverse",
+      "ggplot2"
+    ],
+    "ambiguous_aliases": [
+      "r"
+    ]
+  },
+  {
+    "name": "Bash",
+    "category": "Programming Languages",
+    "aliases": [
+      "bash",
+      "shell scripting",
+      "powershell",
+      "shell script",
+      "bash scripting",
+      "zsh",
+      "shell"
+    ],
+    "ambiguous_aliases": [
+      "shell"
+    ]
+  },
+  {
+    "name": "Scala",
+    "category": "Programming Languages",
+    "aliases": [
+      "scala",
+      "scala 3"
+    ]
+  },
+  {
+    "name": "Dart",
+    "category": "Programming Languages",
+    "aliases": [
+      "dart",
+      "dart language"
+    ],
+    "ambiguous_aliases": [
+      "dart"
+    ]
+  },
+  {
+    "name": "Perl",
+    "category": "Programming Languages",
+    "aliases": [
+      "perl",
+      "perl5"
+    ]
+  },
+  {
+    "name": "Lua",
+    "category": "Programming Languages",
+    "aliases": [
+      "lua",
+      "luajit"
+    ]
+  },
+  {
+    "name": "Haskell",
+    "category": "Programming Languages",
+    "aliases": [
+      "haskell",
+      "ghc"
+    ]
+  },
+  {
+    "name": "Elixir",
+    "category": "Programming Languages",
+    "aliases": [
+      "elixir",
+      "elixir lang"
+    ]
+  },
+  {
+    "name": "Erlang",
+    "category": "Programming Languages",
+    "aliases": [
+      "erlang",
+      "erlang otp",
+      "otp"
+    ]
+  },
+  {
+    "name": "Clojure",
+    "category": "Programming Languages",
+    "aliases": [
+      "clojure",
+      "clojurescript"
+    ]
+  },
+  {
+    "name": "F#",
+    "category": "Programming Languages",
+    "aliases": [
+      "f#",
+      "fsharp",
+      "f sharp"
+    ]
+  },
+  {
+    "name": "Objective-C",
+    "category": "Programming Languages",
+    "aliases": [
+      "objective-c",
+      "objective c",
+      "objc",
+      "obj-c"
+    ]
+  },
+  {
+    "name": "MATLAB",
+    "category": "Programming Languages",
+    "aliases": [
+      "matlab",
+      "simulink"
+    ]
+  },
+  {
+    "name": "Julia",
+    "category": "Programming Languages",
+    "aliases": [
+      "julia",
+      "julia language"
+    ],
+    "ambiguous_aliases": [
+      "julia"
+    ]
+  },
+  {
+    "name": "Groovy",
+    "category": "Programming Languages",
+    "aliases": [
+      "groovy",
+      "apache groovy"
+    ],
+    "ambiguous_aliases": [
+      "groovy"
+    ]
+  },
+  {
+    "name": "Visual Basic",
+    "category": "Programming Languages",
+    "aliases": [
+      "visual basic",
+      "vb",
+      "vb.net",
+      "vb6",
+      "visual basic .net"
+    ],
+    "ambiguous_aliases": [
+      "vb"
+    ]
+  },
+  {
+    "name": "VBA",
+    "category": "Programming Languages",
+    "aliases": [
+      "vba",
+      "excel vba",
+      "visual basic for applications",
+      "excel macros",
+      "macros"
+    ],
+    "ambiguous_aliases": [
+      "macros"
+    ]
+  },
+  {
+    "name": "COBOL",
+    "category": "Programming Languages",
+    "aliases": [
+      "cobol",
+      "mainframe cobol"
+    ]
+  },
+  {
+    "name": "Fortran",
+    "category": "Programming Languages",
+    "aliases": [
+      "fortran",
+      "fortran 90"
+    ]
+  },
+  {
+    "name": "Assembly",
+    "category": "Programming Languages",
+    "aliases": [
+      "assembly",
+      "assembly language",
+      "asm",
+      "x86 assembly",
+      "arm assembly"
+    ],
+    "ambiguous_aliases": [
+      "assembly",
+      "asm"
+    ]
+  },
+  {
+    "name": "Solidity",
+    "category": "Programming Languages",
+    "aliases": [
+      "solidity",
+      "smart contracts",
+      "ethereum smart contracts"
+    ]
+  },
+  {
+    "name": "PL/SQL",
+    "category": "Programming Languages",
+    "aliases": [
+      "pl/sql",
+      "plsql",
+      "pl sql",
+      "oracle pl/sql"
+    ]
+  },
+  {
+    "name": "T-SQL",
+    "category": "Programming Languages",
+    "aliases": [
+      "t-sql",
+      "tsql",
+      "transact-sql",
+      "transact sql"
+    ]
+  },
+  {
+    "name": "Zig",
+    "category": "Programming Languages",
+    "aliases": [
+      "zig",
+      "ziglang"
+    ]
+  },
+  {
+    "name": "Nim",
+    "category": "Programming Languages",
+    "aliases": [
+      "nim",
+      "nim lang",
+      "nimlang"
+    ],
+    "ambiguous_aliases": [
+      "nim"
+    ]
+  },
+  {
+    "name": "OCaml",
+    "category": "Programming Languages",
+    "aliases": [
+      "ocaml",
+      "ocaml language"
+    ]
+  },
+  {
+    "name": "Lisp",
+    "category": "Programming Languages",
+    "aliases": [
+      "lisp",
+      "common lisp"
+    ]
+  },
+  {
+    "name": "Prolog",
+    "category": "Programming Languages",
+    "aliases": [
+      "prolog",
+      "swi-prolog"
+    ]
+  },
+  {
+    "name": "Delphi",
+    "category": "Programming Languages",
+    "aliases": [
+      "delphi",
+      "object pascal",
+      "pascal"
+    ],
+    "ambiguous_aliases": [
+      "pascal"
+    ]
+  },
+  {
+    "name": "Ada",
+    "category": "Programming Languages",
+    "aliases": [
+      "ada",
+      "ada language",
+      "spark ada"
+    ],
+    "ambiguous_aliases": [
+      "ada"
+    ]
+  },
+  {
+    "name": "Racket",
+    "category": "Programming Languages",
+    "aliases": [
+      "racket",
+      "racket language",
+      "scheme"
+    ],
+    "ambiguous_aliases": [
+      "racket",
+      "scheme"
+    ]
+  },
+  {
+    "name": "Elm",
+    "category": "Programming Languages",
+    "aliases": [
+      "elm",
+      "elm language"
+    ],
+    "ambiguous_aliases": [
+      "elm"
+    ]
+  },
+  {
+    "name": "WebAssembly",
+    "category": "Programming Languages",
+    "aliases": [
+      "webassembly",
+      "wasm"
+    ]
+  },
+  {
+    "name": "SAS",
+    "category": "Programming Languages",
+    "aliases": [
+      "sas",
+      "sas programming",
+      "sas base",
+      "sas enterprise guide"
+    ],
+    "ambiguous_aliases": [
+      "sas"
+    ]
+  },
+  {
+    "name": "ABAP",
+    "category": "Programming Languages",
+    "aliases": [
+      "abap",
+      "sap abap",
+      "abap/4",
+      "abap oo"
+    ]
+  },
+  {
+    "name": "Apex",
+    "category": "Programming Languages",
+    "aliases": [
+      "apex",
+      "salesforce apex",
+      "apex code",
+      "apex triggers"
+    ],
+    "ambiguous_aliases": [
+      "apex"
+    ]
+  },
+  {
+    "name": "CoffeeScript",
+    "category": "Programming Languages",
+    "aliases": [
+      "coffeescript",
+      "coffee script"
+    ]
+  },
+  {
+    "name": "Crystal",
+    "category": "Programming Languages",
+    "aliases": [
+      "crystal lang",
+      "crystal language",
+      "crystal"
+    ],
+    "ambiguous_aliases": [
+      "crystal"
+    ]
+  },
+  {
+    "name": "Tcl",
+    "category": "Programming Languages",
+    "aliases": [
+      "tcl",
+      "tcl/tk"
+    ]
+  },
+  {
+    "name": "Verilog",
+    "category": "Programming Languages",
+    "aliases": [
+      "verilog",
+      "systemverilog"
+    ]
+  },
+  {
+    "name": "VHDL",
+    "category": "Programming Languages",
+    "aliases": [
+      "vhdl"
+    ]
+  }
+]

@@ -1,0 +1,918 @@
+[
+  {
+    "name": "Amazon Web Services (AWS)",
+    "category": "Cloud & DevOps",
+    "aliases": [
+      "aws",
+      "amazon web services",
+      "aws ec2",
+      "aws s3",
+      "aws lambda",
+      "ec2",
+      "aws iam",
+      "aws cloud",
+      "aws cloudwatch",
+      "aws sns",
+      "aws vpc",
+      "route 53",
+      "aws certified"
+    ]
+  },
+  {
+    "name": "Google Cloud Platform (GCP)",
+    "category": "Cloud & DevOps",
+    "aliases": [
+      "gcp",
+      "google cloud",
+      "google cloud platform",
+      "compute engine",
+      "cloud functions",
+      "gcp pub/sub",
+      "google cloud run",
+      "cloud run",
+      "app engine"
+    ]
+  },
+  {
+    "name": "Microsoft Azure",
+    "category": "Cloud & DevOps",
+    "aliases": [
+      "azure",
+      "microsoft azure",
+      "azure functions",
+      "azure app service",
+      "azure vm",
+      "azure active directory",
+      "azure ad",
+      "entra id",
+      "azure cloud"
+    ]
+  },
+  {
+    "name": "Docker",
+    "category": "Cloud & DevOps",
+    "aliases": [
+      "docker",
+      "dockerfile",
+      "containerization",
+      "docker containers",
+      "docker images",
+      "dockerized",
+      "containers",
+      "docker swarm"
+    ]
+  },
+  {
+    "name": "Kubernetes",
+    "category": "Cloud & DevOps",
+    "aliases": [
+      "kubernetes",
+      "k8s",
+      "kubectl",
+      "kube",
+      "container orchestration",
+      "kubernetes cluster",
+      "pods"
+    ],
+    "ambiguous_aliases": [
+      "pods"
+    ]
+  },
+  {
+    "name": "CI/CD",
+    "category": "Cloud & DevOps",
+    "aliases": [
+      "ci/cd",
+      "ci cd",
+      "continuous integration",
+      "github actions",
+      "gitlab ci",
+      "jenkins",
+      "cicd",
+      "ci-cd",
+      "continuous delivery",
+      "continuous deployment",
+      "gh actions",
+      "jenkinsfile",
+      "build pipelines",
+      "deployment pipelines"
+    ]
+  },
+  {
+    "name": "Terraform",
+    "category": "Cloud & DevOps",
+    "aliases": [
+      "terraform",
+      "terraform modules",
+      "terragrunt",
+      "hcl",
+      "opentofu"
+    ]
+  },
+  {
+    "name": "Linux",
+    "category": "Cloud & DevOps",
+    "aliases": [
+      "linux",
+      "ubuntu",
+      "debian",
+      "centos",
+      "redhat",
+      "red hat",
+      "rhel",
+      "unix",
+      "fedora",
+      "linux administration",
+      "linux commands",
+      "linux kernel",
+      "alpine linux",
+      "amazon linux",
+      "sysadmin",
+      "systemd"
+    ]
+  },
+  {
+    "name": "Nginx",
+    "category": "Cloud & DevOps",
+    "aliases": [
+      "nginx",
+      "nginx proxy",
+      "reverse proxy",
+      "nginx ingress"
+    ]
+  },
+  {
+    "name": "Ansible",
+    "category": "Cloud & DevOps",
+    "aliases": [
+      "ansible",
+      "ansible playbooks",
+      "ansible tower",
+      "awx"
+    ]
+  },
+  {
+    "name": "Puppet",
+    "category": "Cloud & DevOps",
+    "aliases": [
+      "puppet",
+      "chef",
+      "saltstack",
+      "salt stack",
+      "configuration management"
+    ],
+    "ambiguous_aliases": [
+      "puppet",
+      "chef"
+    ]
+  },
+  {
+    "name": "Helm",
+    "category": "Cloud & DevOps",
+    "aliases": [
+      "helm",
+      "helm charts",
+      "helm chart"
+    ],
+    "ambiguous_aliases": [
+      "helm"
+    ]
+  },
+  {
+    "name": "Prometheus",
+    "category": "Cloud & DevOps",
+    "aliases": [
+      "prometheus",
+      "promql",
+      "alertmanager",
+      "prometheus monitoring"
+    ]
+  },
+  {
+    "name": "Grafana",
+    "category": "Cloud & DevOps",
+    "aliases": [
+      "grafana",
+      "grafana dashboards",
+      "grafana loki",
+      "loki"
+    ],
+    "ambiguous_aliases": [
+      "loki"
+    ]
+  },
+  {
+    "name": "Datadog",
+    "category": "Cloud & DevOps",
+    "aliases": [
+      "datadog",
+      "data dog",
+      "new relic",
+      "newrelic",
+      "dynatrace",
+      "appdynamics",
+      "sentry"
+    ],
+    "ambiguous_aliases": [
+      "sentry"
+    ]
+  },
+  {
+    "name": "Splunk",
+    "category": "Cloud & DevOps",
+    "aliases": [
+      "splunk",
+      "splunk enterprise",
+      "splunk spl",
+      "sumo logic"
+    ]
+  },
+  {
+    "name": "ELK Stack",
+    "category": "Cloud & DevOps",
+    "aliases": [
+      "elk stack",
+      "elk",
+      "elk-stack",
+      "logstash",
+      "kibana",
+      "filebeat",
+      "beats",
+      "fluentd",
+      "fluent bit"
+    ],
+    "ambiguous_aliases": [
+      "elk",
+      "beats"
+    ]
+  },
+  {
+    "name": "Argo CD",
+    "category": "Cloud & DevOps",
+    "aliases": [
+      "argo cd",
+      "argocd",
+      "argo workflows",
+      "flux cd",
+      "fluxcd",
+      "gitops"
+    ]
+  },
+  {
+    "name": "Istio",
+    "category": "Cloud & DevOps",
+    "aliases": [
+      "istio",
+      "linkerd",
+      "envoy",
+      "envoy proxy",
+      "service mesh",
+      "consul connect"
+    ]
+  },
+  {
+    "name": "Pulumi",
+    "category": "Cloud & DevOps",
+    "aliases": [
+      "pulumi",
+      "crossplane"
+    ]
+  },
+  {
+    "name": "AWS CloudFormation",
+    "category": "Cloud & DevOps",
+    "aliases": [
+      "cloudformation",
+      "aws cloudformation",
+      "aws cdk",
+      "cdk",
+      "aws sam",
+      "azure arm templates",
+      "arm templates",
+      "bicep",
+      "azure bicep"
+    ]
+  },
+  {
+    "name": "Vagrant",
+    "category": "Cloud & DevOps",
+    "aliases": [
+      "vagrant",
+      "virtualbox",
+      "packer",
+      "hashicorp packer"
+    ]
+  },
+  {
+    "name": "HashiCorp Consul",
+    "category": "Cloud & DevOps",
+    "aliases": [
+      "consul",
+      "hashicorp consul",
+      "nomad",
+      "hashicorp nomad",
+      "hashicorp vault",
+      "vault"
+    ],
+    "ambiguous_aliases": [
+      "consul",
+      "nomad",
+      "vault"
+    ]
+  },
+  {
+    "name": "Apache HTTP Server",
+    "category": "Cloud & DevOps",
+    "aliases": [
+      "apache http server",
+      "apache httpd",
+      "httpd",
+      "apache web server",
+      "apache2",
+      "iis",
+      "microsoft iis"
+    ]
+  },
+  {
+    "name": "Apache Tomcat",
+    "category": "Cloud & DevOps",
+    "aliases": [
+      "tomcat",
+      "apache tomcat",
+      "jboss",
+      "wildfly",
+      "weblogic",
+      "websphere",
+      "jetty"
+    ],
+    "ambiguous_aliases": [
+      "jetty"
+    ]
+  },
+  {
+    "name": "HAProxy",
+    "category": "Cloud & DevOps",
+    "aliases": [
+      "haproxy",
+      "traefik",
+      "caddy",
+      "envoy gateway"
+    ],
+    "ambiguous_aliases": [
+      "caddy"
+    ]
+  },
+  {
+    "name": "Cloudflare",
+    "category": "Cloud & DevOps",
+    "aliases": [
+      "cloudflare",
+      "cloudflare workers",
+      "cloudflare pages",
+      "akamai"
+    ]
+  },
+  {
+    "name": "DigitalOcean",
+    "category": "Cloud & DevOps",
+    "aliases": [
+      "digitalocean",
+      "digital ocean",
+      "linode",
+      "vultr",
+      "hetzner"
+    ]
+  },
+  {
+    "name": "Heroku",
+    "category": "Cloud & DevOps",
+    "aliases": [
+      "heroku",
+      "render.com",
+      "railway.app",
+      "fly.io",
+      "paas"
+    ]
+  },
+  {
+    "name": "Vercel",
+    "category": "Cloud & DevOps",
+    "aliases": [
+      "vercel",
+      "netlify",
+      "github pages",
+      "surge.sh"
+    ]
+  },
+  {
+    "name": "Red Hat OpenShift",
+    "category": "Cloud & DevOps",
+    "aliases": [
+      "openshift",
+      "red hat openshift",
+      "rancher",
+      "okd",
+      "tanzu",
+      "vmware tanzu"
+    ]
+  },
+  {
+    "name": "Docker Compose",
+    "category": "Cloud & DevOps",
+    "aliases": [
+      "docker compose",
+      "docker-compose",
+      "compose files",
+      "docker stack"
+    ]
+  },
+  {
+    "name": "Podman",
+    "category": "Cloud & DevOps",
+    "aliases": [
+      "podman",
+      "buildah",
+      "containerd",
+      "cri-o",
+      "lxc",
+      "oci containers"
+    ]
+  },
+  {
+    "name": "Amazon ECS",
+    "category": "Cloud & DevOps",
+    "aliases": [
+      "amazon ecs",
+      "aws ecs",
+      "ecs",
+      "aws fargate",
+      "fargate",
+      "amazon ecr",
+      "ecr",
+      "aws batch"
+    ]
+  },
+  {
+    "name": "Amazon EKS",
+    "category": "Cloud & DevOps",
+    "aliases": [
+      "amazon eks",
+      "aws eks",
+      "eks",
+      "gke",
+      "google kubernetes engine",
+      "aks",
+      "azure kubernetes service",
+      "managed kubernetes"
+    ]
+  },
+  {
+    "name": "Serverless",
+    "category": "Cloud & DevOps",
+    "aliases": [
+      "serverless",
+      "serverless architecture",
+      "serverless framework",
+      "faas",
+      "function as a service",
+      "lambda functions",
+      "serverless computing"
+    ]
+  },
+  {
+    "name": "Azure DevOps",
+    "category": "Cloud & DevOps",
+    "aliases": [
+      "azure devops",
+      "azure pipelines",
+      "ado",
+      "azure repos",
+      "tfs",
+      "team foundation server",
+      "vsts"
+    ],
+    "ambiguous_aliases": [
+      "ado"
+    ]
+  },
+  {
+    "name": "CircleCI",
+    "category": "Cloud & DevOps",
+    "aliases": [
+      "circleci",
+      "circle ci",
+      "travis ci",
+      "travisci",
+      "teamcity",
+      "bamboo",
+      "drone ci",
+      "buildkite",
+      "concourse ci",
+      "aws codepipeline",
+      "codepipeline",
+      "aws codebuild",
+      "codebuild"
+    ],
+    "ambiguous_aliases": [
+      "bamboo"
+    ]
+  },
+  {
+    "name": "SonarQube",
+    "category": "Cloud & DevOps",
+    "aliases": [
+      "sonarqube",
+      "sonarcloud",
+      "sonar",
+      "code quality gates",
+      "codeclimate"
+    ],
+    "ambiguous_aliases": [
+      "sonar"
+    ]
+  },
+  {
+    "name": "JFrog Artifactory",
+    "category": "Cloud & DevOps",
+    "aliases": [
+      "artifactory",
+      "jfrog",
+      "jfrog artifactory",
+      "nexus repository",
+      "sonatype nexus",
+      "nexus",
+      "artifact repository"
+    ],
+    "ambiguous_aliases": [
+      "nexus"
+    ]
+  },
+  {
+    "name": "Infrastructure as Code",
+    "category": "Cloud & DevOps",
+    "aliases": [
+      "infrastructure as code",
+      "iac",
+      "infra as code",
+      "infrastructure automation",
+      "infrastructure-as-code"
+    ]
+  },
+  {
+    "name": "Site Reliability Engineering",
+    "category": "Cloud & DevOps",
+    "aliases": [
+      "site reliability engineering",
+      "sre",
+      "slo",
+      "slos",
+      "sla",
+      "error budgets",
+      "reliability engineering",
+      "on-call",
+      "postmortems",
+      "incident management"
+    ],
+    "ambiguous_aliases": [
+      "sre",
+      "sla"
+    ]
+  },
+  {
+    "name": "Observability",
+    "category": "Cloud & DevOps",
+    "aliases": [
+      "observability",
+      "monitoring",
+      "application monitoring",
+      "logging",
+      "log management",
+      "distributed tracing",
+      "metrics and alerting",
+      "apm",
+      "alerting"
+    ]
+  },
+  {
+    "name": "OpenTelemetry",
+    "category": "Cloud & DevOps",
+    "aliases": [
+      "opentelemetry",
+      "open telemetry",
+      "otel",
+      "jaeger",
+      "zipkin",
+      "tempo",
+      "grafana tempo"
+    ]
+  },
+  {
+    "name": "Nagios",
+    "category": "Cloud & DevOps",
+    "aliases": [
+      "nagios",
+      "zabbix",
+      "icinga",
+      "prtg",
+      "checkmk",
+      "pagerduty",
+      "opsgenie",
+      "victorops"
+    ]
+  },
+  {
+    "name": "Load Balancing",
+    "category": "Cloud & DevOps",
+    "aliases": [
+      "load balancing",
+      "load balancer",
+      "load balancers",
+      "elb",
+      "aws elb",
+      "alb",
+      "application load balancer",
+      "high availability",
+      "failover",
+      "auto scaling",
+      "autoscaling",
+      "horizontal scaling"
+    ],
+    "ambiguous_aliases": [
+      "alb"
+    ]
+  },
+  {
+    "name": "Content Delivery Networks",
+    "category": "Cloud & DevOps",
+    "aliases": [
+      "content delivery network",
+      "content delivery networks",
+      "cdn",
+      "cdns",
+      "cloudfront",
+      "aws cloudfront",
+      "edge caching",
+      "fastly"
+    ]
+  },
+  {
+    "name": "DNS",
+    "category": "Cloud & DevOps",
+    "aliases": [
+      "dns",
+      "domain name system",
+      "dns management",
+      "bind dns",
+      "dns configuration",
+      "dhcp"
+    ]
+  },
+  {
+    "name": "Computer Networking",
+    "category": "Cloud & DevOps",
+    "aliases": [
+      "computer networking",
+      "networking",
+      "tcp/ip",
+      "tcp ip",
+      "osi model",
+      "routing and switching",
+      "subnetting",
+      "cisco",
+      "ccna",
+      "ccnp",
+      "lan/wan",
+      "network administration",
+      "http/2",
+      "vlan",
+      "bgp",
+      "ospf"
+    ]
+  },
+  {
+    "name": "Cloud Architecture",
+    "category": "Cloud & DevOps",
+    "aliases": [
+      "cloud architecture",
+      "cloud computing",
+      "cloud infrastructure",
+      "cloud-native",
+      "cloud native",
+      "cloud solutions",
+      "multi-cloud",
+      "hybrid cloud",
+      "well-architected",
+      "solutions architecture",
+      "cloud design"
+    ]
+  },
+  {
+    "name": "Windows Server",
+    "category": "Cloud & DevOps",
+    "aliases": [
+      "windows server",
+      "windows administration",
+      "active directory administration",
+      "group policy",
+      "windows server 2019",
+      "hyper-v",
+      "powershell dsc"
+    ]
+  },
+  {
+    "name": "VMware",
+    "category": "Cloud & DevOps",
+    "aliases": [
+      "vmware",
+      "vsphere",
+      "vmware vsphere",
+      "esxi",
+      "vcenter",
+      "virtualization",
+      "virtual machines",
+      "kvm",
+      "proxmox",
+      "citrix"
+    ]
+  },
+  {
+    "name": "OpenStack",
+    "category": "Cloud & DevOps",
+    "aliases": [
+      "openstack",
+      "open stack",
+      "private cloud",
+      "cloudstack",
+      "eucalyptus"
+    ]
+  },
+  {
+    "name": "FinOps",
+    "category": "Cloud & DevOps",
+    "aliases": [
+      "finops",
+      "cloud cost optimization",
+      "cloud cost management",
+      "cost optimization",
+      "aws cost explorer",
+      "reserved instances"
+    ]
+  },
+  {
+    "name": "Disaster Recovery",
+    "category": "Cloud & DevOps",
+    "aliases": [
+      "disaster recovery",
+      "business continuity",
+      "bcp",
+      "dr planning",
+      "rto and rpo",
+      "backup strategy",
+      "high availability architecture"
+    ]
+  },
+  {
+    "name": "Kustomize",
+    "category": "Cloud & DevOps",
+    "aliases": [
+      "kustomize",
+      "skaffold",
+      "kubernetes operators",
+      "operators",
+      "custom resource definitions",
+      "crds",
+      "kubebuilder",
+      "k3s",
+      "minikube",
+      "kind cluster",
+      "kubeadm"
+    ]
+  },
+  {
+    "name": "IBM Cloud",
+    "category": "Cloud & DevOps",
+    "aliases": [
+      "ibm cloud",
+      "ibm bluemix",
+      "bluemix",
+      "oracle cloud infrastructure",
+      "oci",
+      "oracle cloud",
+      "alibaba cloud",
+      "aliyun",
+      "tencent cloud"
+    ],
+    "ambiguous_aliases": [
+      "oci"
+    ]
+  },
+  {
+    "name": "Cloud Migration",
+    "category": "Cloud & DevOps",
+    "aliases": [
+      "cloud migration",
+      "lift and shift",
+      "datacenter migration",
+      "data center migration",
+      "application modernization",
+      "legacy modernization",
+      "replatforming"
+    ]
+  },
+  {
+    "name": "DevOps",
+    "category": "Cloud & DevOps",
+    "aliases": [
+      "devops",
+      "dev ops",
+      "devops engineering",
+      "devops practices",
+      "devops culture",
+      "release engineering",
+      "release management",
+      "build and release"
+    ]
+  },
+  {
+    "name": "AWS Systems & Networking Services",
+    "category": "Cloud & DevOps",
+    "aliases": [
+      "aws vpc peering",
+      "aws networking",
+      "aws sqs/sns",
+      "aws step functions",
+      "step functions",
+      "aws eventbridge",
+      "eventbridge",
+      "aws api gateway",
+      "api gateway",
+      "aws kinesis",
+      "kinesis",
+      "aws glue",
+      "glue",
+      "aws athena",
+      "athena",
+      "aws emr",
+      "emr",
+      "aws cognito",
+      "cognito",
+      "amazon lightsail",
+      "aws elastic beanstalk",
+      "elastic beanstalk",
+      "aws cloudtrail",
+      "aws config"
+    ],
+    "ambiguous_aliases": [
+      "glue",
+      "athena"
+    ]
+  },
+  {
+    "name": "Azure Data & Integration Services",
+    "category": "Cloud & DevOps",
+    "aliases": [
+      "azure data factory",
+      "adf",
+      "azure synapse",
+      "synapse analytics",
+      "azure databricks",
+      "azure event hubs",
+      "azure logic apps",
+      "logic apps",
+      "azure storage",
+      "azure blob",
+      "azure key vault",
+      "azure monitor",
+      "azure api management",
+      "apim",
+      "azure container instances"
+    ]
+  },
+  {
+    "name": "Google Cloud Data Services",
+    "category": "Cloud & DevOps",
+    "aliases": [
+      "dataflow",
+      "google dataflow",
+      "dataproc",
+      "google dataproc",
+      "cloud composer",
+      "google cloud composer",
+      "cloud sql",
+      "cloud spanner",
+      "spanner",
+      "cloud storage gcs",
+      "gcs",
+      "gke autopilot",
+      "firebase hosting",
+      "anthos",
+      "cloud build",
+      "google cloud build",
+      "stackdriver",
+      "google cloud operations"
+    ],
+    "ambiguous_aliases": [
+      "spanner"
+    ]
+  }
+]

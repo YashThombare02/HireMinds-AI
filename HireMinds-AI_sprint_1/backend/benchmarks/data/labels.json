@@ -1,0 +1,2540 @@
+[
+  {
+    "resume_id": "R01",
+    "job_id": "J01",
+    "label": "strong",
+    "reason": "Covers 5 of 5 required skills (Python, FastAPI, PostgreSQL, Docker) with 6.5 years of experience."
+  },
+  {
+    "resume_id": "R02",
+    "job_id": "J01",
+    "label": "strong",
+    "reason": "Covers 4 of 5 required skills (Python, PostgreSQL, Docker, REST API) with 6.5 years of experience."
+  },
+  {
+    "resume_id": "R03",
+    "job_id": "J01",
+    "label": "partial",
+    "reason": "Has Python, PostgreSQL, REST API but only 1.5 years against 3 asked."
+  },
+  {
+    "resume_id": "R07",
+    "job_id": "J01",
+    "label": "partial",
+    "reason": "Solid backend engineer with REST APIs and Docker, but on a Node.js stack with no Python or PostgreSQL."
+  },
+  {
+    "resume_id": "R09",
+    "job_id": "J01",
+    "label": "partial",
+    "reason": "Has Python, Docker, REST API but is missing FastAPI, PostgreSQL."
+  },
+  {
+    "resume_id": "R12",
+    "job_id": "J01",
+    "label": "poor",
+    "reason": "Data engineering profile; Python and Docker but no web API or backend service work."
+  },
+  {
+    "resume_id": "R13",
+    "job_id": "J01",
+    "label": "poor",
+    "reason": "Machine learning focus; uses Python and Docker but has not built backend services."
+  },
+  {
+    "resume_id": "R14",
+    "job_id": "J01",
+    "label": "poor",
+    "reason": "Machine learning role; no FastAPI, PostgreSQL or REST service experience."
+  },
+  {
+    "resume_id": "R15",
+    "job_id": "J01",
+    "label": "strong",
+    "reason": "Covers 5 of 5 required skills (Python, FastAPI, PostgreSQL, Docker) with 6.5 years of experience."
+  },
+  {
+    "resume_id": "R16",
+    "job_id": "J01",
+    "label": "poor",
+    "reason": "Infrastructure specialist; Python and Docker only for tooling, not application backends."
+  },
+  {
+    "resume_id": "R18",
+    "job_id": "J01",
+    "label": "poor",
+    "reason": "Different specialisation; has REST API but not Python, FastAPI."
+  },
+  {
+    "resume_id": "R20",
+    "job_id": "J01",
+    "label": "poor",
+    "reason": "Different specialisation; has REST API but not Python, FastAPI."
+  },
+  {
+    "resume_id": "R21",
+    "job_id": "J01",
+    "label": "poor",
+    "reason": "Different specialisation; has Python but not FastAPI, PostgreSQL."
+  },
+  {
+    "resume_id": "R22",
+    "job_id": "J01",
+    "label": "poor",
+    "reason": "Different specialisation; has Python but not FastAPI, PostgreSQL."
+  },
+  {
+    "resume_id": "R27",
+    "job_id": "J01",
+    "label": "partial",
+    "reason": "Strong backend engineer with REST and Docker, but Java based; would need to learn Python and FastAPI."
+  },
+  {
+    "resume_id": "R28",
+    "job_id": "J01",
+    "label": "partial",
+    "reason": "Good API and Docker experience in Java; no Python, FastAPI or PostgreSQL."
+  },
+  {
+    "resume_id": "R29",
+    "job_id": "J01",
+    "label": "poor",
+    "reason": "Different specialisation; has Docker, REST API but not Python, FastAPI."
+  },
+  {
+    "resume_id": "R30",
+    "job_id": "J01",
+    "label": "poor",
+    "reason": "Cloud architect with little hands-on Python backend work."
+  },
+  {
+    "resume_id": "R37",
+    "job_id": "J01",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R41",
+    "job_id": "J01",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R42",
+    "job_id": "J01",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R43",
+    "job_id": "J01",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R44",
+    "job_id": "J01",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R45",
+    "job_id": "J01",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R46",
+    "job_id": "J01",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R47",
+    "job_id": "J01",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R48",
+    "job_id": "J01",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R49",
+    "job_id": "J01",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R50",
+    "job_id": "J01",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R01",
+    "job_id": "J02",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R02",
+    "job_id": "J02",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R03",
+    "job_id": "J02",
+    "label": "partial",
+    "reason": "Has JavaScript, HTML but is missing React, CSS, TypeScript."
+  },
+  {
+    "resume_id": "R04",
+    "job_id": "J02",
+    "label": "strong",
+    "reason": "Covers 5 of 5 required skills (JavaScript, React, HTML, CSS) with 6.0 years of experience."
+  },
+  {
+    "resume_id": "R05",
+    "job_id": "J02",
+    "label": "strong",
+    "reason": "Covers 4 of 5 required skills (JavaScript, React, HTML, CSS) with 3.0 years of experience."
+  },
+  {
+    "resume_id": "R06",
+    "job_id": "J02",
+    "label": "strong",
+    "reason": "Covers 5 of 5 required skills (JavaScript, React, HTML, CSS) with 7.0 years of experience."
+  },
+  {
+    "resume_id": "R07",
+    "job_id": "J02",
+    "label": "partial",
+    "reason": "Has JavaScript, React, TypeScript but is missing HTML, CSS."
+  },
+  {
+    "resume_id": "R08",
+    "job_id": "J02",
+    "label": "strong",
+    "reason": "Covers 4 of 5 required skills (JavaScript, React, HTML, CSS) with 3.5 years of experience."
+  },
+  {
+    "resume_id": "R09",
+    "job_id": "J02",
+    "label": "partial",
+    "reason": "Full stack profile with React, but frontend is secondary and there is no TypeScript."
+  },
+  {
+    "resume_id": "R10",
+    "job_id": "J02",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R11",
+    "job_id": "J02",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R12",
+    "job_id": "J02",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R13",
+    "job_id": "J02",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R19",
+    "job_id": "J02",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R20",
+    "job_id": "J02",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R24",
+    "job_id": "J02",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R25",
+    "job_id": "J02",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R35",
+    "job_id": "J02",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R36",
+    "job_id": "J02",
+    "label": "partial",
+    "reason": "Designer who writes HTML and CSS; no JavaScript, React or TypeScript."
+  },
+  {
+    "resume_id": "R41",
+    "job_id": "J02",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R42",
+    "job_id": "J02",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R43",
+    "job_id": "J02",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R44",
+    "job_id": "J02",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R45",
+    "job_id": "J02",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R46",
+    "job_id": "J02",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R47",
+    "job_id": "J02",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R48",
+    "job_id": "J02",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R49",
+    "job_id": "J02",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R50",
+    "job_id": "J02",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R01",
+    "job_id": "J03",
+    "label": "poor",
+    "reason": "Different specialisation; has REST API, Git but not JavaScript, Node.js."
+  },
+  {
+    "resume_id": "R02",
+    "job_id": "J03",
+    "label": "poor",
+    "reason": "Different specialisation; has REST API, Git but not JavaScript, Node.js."
+  },
+  {
+    "resume_id": "R03",
+    "job_id": "J03",
+    "label": "partial",
+    "reason": "Has JavaScript, REST API, Git but only 1.5 years against 3 asked."
+  },
+  {
+    "resume_id": "R04",
+    "job_id": "J03",
+    "label": "partial",
+    "reason": "Has JavaScript, React, Git but is missing Node.js, MongoDB, REST API."
+  },
+  {
+    "resume_id": "R05",
+    "job_id": "J03",
+    "label": "partial",
+    "reason": "Has JavaScript, React, Git but is missing Node.js, MongoDB, REST API."
+  },
+  {
+    "resume_id": "R06",
+    "job_id": "J03",
+    "label": "partial",
+    "reason": "Strong React frontend; no Node.js, MongoDB or REST API ownership."
+  },
+  {
+    "resume_id": "R07",
+    "job_id": "J03",
+    "label": "strong",
+    "reason": "Covers 6 of 6 required skills (JavaScript, Node.js, React, MongoDB) with 6.0 years of experience."
+  },
+  {
+    "resume_id": "R08",
+    "job_id": "J03",
+    "label": "strong",
+    "reason": "Covers 6 of 6 required skills (JavaScript, Node.js, React, MongoDB) with 3.5 years of experience."
+  },
+  {
+    "resume_id": "R09",
+    "job_id": "J03",
+    "label": "strong",
+    "reason": "Covers 6 of 6 required skills (JavaScript, Node.js, React, MongoDB) with 6.5 years of experience."
+  },
+  {
+    "resume_id": "R11",
+    "job_id": "J03",
+    "label": "poor",
+    "reason": "Different specialisation; has REST API, Git but not JavaScript, Node.js."
+  },
+  {
+    "resume_id": "R18",
+    "job_id": "J03",
+    "label": "poor",
+    "reason": "Different specialisation; has REST API, Git but not JavaScript, Node.js."
+  },
+  {
+    "resume_id": "R19",
+    "job_id": "J03",
+    "label": "poor",
+    "reason": "Different specialisation; has REST API, Git but not JavaScript, Node.js."
+  },
+  {
+    "resume_id": "R20",
+    "job_id": "J03",
+    "label": "poor",
+    "reason": "Different specialisation; has REST API, Git but not JavaScript, Node.js."
+  },
+  {
+    "resume_id": "R22",
+    "job_id": "J03",
+    "label": "poor",
+    "reason": "Different specialisation; has Git but not JavaScript, Node.js."
+  },
+  {
+    "resume_id": "R27",
+    "job_id": "J03",
+    "label": "poor",
+    "reason": "Different specialisation; has REST API, Git but not JavaScript, Node.js."
+  },
+  {
+    "resume_id": "R34",
+    "job_id": "J03",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R38",
+    "job_id": "J03",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R39",
+    "job_id": "J03",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R41",
+    "job_id": "J03",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R42",
+    "job_id": "J03",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R43",
+    "job_id": "J03",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R44",
+    "job_id": "J03",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R45",
+    "job_id": "J03",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R46",
+    "job_id": "J03",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R47",
+    "job_id": "J03",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R48",
+    "job_id": "J03",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R49",
+    "job_id": "J03",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R50",
+    "job_id": "J03",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R01",
+    "job_id": "J04",
+    "label": "poor",
+    "reason": "Different specialisation; has Python, SQL but not Apache Spark, Apache Airflow."
+  },
+  {
+    "resume_id": "R02",
+    "job_id": "J04",
+    "label": "partial",
+    "reason": "Has Python, ETL but is missing SQL, Apache Spark, Apache Airflow."
+  },
+  {
+    "resume_id": "R03",
+    "job_id": "J04",
+    "label": "poor",
+    "reason": "Different specialisation; has Python, SQL but not Apache Spark, Apache Airflow."
+  },
+  {
+    "resume_id": "R09",
+    "job_id": "J04",
+    "label": "poor",
+    "reason": "Different specialisation; has Python but not SQL, Apache Spark."
+  },
+  {
+    "resume_id": "R10",
+    "job_id": "J04",
+    "label": "strong",
+    "reason": "Covers 5 of 5 required skills (Python, SQL, Apache Spark, Apache Airflow) with 5.5 years of experience."
+  },
+  {
+    "resume_id": "R12",
+    "job_id": "J04",
+    "label": "strong",
+    "reason": "Covers 5 of 5 required skills (Python, SQL, Apache Spark, Apache Airflow) with 7.5 years of experience."
+  },
+  {
+    "resume_id": "R13",
+    "job_id": "J04",
+    "label": "strong",
+    "reason": "Covers 5 of 5 required skills (Python, SQL, Apache Spark, Apache Airflow) with 6.0 years of experience."
+  },
+  {
+    "resume_id": "R14",
+    "job_id": "J04",
+    "label": "partial",
+    "reason": "Python and SQL are solid, but no Spark, Airflow or ETL tooling."
+  },
+  {
+    "resume_id": "R15",
+    "job_id": "J04",
+    "label": "partial",
+    "reason": "Python and SQL with some service work, but no pipeline orchestration or Spark."
+  },
+  {
+    "resume_id": "R16",
+    "job_id": "J04",
+    "label": "poor",
+    "reason": "Different specialisation; has Python but not SQL, Apache Spark."
+  },
+  {
+    "resume_id": "R17",
+    "job_id": "J04",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R18",
+    "job_id": "J04",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R19",
+    "job_id": "J04",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R21",
+    "job_id": "J04",
+    "label": "poor",
+    "reason": "Different specialisation; has Python but not SQL, Apache Spark."
+  },
+  {
+    "resume_id": "R24",
+    "job_id": "J04",
+    "label": "poor",
+    "reason": "Different specialisation; has Python, SQL but not Apache Spark, Apache Airflow."
+  },
+  {
+    "resume_id": "R25",
+    "job_id": "J04",
+    "label": "partial",
+    "reason": "Strong SQL and Python reporting; no Spark or Airflow pipeline work."
+  },
+  {
+    "resume_id": "R26",
+    "job_id": "J04",
+    "label": "poor",
+    "reason": "Different specialisation; has Python, SQL but not Apache Spark, Apache Airflow."
+  },
+  {
+    "resume_id": "R32",
+    "job_id": "J04",
+    "label": "poor",
+    "reason": "Different specialisation; has Python but not SQL, Apache Spark."
+  },
+  {
+    "resume_id": "R41",
+    "job_id": "J04",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R42",
+    "job_id": "J04",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R43",
+    "job_id": "J04",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R44",
+    "job_id": "J04",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R45",
+    "job_id": "J04",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R46",
+    "job_id": "J04",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R47",
+    "job_id": "J04",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R48",
+    "job_id": "J04",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R49",
+    "job_id": "J04",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R50",
+    "job_id": "J04",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R01",
+    "job_id": "J05",
+    "label": "poor",
+    "reason": "Different specialisation; has Python, SQL but not Machine Learning, PyTorch."
+  },
+  {
+    "resume_id": "R02",
+    "job_id": "J05",
+    "label": "poor",
+    "reason": "Different specialisation; has Python, Docker but not Machine Learning, PyTorch."
+  },
+  {
+    "resume_id": "R03",
+    "job_id": "J05",
+    "label": "poor",
+    "reason": "Different specialisation; has Python, SQL but not Machine Learning, PyTorch."
+  },
+  {
+    "resume_id": "R04",
+    "job_id": "J05",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R09",
+    "job_id": "J05",
+    "label": "poor",
+    "reason": "Different specialisation; has Python, Docker but not Machine Learning, PyTorch."
+  },
+  {
+    "resume_id": "R10",
+    "job_id": "J05",
+    "label": "partial",
+    "reason": "Has Python, Machine Learning, SQL but is missing PyTorch, scikit-learn, Docker."
+  },
+  {
+    "resume_id": "R12",
+    "job_id": "J05",
+    "label": "partial",
+    "reason": "Has Python, Machine Learning, SQL but is missing PyTorch, scikit-learn."
+  },
+  {
+    "resume_id": "R13",
+    "job_id": "J05",
+    "label": "strong",
+    "reason": "Covers 6 of 6 required skills (Python, Machine Learning, PyTorch, scikit-learn) with 6.0 years of experience."
+  },
+  {
+    "resume_id": "R14",
+    "job_id": "J05",
+    "label": "strong",
+    "reason": "Covers 6 of 6 required skills (Python, Machine Learning, PyTorch, scikit-learn) with 3.5 years of experience."
+  },
+  {
+    "resume_id": "R15",
+    "job_id": "J05",
+    "label": "strong",
+    "reason": "Covers 6 of 6 required skills (Python, Machine Learning, PyTorch, scikit-learn) with 6.5 years of experience."
+  },
+  {
+    "resume_id": "R16",
+    "job_id": "J05",
+    "label": "poor",
+    "reason": "Different specialisation; has Python, Docker but not Machine Learning, PyTorch."
+  },
+  {
+    "resume_id": "R24",
+    "job_id": "J05",
+    "label": "partial",
+    "reason": "Has Python, scikit-learn, SQL but is missing Machine Learning, PyTorch, Docker."
+  },
+  {
+    "resume_id": "R25",
+    "job_id": "J05",
+    "label": "partial",
+    "reason": "Has Python, Machine Learning, scikit-learn but is missing PyTorch, Docker."
+  },
+  {
+    "resume_id": "R26",
+    "job_id": "J05",
+    "label": "poor",
+    "reason": "Different specialisation; has Python, SQL but not Machine Learning, PyTorch."
+  },
+  {
+    "resume_id": "R30",
+    "job_id": "J05",
+    "label": "poor",
+    "reason": "Different specialisation; has Python, Docker but not Machine Learning, PyTorch."
+  },
+  {
+    "resume_id": "R32",
+    "job_id": "J05",
+    "label": "poor",
+    "reason": "Different specialisation; has Python but not Machine Learning, PyTorch."
+  },
+  {
+    "resume_id": "R35",
+    "job_id": "J05",
+    "label": "poor",
+    "reason": "Different specialisation; has SQL but not Python, Machine Learning."
+  },
+  {
+    "resume_id": "R40",
+    "job_id": "J05",
+    "label": "poor",
+    "reason": "Different specialisation; has SQL but not Python, Machine Learning."
+  },
+  {
+    "resume_id": "R41",
+    "job_id": "J05",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R42",
+    "job_id": "J05",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R43",
+    "job_id": "J05",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R44",
+    "job_id": "J05",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R45",
+    "job_id": "J05",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R46",
+    "job_id": "J05",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R47",
+    "job_id": "J05",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R48",
+    "job_id": "J05",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R49",
+    "job_id": "J05",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R50",
+    "job_id": "J05",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R01",
+    "job_id": "J06",
+    "label": "partial",
+    "reason": "Has Linux, Docker, Amazon Web Services (AWS) but is missing Kubernetes, Terraform, CI/CD."
+  },
+  {
+    "resume_id": "R02",
+    "job_id": "J06",
+    "label": "poor",
+    "reason": "Different specialisation; has Docker, Amazon Web Services (AWS) but not Linux, Kubernetes."
+  },
+  {
+    "resume_id": "R03",
+    "job_id": "J06",
+    "label": "poor",
+    "reason": "Different specialisation; has Linux but not Docker, Kubernetes."
+  },
+  {
+    "resume_id": "R05",
+    "job_id": "J06",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R06",
+    "job_id": "J06",
+    "label": "poor",
+    "reason": "Different specialisation; has CI/CD but not Linux, Docker."
+  },
+  {
+    "resume_id": "R07",
+    "job_id": "J06",
+    "label": "poor",
+    "reason": "Different specialisation; has Docker but not Linux, Kubernetes."
+  },
+  {
+    "resume_id": "R09",
+    "job_id": "J06",
+    "label": "poor",
+    "reason": "Different specialisation; has Docker, Amazon Web Services (AWS) but not Linux, Kubernetes."
+  },
+  {
+    "resume_id": "R12",
+    "job_id": "J06",
+    "label": "partial",
+    "reason": "Has Docker, Terraform, Amazon Web Services (AWS) but is missing Linux, Kubernetes, CI/CD."
+  },
+  {
+    "resume_id": "R13",
+    "job_id": "J06",
+    "label": "partial",
+    "reason": "Has Docker, Kubernetes, Amazon Web Services (AWS) but is missing Linux, Terraform, CI/CD."
+  },
+  {
+    "resume_id": "R14",
+    "job_id": "J06",
+    "label": "poor",
+    "reason": "Different specialisation; has Linux, Docker but not Kubernetes, Terraform."
+  },
+  {
+    "resume_id": "R15",
+    "job_id": "J06",
+    "label": "partial",
+    "reason": "Has Docker, Kubernetes, Amazon Web Services (AWS) but is missing Linux, Terraform, CI/CD."
+  },
+  {
+    "resume_id": "R16",
+    "job_id": "J06",
+    "label": "strong",
+    "reason": "Covers 6 of 6 required skills (Linux, Docker, Kubernetes, Terraform) with 8.0 years of experience."
+  },
+  {
+    "resume_id": "R17",
+    "job_id": "J06",
+    "label": "strong",
+    "reason": "Covers 6 of 6 required skills (Linux, Docker, Kubernetes, Terraform) with 5.5 years of experience."
+  },
+  {
+    "resume_id": "R19",
+    "job_id": "J06",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R29",
+    "job_id": "J06",
+    "label": "poor",
+    "reason": "Different specialisation; has Docker but not Linux, Kubernetes."
+  },
+  {
+    "resume_id": "R30",
+    "job_id": "J06",
+    "label": "strong",
+    "reason": "Covers 6 of 6 required skills (Linux, Docker, Kubernetes, Terraform) with 12.0 years of experience."
+  },
+  {
+    "resume_id": "R31",
+    "job_id": "J06",
+    "label": "strong",
+    "reason": "Covers 6 of 6 required skills (Linux, Docker, Kubernetes, Terraform) with 8.0 years of experience."
+  },
+  {
+    "resume_id": "R35",
+    "job_id": "J06",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R36",
+    "job_id": "J06",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R41",
+    "job_id": "J06",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R42",
+    "job_id": "J06",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R43",
+    "job_id": "J06",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R44",
+    "job_id": "J06",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R45",
+    "job_id": "J06",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R46",
+    "job_id": "J06",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R47",
+    "job_id": "J06",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R48",
+    "job_id": "J06",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R49",
+    "job_id": "J06",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R50",
+    "job_id": "J06",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R01",
+    "job_id": "J07",
+    "label": "poor",
+    "reason": "Different specialisation; has REST API, Git but not Kotlin, Android."
+  },
+  {
+    "resume_id": "R02",
+    "job_id": "J07",
+    "label": "poor",
+    "reason": "Different specialisation; has REST API, Git but not Kotlin, Android."
+  },
+  {
+    "resume_id": "R03",
+    "job_id": "J07",
+    "label": "poor",
+    "reason": "Different specialisation; has REST API, Git but not Kotlin, Android."
+  },
+  {
+    "resume_id": "R06",
+    "job_id": "J07",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R07",
+    "job_id": "J07",
+    "label": "poor",
+    "reason": "Different specialisation; has REST API, Git but not Kotlin, Android."
+  },
+  {
+    "resume_id": "R08",
+    "job_id": "J07",
+    "label": "poor",
+    "reason": "Different specialisation; has REST API, Git but not Kotlin, Android."
+  },
+  {
+    "resume_id": "R09",
+    "job_id": "J07",
+    "label": "poor",
+    "reason": "Different specialisation; has REST API, Git but not Kotlin, Android."
+  },
+  {
+    "resume_id": "R10",
+    "job_id": "J07",
+    "label": "poor",
+    "reason": "Different specialisation; has Git but not Kotlin, Android."
+  },
+  {
+    "resume_id": "R11",
+    "job_id": "J07",
+    "label": "partial",
+    "reason": "Android developer in Java; Kotlin only just starting and no Jetpack Compose."
+  },
+  {
+    "resume_id": "R16",
+    "job_id": "J07",
+    "label": "poor",
+    "reason": "Different specialisation; has Git but not Kotlin, Android."
+  },
+  {
+    "resume_id": "R18",
+    "job_id": "J07",
+    "label": "strong",
+    "reason": "Covers 5 of 5 required skills (Kotlin, Android, Jetpack Compose, REST API) with 4.5 years of experience."
+  },
+  {
+    "resume_id": "R19",
+    "job_id": "J07",
+    "label": "strong",
+    "reason": "Covers 5 of 5 required skills (Kotlin, Android, Jetpack Compose, REST API) with 8.0 years of experience."
+  },
+  {
+    "resume_id": "R20",
+    "job_id": "J07",
+    "label": "strong",
+    "reason": "Covers 5 of 5 required skills (Kotlin, Android, Jetpack Compose, REST API) with 3.0 years of experience."
+  },
+  {
+    "resume_id": "R27",
+    "job_id": "J07",
+    "label": "partial",
+    "reason": "Strong Java developer but backend only; no Android, Kotlin or Compose."
+  },
+  {
+    "resume_id": "R28",
+    "job_id": "J07",
+    "label": "partial",
+    "reason": "JVM and REST experience, but no Android or Kotlin."
+  },
+  {
+    "resume_id": "R29",
+    "job_id": "J07",
+    "label": "partial",
+    "reason": "Java services developer; no Android experience yet."
+  },
+  {
+    "resume_id": "R34",
+    "job_id": "J07",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R36",
+    "job_id": "J07",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R41",
+    "job_id": "J07",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R42",
+    "job_id": "J07",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R43",
+    "job_id": "J07",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R44",
+    "job_id": "J07",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R45",
+    "job_id": "J07",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R46",
+    "job_id": "J07",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R47",
+    "job_id": "J07",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R48",
+    "job_id": "J07",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R49",
+    "job_id": "J07",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R50",
+    "job_id": "J07",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R01",
+    "job_id": "J08",
+    "label": "partial",
+    "reason": "Writes Pytest and unit tests as a developer but has no Selenium or QA role."
+  },
+  {
+    "resume_id": "R02",
+    "job_id": "J08",
+    "label": "poor",
+    "reason": "Different specialisation; has Python, Git but not Selenium, Test Automation."
+  },
+  {
+    "resume_id": "R03",
+    "job_id": "J08",
+    "label": "poor",
+    "reason": "Different specialisation; has Python, Git but not Selenium, Test Automation."
+  },
+  {
+    "resume_id": "R06",
+    "job_id": "J08",
+    "label": "partial",
+    "reason": "Frontend engineer who writes Cypress and Jest tests; no Selenium or Python."
+  },
+  {
+    "resume_id": "R09",
+    "job_id": "J08",
+    "label": "partial",
+    "reason": "Developer with Jest tests and CI pipelines; no Selenium or QA experience."
+  },
+  {
+    "resume_id": "R10",
+    "job_id": "J08",
+    "label": "poor",
+    "reason": "Different specialisation; has Python, Git but not Selenium, Test Automation."
+  },
+  {
+    "resume_id": "R11",
+    "job_id": "J08",
+    "label": "poor",
+    "reason": "Different specialisation; has Git but not Selenium, Python."
+  },
+  {
+    "resume_id": "R14",
+    "job_id": "J08",
+    "label": "poor",
+    "reason": "Different specialisation; has Python, Git but not Selenium, Test Automation."
+  },
+  {
+    "resume_id": "R16",
+    "job_id": "J08",
+    "label": "poor",
+    "reason": "Different specialisation; has Python, CI/CD but not Selenium, Test Automation."
+  },
+  {
+    "resume_id": "R17",
+    "job_id": "J08",
+    "label": "poor",
+    "reason": "Different specialisation; has CI/CD but not Selenium, Python."
+  },
+  {
+    "resume_id": "R19",
+    "job_id": "J08",
+    "label": "partial",
+    "reason": "Android engineer with JUnit and Jira habits, not an automation tester."
+  },
+  {
+    "resume_id": "R21",
+    "job_id": "J08",
+    "label": "strong",
+    "reason": "Covers 6 of 6 required skills (Selenium, Python, Test Automation, CI/CD) with 6.0 years of experience."
+  },
+  {
+    "resume_id": "R22",
+    "job_id": "J08",
+    "label": "strong",
+    "reason": "Covers 6 of 6 required skills (Selenium, Python, Test Automation, CI/CD) with 6.5 years of experience."
+  },
+  {
+    "resume_id": "R23",
+    "job_id": "J08",
+    "label": "strong",
+    "reason": "Covers 6 of 6 required skills (Selenium, Python, Test Automation, CI/CD) with 3.5 years of experience."
+  },
+  {
+    "resume_id": "R25",
+    "job_id": "J08",
+    "label": "poor",
+    "reason": "Different specialisation; has Python, Jira but not Selenium, Test Automation."
+  },
+  {
+    "resume_id": "R38",
+    "job_id": "J08",
+    "label": "poor",
+    "reason": "Different specialisation; has Jira but not Selenium, Python."
+  },
+  {
+    "resume_id": "R39",
+    "job_id": "J08",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R40",
+    "job_id": "J08",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R41",
+    "job_id": "J08",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R42",
+    "job_id": "J08",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R43",
+    "job_id": "J08",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R44",
+    "job_id": "J08",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R45",
+    "job_id": "J08",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R46",
+    "job_id": "J08",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R47",
+    "job_id": "J08",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R48",
+    "job_id": "J08",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R49",
+    "job_id": "J08",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R50",
+    "job_id": "J08",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R01",
+    "job_id": "J09",
+    "label": "poor",
+    "reason": "Different specialisation; has SQL, Python but not Excel, Tableau."
+  },
+  {
+    "resume_id": "R02",
+    "job_id": "J09",
+    "label": "poor",
+    "reason": "Different specialisation; has Python but not SQL, Excel."
+  },
+  {
+    "resume_id": "R03",
+    "job_id": "J09",
+    "label": "poor",
+    "reason": "Different specialisation; has SQL, Python but not Excel, Tableau."
+  },
+  {
+    "resume_id": "R04",
+    "job_id": "J09",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R10",
+    "job_id": "J09",
+    "label": "partial",
+    "reason": "Good SQL and Python from data engineering, but no BI or statistics work."
+  },
+  {
+    "resume_id": "R11",
+    "job_id": "J09",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R12",
+    "job_id": "J09",
+    "label": "poor",
+    "reason": "Different specialisation; has SQL, Python but not Excel, Tableau."
+  },
+  {
+    "resume_id": "R13",
+    "job_id": "J09",
+    "label": "partial",
+    "reason": "Data science background with SQL and Python; no Tableau or Excel reporting."
+  },
+  {
+    "resume_id": "R14",
+    "job_id": "J09",
+    "label": "poor",
+    "reason": "Different specialisation; has SQL, Python but not Excel, Tableau."
+  },
+  {
+    "resume_id": "R15",
+    "job_id": "J09",
+    "label": "poor",
+    "reason": "Different specialisation; has SQL, Python but not Excel, Tableau."
+  },
+  {
+    "resume_id": "R17",
+    "job_id": "J09",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R20",
+    "job_id": "J09",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R24",
+    "job_id": "J09",
+    "label": "strong",
+    "reason": "Covers 5 of 5 required skills (SQL, Excel, Tableau, Python) with 4.0 years of experience."
+  },
+  {
+    "resume_id": "R25",
+    "job_id": "J09",
+    "label": "strong",
+    "reason": "Covers 5 of 5 required skills (SQL, Excel, Tableau, Python) with 6.0 years of experience."
+  },
+  {
+    "resume_id": "R26",
+    "job_id": "J09",
+    "label": "strong",
+    "reason": "Covers 5 of 5 required skills (SQL, Excel, Tableau, Python) with 6.0 years of experience."
+  },
+  {
+    "resume_id": "R28",
+    "job_id": "J09",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R34",
+    "job_id": "J09",
+    "label": "partial",
+    "reason": "Has SQL, Excel but is missing Tableau, Python, Statistics."
+  },
+  {
+    "resume_id": "R40",
+    "job_id": "J09",
+    "label": "partial",
+    "reason": "Has SQL, Excel but is missing Tableau, Python, Statistics."
+  },
+  {
+    "resume_id": "R41",
+    "job_id": "J09",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R42",
+    "job_id": "J09",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R43",
+    "job_id": "J09",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R44",
+    "job_id": "J09",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R45",
+    "job_id": "J09",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R46",
+    "job_id": "J09",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R47",
+    "job_id": "J09",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R48",
+    "job_id": "J09",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R49",
+    "job_id": "J09",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R50",
+    "job_id": "J09",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R01",
+    "job_id": "J10",
+    "label": "poor",
+    "reason": "Different specialisation; has REST API, Git but not Java, Spring Boot."
+  },
+  {
+    "resume_id": "R02",
+    "job_id": "J10",
+    "label": "partial",
+    "reason": "Capable backend engineer with REST and databases, but Python rather than Java and Spring."
+  },
+  {
+    "resume_id": "R03",
+    "job_id": "J10",
+    "label": "poor",
+    "reason": "Different specialisation; has REST API, Git but not Java, Spring Boot."
+  },
+  {
+    "resume_id": "R05",
+    "job_id": "J10",
+    "label": "poor",
+    "reason": "Different specialisation; has Git but not Java, Spring Boot."
+  },
+  {
+    "resume_id": "R07",
+    "job_id": "J10",
+    "label": "poor",
+    "reason": "Different specialisation; has REST API, Git but not Java, Spring Boot."
+  },
+  {
+    "resume_id": "R08",
+    "job_id": "J10",
+    "label": "poor",
+    "reason": "Different specialisation; has REST API, Git but not Java, Spring Boot."
+  },
+  {
+    "resume_id": "R09",
+    "job_id": "J10",
+    "label": "poor",
+    "reason": "Different specialisation; has REST API, Git but not Java, Spring Boot."
+  },
+  {
+    "resume_id": "R10",
+    "job_id": "J10",
+    "label": "poor",
+    "reason": "Different specialisation; has Git but not Java, Spring Boot."
+  },
+  {
+    "resume_id": "R11",
+    "job_id": "J10",
+    "label": "partial",
+    "reason": "Has Java, REST API, Git but only 2.5 years against 4 asked."
+  },
+  {
+    "resume_id": "R12",
+    "job_id": "J10",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R18",
+    "job_id": "J10",
+    "label": "partial",
+    "reason": "Has Java, REST API, Git but is missing Spring Boot, MySQL, Hibernate."
+  },
+  {
+    "resume_id": "R19",
+    "job_id": "J10",
+    "label": "partial",
+    "reason": "Has Java, REST API, Git but is missing Spring Boot, MySQL, Hibernate."
+  },
+  {
+    "resume_id": "R20",
+    "job_id": "J10",
+    "label": "partial",
+    "reason": "Has Java, REST API, Git but is missing Spring Boot, MySQL, Hibernate."
+  },
+  {
+    "resume_id": "R22",
+    "job_id": "J10",
+    "label": "poor",
+    "reason": "Different specialisation; has Java, Git but not Spring Boot, MySQL."
+  },
+  {
+    "resume_id": "R27",
+    "job_id": "J10",
+    "label": "strong",
+    "reason": "Covers 6 of 6 required skills (Java, Spring Boot, MySQL, REST API) with 7.5 years of experience."
+  },
+  {
+    "resume_id": "R28",
+    "job_id": "J10",
+    "label": "strong",
+    "reason": "Covers 6 of 6 required skills (Java, Spring Boot, MySQL, REST API) with 5.5 years of experience."
+  },
+  {
+    "resume_id": "R29",
+    "job_id": "J10",
+    "label": "strong",
+    "reason": "Covers 6 of 6 required skills (Java, Spring Boot, MySQL, REST API) with 4.5 years of experience."
+  },
+  {
+    "resume_id": "R33",
+    "job_id": "J10",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R40",
+    "job_id": "J10",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R41",
+    "job_id": "J10",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R42",
+    "job_id": "J10",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R43",
+    "job_id": "J10",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R44",
+    "job_id": "J10",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R45",
+    "job_id": "J10",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R46",
+    "job_id": "J10",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R47",
+    "job_id": "J10",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R48",
+    "job_id": "J10",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R49",
+    "job_id": "J10",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R50",
+    "job_id": "J10",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R01",
+    "job_id": "J11",
+    "label": "poor",
+    "reason": "Different specialisation; has Amazon Web Services (AWS) but not Terraform, Kubernetes."
+  },
+  {
+    "resume_id": "R02",
+    "job_id": "J11",
+    "label": "poor",
+    "reason": "Different specialisation; has Amazon Web Services (AWS) but not Terraform, Kubernetes."
+  },
+  {
+    "resume_id": "R03",
+    "job_id": "J11",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R04",
+    "job_id": "J11",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R09",
+    "job_id": "J11",
+    "label": "poor",
+    "reason": "Different specialisation; has Amazon Web Services (AWS) but not Terraform, Kubernetes."
+  },
+  {
+    "resume_id": "R10",
+    "job_id": "J11",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R12",
+    "job_id": "J11",
+    "label": "partial",
+    "reason": "Has Amazon Web Services (AWS), Terraform but is missing Kubernetes, Microservices, Cloud Architecture."
+  },
+  {
+    "resume_id": "R13",
+    "job_id": "J11",
+    "label": "partial",
+    "reason": "Has Amazon Web Services (AWS), Kubernetes but is missing Terraform, Microservices, Cloud Architecture."
+  },
+  {
+    "resume_id": "R15",
+    "job_id": "J11",
+    "label": "partial",
+    "reason": "Has Amazon Web Services (AWS), Kubernetes but is missing Terraform, Microservices, Cloud Architecture."
+  },
+  {
+    "resume_id": "R16",
+    "job_id": "J11",
+    "label": "strong",
+    "reason": "Covers 5 of 5 required skills (Amazon Web Services (AWS), Terraform, Kubernetes, Microservices) with 8.0 years of experience."
+  },
+  {
+    "resume_id": "R17",
+    "job_id": "J11",
+    "label": "partial",
+    "reason": "Has Amazon Web Services (AWS), Terraform, Kubernetes but is missing Microservices, Cloud Architecture."
+  },
+  {
+    "resume_id": "R19",
+    "job_id": "J11",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R23",
+    "job_id": "J11",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R25",
+    "job_id": "J11",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R27",
+    "job_id": "J11",
+    "label": "poor",
+    "reason": "Different specialisation; has Microservices but not Amazon Web Services (AWS), Terraform."
+  },
+  {
+    "resume_id": "R30",
+    "job_id": "J11",
+    "label": "strong",
+    "reason": "Covers 5 of 5 required skills (Amazon Web Services (AWS), Terraform, Kubernetes, Microservices) with 12.0 years of experience."
+  },
+  {
+    "resume_id": "R31",
+    "job_id": "J11",
+    "label": "strong",
+    "reason": "Covers 5 of 5 required skills (Amazon Web Services (AWS), Terraform, Kubernetes, Microservices) with 8.0 years of experience."
+  },
+  {
+    "resume_id": "R32",
+    "job_id": "J11",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R41",
+    "job_id": "J11",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R42",
+    "job_id": "J11",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R43",
+    "job_id": "J11",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R44",
+    "job_id": "J11",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R45",
+    "job_id": "J11",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R46",
+    "job_id": "J11",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R47",
+    "job_id": "J11",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R48",
+    "job_id": "J11",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R49",
+    "job_id": "J11",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R50",
+    "job_id": "J11",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R01",
+    "job_id": "J12",
+    "label": "partial",
+    "reason": "Has Linux, Vulnerability Assessment but is missing SIEM, Incident Response, Network Security."
+  },
+  {
+    "resume_id": "R02",
+    "job_id": "J12",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R03",
+    "job_id": "J12",
+    "label": "poor",
+    "reason": "Different specialisation; has Linux but not SIEM, Incident Response."
+  },
+  {
+    "resume_id": "R04",
+    "job_id": "J12",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R05",
+    "job_id": "J12",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R06",
+    "job_id": "J12",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R08",
+    "job_id": "J12",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R10",
+    "job_id": "J12",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R14",
+    "job_id": "J12",
+    "label": "poor",
+    "reason": "Different specialisation; has Linux but not SIEM, Incident Response."
+  },
+  {
+    "resume_id": "R15",
+    "job_id": "J12",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R16",
+    "job_id": "J12",
+    "label": "partial",
+    "reason": "Has Incident Response, Linux but is missing SIEM, Network Security, Vulnerability Assessment."
+  },
+  {
+    "resume_id": "R17",
+    "job_id": "J12",
+    "label": "strong",
+    "reason": "Covers 5 of 5 required skills (SIEM, Incident Response, Network Security, Linux) with 5.5 years of experience."
+  },
+  {
+    "resume_id": "R19",
+    "job_id": "J12",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R26",
+    "job_id": "J12",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R30",
+    "job_id": "J12",
+    "label": "partial",
+    "reason": "Has Network Security, Linux, Vulnerability Assessment but is missing SIEM, Incident Response."
+  },
+  {
+    "resume_id": "R31",
+    "job_id": "J12",
+    "label": "partial",
+    "reason": "Has Network Security, Linux but is missing SIEM, Incident Response, Vulnerability Assessment."
+  },
+  {
+    "resume_id": "R32",
+    "job_id": "J12",
+    "label": "strong",
+    "reason": "Covers 5 of 5 required skills (SIEM, Incident Response, Network Security, Linux) with 6.0 years of experience."
+  },
+  {
+    "resume_id": "R33",
+    "job_id": "J12",
+    "label": "strong",
+    "reason": "Covers 5 of 5 required skills (SIEM, Incident Response, Network Security, Linux) with 3.0 years of experience."
+  },
+  {
+    "resume_id": "R41",
+    "job_id": "J12",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R42",
+    "job_id": "J12",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R43",
+    "job_id": "J12",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R44",
+    "job_id": "J12",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R45",
+    "job_id": "J12",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R46",
+    "job_id": "J12",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R47",
+    "job_id": "J12",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R48",
+    "job_id": "J12",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R49",
+    "job_id": "J12",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R50",
+    "job_id": "J12",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R01",
+    "job_id": "J13",
+    "label": "poor",
+    "reason": "Different specialisation; has SQL but not Agile, Scrum."
+  },
+  {
+    "resume_id": "R03",
+    "job_id": "J13",
+    "label": "poor",
+    "reason": "Different specialisation; has SQL but not Agile, Scrum."
+  },
+  {
+    "resume_id": "R08",
+    "job_id": "J13",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R10",
+    "job_id": "J13",
+    "label": "poor",
+    "reason": "Different specialisation; has SQL but not Agile, Scrum."
+  },
+  {
+    "resume_id": "R11",
+    "job_id": "J13",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R12",
+    "job_id": "J13",
+    "label": "poor",
+    "reason": "Different specialisation; has SQL but not Agile, Scrum."
+  },
+  {
+    "resume_id": "R13",
+    "job_id": "J13",
+    "label": "poor",
+    "reason": "Different specialisation; has SQL but not Agile, Scrum."
+  },
+  {
+    "resume_id": "R14",
+    "job_id": "J13",
+    "label": "poor",
+    "reason": "Different specialisation; has SQL but not Agile, Scrum."
+  },
+  {
+    "resume_id": "R18",
+    "job_id": "J13",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R19",
+    "job_id": "J13",
+    "label": "poor",
+    "reason": "Different specialisation; has Jira but not Agile, Scrum."
+  },
+  {
+    "resume_id": "R22",
+    "job_id": "J13",
+    "label": "poor",
+    "reason": "Different specialisation; has Jira but not Agile, Scrum."
+  },
+  {
+    "resume_id": "R24",
+    "job_id": "J13",
+    "label": "partial",
+    "reason": "Has Agile, SQL but is missing Scrum, Jira, Product Management."
+  },
+  {
+    "resume_id": "R25",
+    "job_id": "J13",
+    "label": "partial",
+    "reason": "Has Jira, SQL but is missing Agile, Scrum, Product Management."
+  },
+  {
+    "resume_id": "R26",
+    "job_id": "J13",
+    "label": "strong",
+    "reason": "Covers 5 of 5 required skills (Agile, Scrum, Jira, Product Management) with 6.0 years of experience."
+  },
+  {
+    "resume_id": "R27",
+    "job_id": "J13",
+    "label": "partial",
+    "reason": "Senior Java engineer who knows Agile, Scrum and Jira as a contributor, not as a product manager."
+  },
+  {
+    "resume_id": "R34",
+    "job_id": "J13",
+    "label": "strong",
+    "reason": "Covers 5 of 5 required skills (Agile, Scrum, Jira, Product Management) with 8.5 years of experience."
+  },
+  {
+    "resume_id": "R35",
+    "job_id": "J13",
+    "label": "strong",
+    "reason": "Covers 5 of 5 required skills (Agile, Scrum, Jira, Product Management) with 6.0 years of experience."
+  },
+  {
+    "resume_id": "R38",
+    "job_id": "J13",
+    "label": "partial",
+    "reason": "Has Jira, SQL but is missing Agile, Scrum, Product Management."
+  },
+  {
+    "resume_id": "R41",
+    "job_id": "J13",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R42",
+    "job_id": "J13",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R43",
+    "job_id": "J13",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R44",
+    "job_id": "J13",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R45",
+    "job_id": "J13",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R46",
+    "job_id": "J13",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R47",
+    "job_id": "J13",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R48",
+    "job_id": "J13",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R49",
+    "job_id": "J13",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R50",
+    "job_id": "J13",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R01",
+    "job_id": "J14",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R02",
+    "job_id": "J14",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R03",
+    "job_id": "J14",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R04",
+    "job_id": "J14",
+    "label": "partial",
+    "reason": "Frontend engineer who works from Figma designs; no research, wireframing or prototyping ownership."
+  },
+  {
+    "resume_id": "R05",
+    "job_id": "J14",
+    "label": "partial",
+    "reason": "Developer fluent in Figma handoff; no UX research or design systems experience."
+  },
+  {
+    "resume_id": "R06",
+    "job_id": "J14",
+    "label": "strong",
+    "reason": "Covers 5 of 5 required skills (Figma, Wireframing, Prototyping, User Research) with 7.0 years of experience."
+  },
+  {
+    "resume_id": "R07",
+    "job_id": "J14",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R08",
+    "job_id": "J14",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R09",
+    "job_id": "J14",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R12",
+    "job_id": "J14",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R26",
+    "job_id": "J14",
+    "label": "partial",
+    "reason": "Has Figma, Prototyping, User Research but is missing Wireframing, Design Systems."
+  },
+  {
+    "resume_id": "R28",
+    "job_id": "J14",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R31",
+    "job_id": "J14",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R34",
+    "job_id": "J14",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R35",
+    "job_id": "J14",
+    "label": "partial",
+    "reason": "Has Wireframing, Prototyping but is missing Figma, User Research, Design Systems."
+  },
+  {
+    "resume_id": "R36",
+    "job_id": "J14",
+    "label": "strong",
+    "reason": "Covers 5 of 5 required skills (Figma, Wireframing, Prototyping, User Research) with 6.5 years of experience."
+  },
+  {
+    "resume_id": "R37",
+    "job_id": "J14",
+    "label": "strong",
+    "reason": "Covers 4 of 5 required skills (Figma, Wireframing, Prototyping, User Research) with 4.0 years of experience."
+  },
+  {
+    "resume_id": "R40",
+    "job_id": "J14",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R41",
+    "job_id": "J14",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R42",
+    "job_id": "J14",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R43",
+    "job_id": "J14",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R44",
+    "job_id": "J14",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R45",
+    "job_id": "J14",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R46",
+    "job_id": "J14",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R47",
+    "job_id": "J14",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R48",
+    "job_id": "J14",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R49",
+    "job_id": "J14",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R50",
+    "job_id": "J14",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R01",
+    "job_id": "J15",
+    "label": "poor",
+    "reason": "Different specialisation; has SQL but not SAP, SAP FICO."
+  },
+  {
+    "resume_id": "R03",
+    "job_id": "J15",
+    "label": "poor",
+    "reason": "Different specialisation; has SQL but not SAP, SAP FICO."
+  },
+  {
+    "resume_id": "R04",
+    "job_id": "J15",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R08",
+    "job_id": "J15",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R10",
+    "job_id": "J15",
+    "label": "partial",
+    "reason": "Has SAP, SQL but is missing SAP FICO, ABAP, SAP S/4HANA."
+  },
+  {
+    "resume_id": "R12",
+    "job_id": "J15",
+    "label": "poor",
+    "reason": "Different specialisation; has SQL but not SAP, SAP FICO."
+  },
+  {
+    "resume_id": "R13",
+    "job_id": "J15",
+    "label": "poor",
+    "reason": "Different specialisation; has SQL but not SAP, SAP FICO."
+  },
+  {
+    "resume_id": "R14",
+    "job_id": "J15",
+    "label": "poor",
+    "reason": "Different specialisation; has SQL but not SAP, SAP FICO."
+  },
+  {
+    "resume_id": "R15",
+    "job_id": "J15",
+    "label": "poor",
+    "reason": "Different specialisation; has SQL but not SAP, SAP FICO."
+  },
+  {
+    "resume_id": "R25",
+    "job_id": "J15",
+    "label": "partial",
+    "reason": "Has SAP, SQL but is missing SAP FICO, ABAP, SAP S/4HANA."
+  },
+  {
+    "resume_id": "R33",
+    "job_id": "J15",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R34",
+    "job_id": "J15",
+    "label": "partial",
+    "reason": "Has SAP, SAP S/4HANA, SQL but is missing SAP FICO, ABAP."
+  },
+  {
+    "resume_id": "R36",
+    "job_id": "J15",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R37",
+    "job_id": "J15",
+    "label": "poor",
+    "reason": "Different specialisation with none of the required skills."
+  },
+  {
+    "resume_id": "R38",
+    "job_id": "J15",
+    "label": "strong",
+    "reason": "Covers 5 of 5 required skills (SAP, SAP FICO, ABAP, SAP S/4HANA) with 7.5 years of experience."
+  },
+  {
+    "resume_id": "R39",
+    "job_id": "J15",
+    "label": "strong",
+    "reason": "Covers 4 of 5 required skills (SAP, ABAP, SAP S/4HANA, SQL) with 6.5 years of experience."
+  },
+  {
+    "resume_id": "R40",
+    "job_id": "J15",
+    "label": "strong",
+    "reason": "Covers 4 of 5 required skills (SAP, SAP FICO, SAP S/4HANA, SQL) with 4.5 years of experience."
+  },
+  {
+    "resume_id": "R41",
+    "job_id": "J15",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R42",
+    "job_id": "J15",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R43",
+    "job_id": "J15",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R44",
+    "job_id": "J15",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R45",
+    "job_id": "J15",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R46",
+    "job_id": "J15",
+    "label": "partial",
+    "reason": "Finance user of SAP FICO, not a consultant; no ABAP, S/4HANA or SQL."
+  },
+  {
+    "resume_id": "R47",
+    "job_id": "J15",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R48",
+    "job_id": "J15",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R49",
+    "job_id": "J15",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  },
+  {
+    "resume_id": "R50",
+    "job_id": "J15",
+    "label": "poor",
+    "reason": "Background is outside tech; no real overlap with the required stack."
+  }
+]

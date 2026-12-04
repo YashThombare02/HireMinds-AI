@@ -1,0 +1,656 @@
+[
+  {
+    "name": "Unit Testing",
+    "category": "Testing & QA",
+    "aliases": [
+      "unit testing",
+      "pytest",
+      "jest",
+      "junit",
+      "test driven development",
+      "tdd",
+      "unit tests",
+      "unittest",
+      "python unittest",
+      "junit 5",
+      "pytest-cov",
+      "test-driven development",
+      "vitest"
+    ]
+  },
+  {
+    "name": "Selenium",
+    "category": "Testing & QA",
+    "aliases": [
+      "selenium",
+      "selenium webdriver",
+      "selenium grid",
+      "selenium ide",
+      "webdriver",
+      "selenium python",
+      "selenium java"
+    ]
+  },
+  {
+    "name": "Cypress",
+    "category": "Testing & QA",
+    "aliases": [
+      "cypress",
+      "cypress.io",
+      "cypress testing",
+      "cypress e2e"
+    ]
+  },
+  {
+    "name": "Playwright",
+    "category": "Testing & QA",
+    "aliases": [
+      "playwright",
+      "playwright testing",
+      "playwright test",
+      "microsoft playwright"
+    ]
+  },
+  {
+    "name": "Puppeteer",
+    "category": "Testing & QA",
+    "aliases": [
+      "puppeteer",
+      "headless chrome",
+      "headless browser",
+      "webdriverio",
+      "wdio",
+      "testcafe",
+      "nightwatch",
+      "nightwatch.js",
+      "protractor"
+    ]
+  },
+  {
+    "name": "Appium",
+    "category": "Testing & QA",
+    "aliases": [
+      "appium",
+      "espresso",
+      "xcuitest",
+      "xctest",
+      "uiautomator",
+      "detox",
+      "maestro mobile testing",
+      "mobile test automation",
+      "mobile testing",
+      "browserstack",
+      "sauce labs",
+      "lambdatest"
+    ]
+  },
+  {
+    "name": "Postman",
+    "category": "Testing & QA",
+    "aliases": [
+      "postman",
+      "postman collections",
+      "newman",
+      "insomnia",
+      "bruno api client",
+      "rest assured",
+      "restassured",
+      "karate dsl",
+      "soapui",
+      "soap ui",
+      "readyapi"
+    ]
+  },
+  {
+    "name": "JMeter",
+    "category": "Testing & QA",
+    "aliases": [
+      "jmeter",
+      "apache jmeter",
+      "gatling",
+      "locust",
+      "k6",
+      "loadrunner",
+      "load runner",
+      "blazemeter",
+      "artillery",
+      "neoload",
+      "vegeta",
+      "wrk"
+    ]
+  },
+  {
+    "name": "Mocha",
+    "category": "Testing & QA",
+    "aliases": [
+      "mocha",
+      "chai",
+      "jasmine",
+      "karma",
+      "sinon",
+      "sinon.js",
+      "ava",
+      "supertest",
+      "node tap",
+      "qunit"
+    ],
+    "ambiguous_aliases": [
+      "mocha",
+      "chai",
+      "ava"
+    ]
+  },
+  {
+    "name": "TestNG",
+    "category": "Testing & QA",
+    "aliases": [
+      "testng",
+      "mockito",
+      "powermock",
+      "easymock",
+      "hamcrest",
+      "assertj",
+      "wiremock",
+      "spring test",
+      "junit mockito",
+      "spock framework"
+    ]
+  },
+  {
+    "name": "Cucumber",
+    "category": "Testing & QA",
+    "aliases": [
+      "cucumber",
+      "gherkin",
+      "behave",
+      "specflow",
+      "behat",
+      "cucumber jvm",
+      "pytest-bdd",
+      "jbehave",
+      "serenity bdd"
+    ],
+    "ambiguous_aliases": [
+      "behave",
+      "cucumber"
+    ]
+  },
+  {
+    "name": "Behavior-Driven Development",
+    "category": "Testing & QA",
+    "aliases": [
+      "behavior-driven development",
+      "behavior driven development",
+      "bdd",
+      "acceptance test driven development",
+      "atdd",
+      "specification by example",
+      "given when then"
+    ]
+  },
+  {
+    "name": "Robot Framework",
+    "category": "Testing & QA",
+    "aliases": [
+      "robot framework",
+      "robotframework",
+      "keyword-driven testing",
+      "keyword driven testing",
+      "data-driven testing",
+      "hybrid test framework",
+      "page object model",
+      "pom",
+      "test framework design",
+      "tosca",
+      "tricentis tosca",
+      "katalon",
+      "katalon studio",
+      "ranorex",
+      "testcomplete",
+      "uft",
+      "qtp",
+      "micro focus uft"
+    ],
+    "ambiguous_aliases": [
+      "pom"
+    ]
+  },
+  {
+    "name": "Integration Testing",
+    "category": "Testing & QA",
+    "aliases": [
+      "integration testing",
+      "integration tests",
+      "system integration testing",
+      "sit",
+      "component testing",
+      "testcontainers",
+      "service virtualization",
+      "api integration testing"
+    ],
+    "ambiguous_aliases": [
+      "sit"
+    ]
+  },
+  {
+    "name": "End-to-End Testing",
+    "category": "Testing & QA",
+    "aliases": [
+      "end-to-end testing",
+      "end to end testing",
+      "e2e testing",
+      "e2e tests",
+      "e2e",
+      "functional testing",
+      "ui testing",
+      "ui automation",
+      "gui testing",
+      "browser testing",
+      "cross-browser testing",
+      "visual regression testing",
+      "visual testing",
+      "percy",
+      "chromatic",
+      "applitools"
+    ]
+  },
+  {
+    "name": "Regression Testing",
+    "category": "Testing & QA",
+    "aliases": [
+      "regression testing",
+      "regression tests",
+      "regression suite",
+      "sanity testing",
+      "smoke testing",
+      "smoke tests",
+      "build verification testing",
+      "bvt",
+      "retesting",
+      "confirmation testing"
+    ],
+    "ambiguous_aliases": [
+      "bvt"
+    ]
+  },
+  {
+    "name": "Performance Testing",
+    "category": "Testing & QA",
+    "aliases": [
+      "performance testing",
+      "load testing",
+      "stress testing",
+      "scalability testing",
+      "soak testing",
+      "spike testing",
+      "endurance testing",
+      "benchmarking",
+      "performance benchmarking",
+      "capacity testing",
+      "performance profiling",
+      "profiling"
+    ]
+  },
+  {
+    "name": "Manual Testing",
+    "category": "Testing & QA",
+    "aliases": [
+      "manual testing",
+      "manual qa",
+      "exploratory testing",
+      "ad-hoc testing",
+      "adhoc testing",
+      "black box testing",
+      "white box testing",
+      "gray box testing",
+      "usability testing",
+      "compatibility testing",
+      "localization testing",
+      "i18n testing"
+    ]
+  },
+  {
+    "name": "Test Automation",
+    "category": "Testing & QA",
+    "aliases": [
+      "test automation",
+      "automation testing",
+      "automated testing",
+      "qa automation",
+      "automation framework",
+      "sdet",
+      "test automation framework",
+      "automation scripting",
+      "automated test suites",
+      "test harness",
+      "automation engineer"
+    ],
+    "ambiguous_aliases": [
+      "sdet"
+    ]
+  },
+  {
+    "name": "Test Planning",
+    "category": "Testing & QA",
+    "aliases": [
+      "test planning",
+      "test plans",
+      "test plan",
+      "test strategy",
+      "test estimation",
+      "test management",
+      "test design techniques",
+      "boundary value analysis",
+      "equivalence partitioning",
+      "decision table testing",
+      "risk-based testing",
+      "test coverage",
+      "requirements traceability matrix",
+      "rtm"
+    ],
+    "ambiguous_aliases": [
+      "rtm"
+    ]
+  },
+  {
+    "name": "Test Case Design",
+    "category": "Testing & QA",
+    "aliases": [
+      "test cases",
+      "test case design",
+      "test case writing",
+      "test scenarios",
+      "test scripts",
+      "test data management",
+      "test data",
+      "test documentation",
+      "test reporting",
+      "test execution",
+      "testrail",
+      "zephyr",
+      "qtest",
+      "xray",
+      "xray test management",
+      "testlink",
+      "qase",
+      "practitest"
+    ],
+    "ambiguous_aliases": [
+      "xray"
+    ]
+  },
+  {
+    "name": "Defect Tracking",
+    "category": "Testing & QA",
+    "aliases": [
+      "defect tracking",
+      "bug tracking",
+      "bug reporting",
+      "defect management",
+      "defect lifecycle",
+      "bug life cycle",
+      "bug triage",
+      "bugzilla",
+      "mantis",
+      "root cause analysis",
+      "rca",
+      "defect reports"
+    ],
+    "ambiguous_aliases": [
+      "rca"
+    ]
+  },
+  {
+    "name": "Code Coverage",
+    "category": "Testing & QA",
+    "aliases": [
+      "code coverage",
+      "test coverage analysis",
+      "coverage.py",
+      "istanbul",
+      "nyc",
+      "jacoco",
+      "cobertura",
+      "codecov",
+      "coveralls",
+      "lcov",
+      "mutation testing",
+      "pitest",
+      "stryker",
+      "static analysis testing"
+    ],
+    "ambiguous_aliases": [
+      "nyc"
+    ]
+  },
+  {
+    "name": "Mocking & Stubbing",
+    "category": "Testing & QA",
+    "aliases": [
+      "mocking",
+      "mocks",
+      "stubs",
+      "stubbing",
+      "test doubles",
+      "mock objects",
+      "unittest.mock",
+      "pytest-mock",
+      "responses library",
+      "msw",
+      "mock service worker",
+      "nock",
+      "fixtures",
+      "pytest fixtures",
+      "factory boy",
+      "faker",
+      "test fakes"
+    ],
+    "ambiguous_aliases": [
+      "faker",
+      "fixtures"
+    ]
+  },
+  {
+    "name": "RSpec",
+    "category": "Testing & QA",
+    "aliases": [
+      "rspec",
+      "minitest",
+      "capybara",
+      "factorybot",
+      "factory bot",
+      "simplecov",
+      "phpunit",
+      "pest php",
+      "codeception",
+      "xunit",
+      "nunit",
+      "mstest",
+      "moq",
+      "nsubstitute",
+      "fluentassertions",
+      "go test",
+      "testify",
+      "gomock",
+      "cargo test",
+      "catch2",
+      "googletest",
+      "gtest",
+      "cppunit"
+    ]
+  },
+  {
+    "name": "Testing Library",
+    "category": "Testing & QA",
+    "aliases": [
+      "testing library",
+      "react testing library",
+      "rtl",
+      "enzyme",
+      "vue test utils",
+      "angular testing",
+      "jest dom",
+      "snapshot testing",
+      "component testing react",
+      "storybook testing",
+      "jest snapshots",
+      "dom testing library",
+      "testing-library"
+    ],
+    "ambiguous_aliases": [
+      "rtl"
+    ]
+  },
+  {
+    "name": "Accessibility Testing",
+    "category": "Testing & QA",
+    "aliases": [
+      "accessibility testing",
+      "a11y testing",
+      "axe",
+      "axe-core",
+      "wave tool",
+      "screen reader testing",
+      "nvda",
+      "jaws",
+      "voiceover",
+      "wcag testing",
+      "section 508"
+    ],
+    "ambiguous_aliases": [
+      "axe"
+    ]
+  },
+  {
+    "name": "API Testing",
+    "category": "Testing & QA",
+    "aliases": [
+      "api testing",
+      "rest api testing",
+      "api automation",
+      "web services testing",
+      "soap testing",
+      "graphql testing",
+      "api test automation",
+      "schema validation",
+      "json schema validation",
+      "api validation",
+      "api mocking"
+    ]
+  },
+  {
+    "name": "User Acceptance Testing",
+    "category": "Testing & QA",
+    "aliases": [
+      "user acceptance testing",
+      "uat",
+      "acceptance testing",
+      "alpha testing",
+      "beta testing",
+      "operational acceptance testing",
+      "oat",
+      "release testing",
+      "pre-production testing",
+      "staging validation",
+      "go-live testing"
+    ],
+    "ambiguous_aliases": [
+      "oat"
+    ]
+  },
+  {
+    "name": "Contract Testing",
+    "category": "Testing & QA",
+    "aliases": [
+      "contract testing",
+      "pact",
+      "pact contract testing",
+      "consumer-driven contracts",
+      "consumer driven contract testing",
+      "spring cloud contract",
+      "schemathesis",
+      "dredd",
+      "api contract testing"
+    ],
+    "ambiguous_aliases": [
+      "pact"
+    ]
+  },
+  {
+    "name": "Chaos Engineering",
+    "category": "Testing & QA",
+    "aliases": [
+      "chaos engineering",
+      "chaos monkey",
+      "gremlin chaos",
+      "litmus chaos",
+      "chaos mesh",
+      "fault injection",
+      "resilience testing",
+      "failure testing",
+      "game days",
+      "chaos testing"
+    ]
+  },
+  {
+    "name": "Quality Assurance",
+    "category": "Testing & QA",
+    "aliases": [
+      "quality assurance",
+      "qa",
+      "quality control",
+      "qa testing",
+      "software testing",
+      "qa engineering",
+      "qa processes",
+      "istqb",
+      "software quality",
+      "quality management",
+      "test engineer",
+      "qa analyst",
+      "six sigma testing",
+      "stlc",
+      "software testing life cycle"
+    ],
+    "ambiguous_aliases": [
+      "qa"
+    ]
+  },
+  {
+    "name": "Database Testing",
+    "category": "Testing & QA",
+    "aliases": [
+      "database testing",
+      "data validation testing",
+      "etl testing",
+      "data testing",
+      "sql testing",
+      "data quality testing",
+      "great expectations",
+      "data reconciliation",
+      "backend testing",
+      "dbunit",
+      "data warehouse testing"
+    ]
+  },
+  {
+    "name": "Security Testing in QA",
+    "category": "Testing & QA",
+    "aliases": [
+      "security testing",
+      "qa security testing",
+      "owasp zap",
+      "zap proxy",
+      "zed attack proxy",
+      "fuzz testing",
+      "fuzzing",
+      "afl",
+      "dynamic testing",
+      "injection testing",
+      "sql injection testing"
+    ],
+    "ambiguous_aliases": [
+      "afl"
+    ]
+  }
+]

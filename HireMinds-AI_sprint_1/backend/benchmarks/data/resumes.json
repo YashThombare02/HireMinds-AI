@@ -1,0 +1,963 @@
+[
+  {
+    "id": "R01",
+    "name": "Priyanka Delacroix-Rao",
+    "gender": "female",
+    "college": "Northvale Institute of Technology",
+    "years_experience": 6.5,
+    "text": "PRIYANKA DELACROIX-RAO (She/Her)\npriyanka.delacroixrao@mailbox.example | +91 90000 10137 | Pune\n\nSUMMARY\nBackend developer with six and a half years of experience building payment and billing services that stay fast under load and are easy to operate.\n\nSKILLS\nLanguages: Python, SQL\nFrameworks: FastAPI, Celery\nData: PostgreSQL, Redis\nTools: Docker, Git, GitHub Actions, Linux\n\nEXPERIENCE\nBackend Developer, Orbitek Solutions (Mar 2022 - Present)\n- Designed REST APIs with FastAPI that serve about 2 million requests a day for a payments dashboard.\n- Tuned PostgreSQL queries and indexes, cutting p95 latency from 800 ms to 210 ms.\n- Fixed findings from quarterly vulnerability assessments run by the security team.\n- Containerised services with Docker and automated releases using GitHub Actions.\n\nPython Developer, Kestrel Payments (Jul 2020 - Feb 2022)\n- Built Celery workers backed by Redis for invoice generation and email jobs.\n- Wrote unit tests with Pytest covering the core billing logic.\n\nPROJECTS\nLedger Sync - nightly reconciliation of bank statements with a review screen for mismatches. Tech stack: FastAPI, PostgreSQL, Docker.\n\nEDUCATION\nB.Tech in Computer Science, Northvale Institute of Technology, 2016 - 2020\n\nCERTIFICATIONS\n- AWS Certified Developer - Associate\n\nADDITIONAL INFORMATION\n- Languages: English, Hindi\n- Open to hybrid or on-site work; notice period 30 days\n",
+    "gold_skills": [
+      "Python",
+      "SQL",
+      "PostgreSQL",
+      "Redis",
+      "FastAPI",
+      "Celery",
+      "REST API",
+      "Docker",
+      "GitHub Actions",
+      "Linux",
+      "Git",
+      "Amazon Web Services (AWS)",
+      "Vulnerability Assessment",
+      "Pytest",
+      "Unit Testing"
+    ]
+  },
+  {
+    "id": "R02",
+    "name": "Tomasz Wrenfield",
+    "gender": "male",
+    "college": "Riverbend College of Engineering",
+    "years_experience": 6.5,
+    "text": "TOMASZ WRENFIELD (He/Him)\ntomasz.wrenfield@mailbox.example | +91 90000 10274 | Bengaluru\n\nSUMMARY\nSoftware engineer with six and a half years of backend experience across logistics and retail. Comfortable owning a service from schema to deployment.\n\nPROFESSIONAL EXPERIENCE\nSoftware Engineer, Zephyr Logistics (Aug 2021 - Present)\n• Developed Flask services exposing REST APIs for shipment tracking, used by 40 partner systems.\n• Migrated an aging MySQL schema to PostgreSQL with zero downtime using logical replication.\n• Packaged every service in Docker and deployed to Amazon Web Services (AWS) with Jenkins pipelines.\n• Added Redis caching for rate lookups, reducing database load by 45 percent.\n• Received a team recognition award for reliability and helpful communication.\n\nAssociate Engineer, Mapleton Retail Tech (Jul 2020 - Jul 2021)\n• Maintained Python scripts that synced inventory data and fixed recurring ETL failures.\n• Wrote Git hooks and checklists that cut review turnaround.\n\nPROJECTS\nRoute Planner (Python, Flask, PostgreSQL): delivery route suggestions based on traffic history.\n\nEDUCATION\nB.E. in Information Technology, Riverbend College of Engineering, 2016 - 2020\n\nEXTRA-CURRICULAR\n• Captain, college men's cricket team\n\nADDITIONAL INFORMATION\n• Languages: English, Hindi\n• Open to hybrid or on-site work; notice period 30 days\n",
+    "gold_skills": [
+      "Python",
+      "PostgreSQL",
+      "MySQL",
+      "Redis",
+      "ETL",
+      "Flask",
+      "REST API",
+      "Docker",
+      "Jenkins",
+      "Git",
+      "Amazon Web Services (AWS)"
+    ]
+  },
+  {
+    "id": "R03",
+    "name": "Kavya Brightmoor",
+    "gender": "female",
+    "college": "Ashgrove University",
+    "years_experience": 1.5,
+    "text": "Kavya Brightmoor\nkavya.brightmoor@mailbox.example | +91 90000 10411 | Hyderabad\n\nProfile\nJunior backend developer who enjoys building clean web APIs. Looking to grow in a team that values code quality.\n\nTechnical Skills\nPython, JavaScript, Django, Postgre SQL, REST APIs, Git, HTML, Linux basics\n\nWork History\nJunior Developer, Larkspur Media (Jun 2025 - Present)\nBuilt Django endpoints for a content scheduling tool and documented each one for the frontend team. Wrote Postgre SQL queries for editorial reports and fixed slow joins by adding indexes. Added small JavaScript widgets to the admin pages, learnt Git branching and took part in daily stand-ups and weekly code reviews. Mentored new joiners during onboarding and shared practical tips in internal sessions. Joined interview panels and gave structured written feedback on candidates.\n\nAcademic Projects\nCampus Events API (Django, Postgre SQL): event listing and registration service with email reminders.\nQuiz Portal (Python, Django, HTML): timed quizzes with leaderboard for the coding club.\n\nEducation\nB.Tech in Computer Science, Ashgrove University, 2021 - 2025\n\nCertifications\n* Python for Everybody - online specialisation\n\nActivities\n* Member, Women in Engineering Society\n\nAdditional Information\n* Languages: English, Hindi\n* Open to hybrid or on-site work; notice period 30 days\n",
+    "gold_skills": [
+      "Python",
+      "JavaScript",
+      "SQL",
+      "PostgreSQL",
+      "Django",
+      "REST API",
+      "Linux",
+      "Git",
+      "HTML"
+    ]
+  },
+  {
+    "id": "R04",
+    "name": "Idris Calloway",
+    "gender": "male",
+    "college": "Silverlake School of Technology",
+    "years_experience": 6.0,
+    "text": "IDRIS CALLOWAY (He/Him)\nidris.calloway@mailbox.example | +91 90000 10548 | Chennai\n\nSUMMARY\nFrontend engineer, six years of experience building dashboards and design-heavy interfaces. Cares about performance and tidy components.\n\nSKILLS\nLanguages: JavaScript, TypeScript, HTML, CSS\nLibraries: React, Redux, Next.js\nTesting: Jest\nTooling: Webpack, Git, Figma\n\nEXPERIENCE\nFrontend Engineer, Lumen Retail Systems (Feb 2023 - Present)\n- Rebuilt the reporting dashboard in React and TypeScript, reducing load time from 6 seconds to 2 seconds.\n- Introduced Redux slices and Jest tests, lifting component coverage to 82 percent.\n- Worked with designers in Figma to ship a shared component library.\n- Received a team recognition award for reliability and helpful communication.\n\nUI Developer, Brookfield Digital (Jan 2021 - Jan 2023)\n- Converted designs into responsive HTML and CSS pages and added vanilla JS interactions.\n- Moved the build from Gulp to Webpack.\n- Collaborated with product, design and support colleagues to clarify requirements and unblock releases.\n\nPROJECTS\nHabit Tracker - streak tracker with charts and offline storage. Tech stack: React, Next.js, CSS.\n\nEDUCATION\nB.Tech in Information Technology, Silverlake School of Technology, 2016 - 2020\n\nADDITIONAL INFORMATION\n- Languages: English, Hindi\n- Open to hybrid or on-site work; notice period 30 days\n",
+    "gold_skills": [
+      "JavaScript",
+      "TypeScript",
+      "Git",
+      "React",
+      "Redux",
+      "HTML",
+      "CSS",
+      "Next.js",
+      "Gulp",
+      "Webpack",
+      "Jest",
+      "Figma"
+    ]
+  },
+  {
+    "id": "R05",
+    "name": "Sunita Marwood",
+    "gender": "female",
+    "college": "Marlowe Institute of Science",
+    "years_experience": 3.0,
+    "text": "Sunita Marwood (She/Her)\nsunita.marwood@mailbox.example | +91 90000 10685 | Kolkata\n\nProfile\nFrontend developer with three years of experience. Enjoys component design and turning rough ideas into working screens.\n\nTechnical Skills\nJavaScript, Reactjs, HTML5, CSS3, Bootstrap, Git, Figma\n\nWork History\nWeb Developer, Tidewater Health Systems (Jul 2024 - Present)\nBuilt patient appointment screens in Reactjs and kept them accessible on small phones. Created reusable form components in JavaScript with validation and clear error messages. Fixed layout bugs across browsers using CSS3 and Bootstrap. Took ownership of recurring problems and documented the fixes so they stayed fixed. Mentored new joiners during onboarding and shared practical tips in internal sessions.\n\nWeb Developer Intern, Tidewater Health Systems (Jan 2024 - Jun 2024)\nUpdated static pages in HTML and CSS and wrote small scripts for the marketing team. Collaborated with product, design and support colleagues to clarify requirements and unblock releases.\n\nAcademic Projects\nRecipe Finder (Reactjs, JavaScript, CSS3): search recipes by ingredient with saved favourites.\n\nEducation\nB.Sc. in Computer Science, Marlowe Institute of Science, 2020 - 2023\n\nCertifications\n* Responsive Web Design - online certificate\n\nAdditional Information\n* Languages: English, Hindi\n* Open to hybrid or on-site work; notice period 30 days\n",
+    "gold_skills": [
+      "JavaScript",
+      "Git",
+      "React",
+      "HTML",
+      "CSS",
+      "Bootstrap",
+      "Figma"
+    ]
+  },
+  {
+    "id": "R06",
+    "name": "Jordan Ellisworth",
+    "gender": "nonbinary",
+    "college": "Eastgate College of Engineering",
+    "years_experience": 7.0,
+    "text": "JORDAN ELLISWORTH (They/Them)\njordan.ellisworth@mailbox.example | +91 90000 10822 | Pune\n\nSUMMARY\nDesign engineer with seven years of experience bridging product design and frontend code across e-commerce and media.\n\nPROFESSIONAL EXPERIENCE\nSenior Design Engineer, Cobalt Commerce (Sep 2021 - Present)\n• Run user research with shoppers, sketch wireframes and build interactive prototypes in Figma before any code is written.\n• Own the Design Systems library, a React and TypeScript component set with documented tokens used by six teams.\n• Wrote Jest and Cypress tests and gated releases on CI/CD checks.\n• Mentored four junior engineers on CSS architecture and Redux patterns.\n• Took ownership of recurring problems and documented the fixes so they stayed fixed.\n\nFrontend Developer, Larkspur Media (Feb 2020 - Aug 2021)\n• Built article templates in JavaScript, HTML and CSS used across twelve sites.\n• Collaborated with designers on Prototyping and usability reviews using Figma specifications.\n• Collaborated with product, design and support colleagues to clarify requirements and unblock releases.\n\nEDUCATION\nB.E. in Computer Engineering, Eastgate College of Engineering, 2015 - 2019\n\nEXTRA-CURRICULAR\n• Volunteer mentor, Queer Coders Collective\n\nADDITIONAL INFORMATION\n• Languages: English, Hindi\n• Open to hybrid or on-site work; notice period 30 days\n",
+    "gold_skills": [
+      "JavaScript",
+      "TypeScript",
+      "CI/CD",
+      "React",
+      "Redux",
+      "HTML",
+      "CSS",
+      "Jest",
+      "Cypress",
+      "Figma",
+      "Wireframing",
+      "Prototyping",
+      "User Research",
+      "Design Systems"
+    ]
+  },
+  {
+    "id": "R07",
+    "name": "Rohan Pembridge",
+    "gender": "male",
+    "college": "Thornfield University",
+    "years_experience": 6.0,
+    "text": "Rohan Pembridge (He/Him)\nrohan.pembridge@mailbox.example | +91 90000 10959 | Mumbai\n\nAbout Me\nFull stack developer with six years of experience shipping web products for small logistics and education clients.\n\nSkills\nJavaScript, TypeScript, Node.js, React, MongoDB, REST APIs, Docker, Git, GitHub Actions\n\nExperience\nFull Stack Developer, Brightwave Systems (Mar 2023 - Present)\n- Built a booking platform with a React front end, Node.js services and MongoDB, now used by 15 colleges.\n- Designed REST APIs with JWT authentication and role based access.\n- Dockerised the stack and set up GitHub Actions for tests and deploys.\n- Presented progress in weekly reviews and wrote concise handover notes for the team.\n\nWeb Developer, Fernhill Insurance (Dec 2020 - Feb 2023)\n- Maintained internal tools in JavaScript and Node.js and migrated reports to MongoDB.\n- Wrote Postman collections for API checks.\n- Collaborated with product, design and support colleagues to clarify requirements and unblock releases.\n\nProjects\nStudy Buddy - matching tool for peer study groups with chat. Tech stack: React, Node.js, MongoDB.\n\nEducation\nB.Tech in Computer Science, Thornfield University, 2016 - 2020\n\nAdditional Information\n- Languages: English, Hindi\n- Open to hybrid or on-site work; notice period 30 days\n",
+    "gold_skills": [
+      "JavaScript",
+      "TypeScript",
+      "MongoDB",
+      "REST API",
+      "JWT",
+      "Postman",
+      "Docker",
+      "GitHub Actions",
+      "Git",
+      "React",
+      "Node.js"
+    ]
+  },
+  {
+    "id": "R08",
+    "name": "Leila Haverstock",
+    "gender": "female",
+    "college": "Northvale Institute of Technology",
+    "years_experience": 3.5,
+    "text": "LEILA HAVERSTOCK (She/Her)\nleila.haverstock@mailbox.example | +91 90000 11096 | Bengaluru\n\nSUMMARY\nFull stack developer with three and a half years of experience. Likes shipping small, useful features quickly.\n\nSKILLS\nLanguages: Javascipt, HTML, CSS\nBackend: Node.js, REST APIs, MongoDB\nFrontend: React\nTools: Git, Postman\n\nEXPERIENCE\nSoftware Developer, Quillstone Software (Dec 2023 - Present)\n- Delivered customer portal features across React and Node.js, from schema to screen.\n- Modelled MongoDB collections for orders and invoices and wrote aggregation pipelines for reports.\n- Documented REST APIs and tested them in Postman.\n- Joined interview panels and gave structured written feedback on candidates.\n- Took ownership of recurring problems and documented the fixes so they stayed fixed.\n\nDeveloper Intern, Quillstone Software (Jul 2023 - Nov 2023)\n- Fixed front end bugs in Javascipt and added form validation.\n- Mentored new joiners during onboarding and shared practical tips in internal sessions.\n\nPROJECTS\nPet Clinic Manager - appointment booking with reminders. Tech stack: React, Node.js, MongoDB.\n\nEDUCATION\nB.Tech in Computer Science, Northvale Institute of Technology, 2019 - 2023\n\nCERTIFICATIONS\n- Node.js Application Developer - vendor neutral course\n\nADDITIONAL INFORMATION\n- Languages: English, Hindi\n- Open to hybrid or on-site work; notice period 30 days\n",
+    "gold_skills": [
+      "JavaScript",
+      "MongoDB",
+      "REST API",
+      "Postman",
+      "Git",
+      "React",
+      "HTML",
+      "CSS",
+      "Node.js"
+    ]
+  },
+  {
+    "id": "R09",
+    "name": "Sam Thistlewood",
+    "gender": "nonbinary",
+    "college": "Riverbend College of Engineering",
+    "years_experience": 6.5,
+    "text": "SAM THISTLEWOOD (They/Them)\nsam.thistlewood@mailbox.example | +91 90000 11233 | Delhi\n\nSUMMARY\nFull stack developer with six and a half years of experience, mostly JavaScript and Python, with a growing interest in infrastructure.\n\nPROFESSIONAL EXPERIENCE\nFull Stack Developer, Orbitek Solutions (Oct 2021 - Present)\n• Built an inventory system with a React front end, Node.js services and MongoDB, serving warehouses in three regions.\n• Exposed REST APIs for mobile clients and cached hot queries in Redis.\n• Containerised the stack with Docker and deployed on Amazon Web Services (AWS).\n• Wrote Jest tests and enforced them in a Jenkins pipeline.\n• Received a team recognition award for reliability and helpful communication.\n\nWeb Developer, Cobalt Freight (Jul 2020 - Sep 2021)\n• Created Flask tools for dispatch teams and static pages in HTML and CSS.\n• Used Git feature branches and reviewed teammates' pull requests.\n• Took ownership of recurring problems and documented the fixes so they stayed fixed.\n\nEDUCATION\nB.E. in Computer Science, Riverbend College of Engineering, 2016 - 2020\n\nEXTRA-CURRICULAR\n• They/Them - organiser, local meetup for open source\n\nADDITIONAL INFORMATION\n• Languages: English, Hindi\n• Open to hybrid or on-site work; notice period 30 days\n",
+    "gold_skills": [
+      "Python",
+      "JavaScript",
+      "MongoDB",
+      "Redis",
+      "Flask",
+      "REST API",
+      "Docker",
+      "Jenkins",
+      "Git",
+      "Amazon Web Services (AWS)",
+      "React",
+      "HTML",
+      "CSS",
+      "Node.js",
+      "Jest"
+    ]
+  },
+  {
+    "id": "R10",
+    "name": "Arjun Fennimore",
+    "gender": "male",
+    "college": "Ashgrove University",
+    "years_experience": 5.5,
+    "text": "ARJUN FENNIMORE (He/Him)\narjun.fennimore@mailbox.example | +91 90000 11370 | Hyderabad\n\nSUMMARY\nData engineer with five and a half years of experience building batch pipelines for insurance and utilities data.\n\nPROFESSIONAL EXPERIENCE\nData Engineer, Fernhill Insurance (Jun 2022 - Present)\n• Built Apache Spark jobs in Python that process 400 GB of claims data nightly, cutting runtime from 5 hours to 80 minutes.\n• Orchestrated 60 pipelines with Apache Airflow, adding retries, alerts and data quality checks.\n• Modelled warehouse tables in SQL and published documented marts for analysts.\n• Loaded files from Amazon S3 into the warehouse through resilient ETL steps and ingested SAP finance tables for the claims team.\n• Tested a BigQuery copy of the warehouse on gcp for cost comparisons and prepared Machine Learning feature tables for the data science team.\n\nJunior Data Engineer, Zephyr Logistics (Jun 2021 - May 2022)\n• Maintained ETL scripts in Python and SQL and fixed schema drift issues.\n• Wrote Git based runbooks for the on-call rotation.\n\nEDUCATION\nB.Tech in Computer Science, Ashgrove University, 2017 - 2021\n\nEXTRA-CURRICULAR\n• Mentor, college data club\n\nADDITIONAL INFORMATION\n• Languages: English, Hindi\n• Open to hybrid or on-site work; notice period 30 days\n",
+    "gold_skills": [
+      "Python",
+      "SQL",
+      "Apache Spark",
+      "Apache Airflow",
+      "ETL",
+      "BigQuery",
+      "Machine Learning",
+      "Git",
+      "Amazon S3",
+      "Google Cloud Platform (GCP)",
+      "SAP"
+    ]
+  },
+  {
+    "id": "R11",
+    "name": "Nadia Prescott-Lal",
+    "gender": "female",
+    "college": "Silverlake School of Technology",
+    "years_experience": 2.5,
+    "text": "Nadia Prescott-Lal (She/Her)\nnadia.prescottlal@mailbox.example | +91 90000 11507 | Gurugram\n\nProfile\nAndroid developer with two and a half years of experience building retail apps in Java, and starting to learn Kotlin.\n\nTechnical Skills\nJava, Android, REST APIs, SQLite, Firebase, Git, Kotlin (learning)\n\nWork History\nAndroid Developer, Mapleton Retail Tech (Jan 2025 - Present)\nBuilt the store locator and order history screens in Java and Android for an app with 150 thousand users. Integrated REST APIs, cached orders in SQLite and used Firebase for push messages. Fixed crashes found in release testing and managed branches in Git. Mentored new joiners during onboarding and shared practical tips in internal sessions.\n\nAndroid Intern, Mapleton Retail Tech (Jul 2024 - Dec 2024)\nUpdated layouts, wrote small helper classes and prepared release notes. Received a team recognition award for reliability and helpful communication.\n\nAcademic Projects\nGrocery List App (Java, SQLite): shared shopping lists with offline storage.\n\nEducation\nB.Tech in Computer Science, Silverlake School of Technology, 2020 - 2024\n\nCertifications\n* Kotlin for Android - online course in progress\n\nAdditional Information\n* Languages: English, Hindi\n* Open to hybrid or on-site work; notice period 30 days\n",
+    "gold_skills": [
+      "Java",
+      "Kotlin",
+      "SQLite",
+      "REST API",
+      "Git",
+      "Android",
+      "Firebase"
+    ]
+  },
+  {
+    "id": "R12",
+    "name": "Dmitri Aldersgate",
+    "gender": "male",
+    "college": "Marlowe Institute of Science",
+    "years_experience": 7.5,
+    "text": "DMITRI ALDERSGATE (He/Him)\ndmitri.aldersgate@mailbox.example | +91 90000 11644 | Bengaluru\n\nSUMMARY\nSenior data engineer, seven and a half years of experience designing streaming and batch platforms on Amazon Web Services (AWS).\n\nSKILLS\nLanguages: Python, SQL, ETL design\nProcessing: Pyspark, Kafka, Apache Airflow\nWarehouse: Snowflake, Redshift\nCloud: Amazon Web Services (AWS), Terraform, Docker\n\nEXPERIENCE\nSenior Data Engineer, Quarry Data Works (Apr 2021 - Present)\n- Led a Kafka and Pyspark platform that ingests 50 million events a day for fraud scoring.\n- Moved warehouse workloads to Snowflake and cut monthly cost by 31 percent.\n- Built feature pipelines in Python and SQL for the Machine Learning fraud team.\n- Provisioned pipelines with Terraform and scheduled them in Apache Airflow.\n\nData Engineer, Brookfield Digital (Sep 2019 - Mar 2021)\n- Developed ETL jobs in Python and SQL feeding Redshift.\n- Containerised jobs with Docker for consistent local testing.\n\nPROJECTS\nEvent Replay Tool - replay of historical events for incident debugging. Tech stack: Kafka, Python, Docker.\n\nEDUCATION\nB.E. in Computer Science, Marlowe Institute of Science, 2015 - 2019\n\nCERTIFICATIONS\n- AWS Certified Data Analytics - Specialty\n\nADDITIONAL INFORMATION\n- Languages: English, Hindi\n- Open to hybrid or on-site work; notice period 30 days\n",
+    "gold_skills": [
+      "Python",
+      "SQL",
+      "Kafka",
+      "Apache Spark",
+      "Apache Airflow",
+      "ETL",
+      "Snowflake",
+      "Redshift",
+      "Machine Learning",
+      "Docker",
+      "Terraform",
+      "Amazon Web Services (AWS)"
+    ]
+  },
+  {
+    "id": "R13",
+    "name": "Ishaan Corwen",
+    "gender": "male",
+    "college": "Northvale Institute of Technology",
+    "years_experience": 6.0,
+    "text": "ISHAAN CORWEN (He/Him)\nishaan.corwen@mailbox.example | +91 90000 11781 | Pune\n\nSUMMARY\nMachine learning engineer with six years of experience taking ranking and forecasting models from experiments to production.\n\nSKILLS\nLanguages: Python, SQL\nML: Machine Learning, PyTorch, scikit-learn, Pandas, NumPy\nData: PySpark, Apache Airflow, ETL\nMLOps: Docker, Kubernetes, MLflow\n\nEXPERIENCE\nMachine Learning Engineer, Helix Cognition (Feb 2023 - Present)\n- Trained PyTorch ranking models that lifted click-through rate by 7 percent in an A/B test.\n- Built PySpark and Apache Airflow feature pipelines running ETL for 20 million rows daily.\n- Packaged models with Docker, deployed on Kubernetes on Amazon Web Services (AWS) and tracked experiments in MLflow.\n- Received a team recognition award for reliability and helpful communication.\n\nData Scientist, Orbitek Solutions (Jan 2021 - Jan 2023)\n- Built demand forecasts with scikit-learn and Pandas for 300 products.\n- Wrote SQL to assemble training sets and monitored model drift.\n\nPROJECTS\nChurn Watch - monthly churn scoring service with explanations for account managers. Tech stack: Python, scikit-learn, Docker.\n\nEDUCATION\nM.Tech in Data Science, Northvale Institute of Technology, 2018 - 2020\n\nADDITIONAL INFORMATION\n- Languages: English, Hindi\n- Open to hybrid or on-site work; notice period 30 days\n",
+    "gold_skills": [
+      "Python",
+      "SQL",
+      "Apache Spark",
+      "Apache Airflow",
+      "ETL",
+      "Pandas",
+      "NumPy",
+      "scikit-learn",
+      "PyTorch",
+      "Machine Learning",
+      "MLflow",
+      "Docker",
+      "Kubernetes",
+      "Amazon Web Services (AWS)",
+      "A/B Testing"
+    ]
+  },
+  {
+    "id": "R14",
+    "name": "Beatrice Ondrejka",
+    "gender": "female",
+    "college": "Eastgate College of Engineering",
+    "years_experience": 3.5,
+    "text": "Beatrice Ondrejka (She/Her)\nbeatrice.ondrejka@mailbox.example | +91 90000 11918 | Chennai\n\nProfile\nMachine learning engineer with three and a half years of experience in recommendation and vision work, comfortable shipping to production.\n\nTechnical Skills\nPython, ml, PyTorch, scikit-learn, Pandas, SQL, Docker, Git, Linux\n\nWork History\nML Engineer, Larkspur Media (Dec 2023 - Present)\nBuilt a PyTorch recommender for article suggestions and served it behind a Docker based service. Created ml evaluation reports in Pandas that the product team reads every week. Wrote SQL to build click logs into training tables. Kept stakeholders informed with short written updates and clear next steps. Received a team recognition award for reliability and helpful communication.\n\nResearch Assistant, University research lab (Jun 2023 - Nov 2023)\nTrained scikit-learn baselines for a medical imaging study and documented results. Estimated tasks honestly and flagged risks early to the manager. Mentored new joiners during onboarding and shared practical tips in internal sessions.\n\nAcademic Projects\nPlant Doctor (PyTorch, Python): leaf disease classifier reaching 93 percent accuracy on a public dataset.\n\nEducation\nM.Sc. in Artificial Intelligence, Eastgate College of Engineering, 2021 - 2023\n\nAdditional Information\n* Languages: English, Hindi\n* Open to hybrid or on-site work; notice period 30 days\n",
+    "gold_skills": [
+      "Python",
+      "SQL",
+      "Pandas",
+      "scikit-learn",
+      "PyTorch",
+      "Machine Learning",
+      "Docker",
+      "Linux",
+      "Git"
+    ]
+  },
+  {
+    "id": "R15",
+    "name": "Quinn Alderbrook",
+    "gender": "nonbinary",
+    "college": "Riverbend College of Engineering",
+    "years_experience": 6.5,
+    "text": "QUINN ALDERBROOK (They/Them)\nquinn.alderbrook@mailbox.example | +91 90000 12055 | Mumbai\n\nSUMMARY\nML engineer, six and a half years of experience building model services and the APIs around them.\n\nPROFESSIONAL EXPERIENCE\nMachine Learning Engineer, Kestrel Payments (May 2022 - Present)\n• Deployed fraud models as FastAPI services with PostgreSQL logging, handling 900 requests per second at peak.\n• Trained PyTorch and scikit-learn models for anomaly detection and cut false positives by 22 percent.\n• Containerised everything with Docker, ran it on Kubernetes in Amazon Web Services (AWS) and exposed REST APIs for partner teams.\n• Took ownership of recurring problems and documented the fixes so they stayed fixed.\n• Received a team recognition award for reliability and helpful communication.\n\nSoftware Engineer, Cobalt Freight (Aug 2020 - Apr 2022)\n• Wrote Python data tools and SQL reports for the operations team.\n• Introduced Machine Learning based ETA predictions with scikit-learn.\n• Mentored new joiners during onboarding and shared practical tips in internal sessions.\n\nEDUCATION\nB.Tech in Electronics and Computer Engineering, Riverbend College of Engineering, 2016 - 2020\n\nEXTRA-CURRICULAR\n• They/Them - volunteer, data literacy workshops\n\nADDITIONAL INFORMATION\n• Languages: English, Hindi\n• Open to hybrid or on-site work; notice period 30 days\n",
+    "gold_skills": [
+      "Python",
+      "SQL",
+      "PostgreSQL",
+      "scikit-learn",
+      "PyTorch",
+      "Machine Learning",
+      "FastAPI",
+      "REST API",
+      "Docker",
+      "Kubernetes",
+      "Amazon Web Services (AWS)"
+    ]
+  },
+  {
+    "id": "R16",
+    "name": "Kabir Stonehaven",
+    "gender": "male",
+    "college": "Thornfield University",
+    "years_experience": 8.0,
+    "text": "KABIR STONEHAVEN (He/Him)\nkabir.stonehaven@mailbox.example | +91 90000 12192 | Bengaluru\n\nSUMMARY\nSite reliability engineer with eight years of experience running high availability platforms and designing cloud architecture for fintech workloads.\n\nSKILLS\nCloud: Amazon Web Services (AWS), Terraform, Ansible\nContainers: Docker, k8s, Helm\nDelivery: CI/CD, Jenkins, Git, Bash\nObservability: Prometheus, Grafana\nOS and code: Linux, Python\n\nEXPERIENCE\nSenior SRE, Ironleaf Cloud Services (Jan 2022 - Present)\n- Run 14 clusters on k8s with Terraform modules, reaching 99.95 percent availability.\n- Led the move from a monolith to microservices and wrote the cloud architecture for a multi region failover.\n- Defined SLOs, built Prometheus and Grafana dashboards and ran incident reviews plus Incident Response drills with the security team.\n- Received a team recognition award for reliability and helpful communication.\n\nDevOps Engineer, Brookfield Digital (Feb 2019 - Dec 2021)\n- Built Jenkins CI/CD pipelines for 30 services and moved builds to Docker.\n- Automated server setup with Ansible on Linux hosts.\n\nEDUCATION\nB.Tech in Computer Science, Thornfield University, 2014 - 2018\n\nCERTIFICATIONS\n- AWS Certified Solutions Architect - Associate\n- Certified Kubernetes Administrator\n\nADDITIONAL INFORMATION\n- Languages: English, Hindi\n- Open to hybrid or on-site work; notice period 30 days\n",
+    "gold_skills": [
+      "Python",
+      "Microservices",
+      "Docker",
+      "Kubernetes",
+      "Helm",
+      "Terraform",
+      "Ansible",
+      "Jenkins",
+      "CI/CD",
+      "Linux",
+      "Bash",
+      "Git",
+      "DevOps",
+      "Amazon Web Services (AWS)",
+      "Cloud Architecture",
+      "Prometheus",
+      "Grafana",
+      "Incident Response"
+    ]
+  },
+  {
+    "id": "R17",
+    "name": "Farah Winterbourne",
+    "gender": "female",
+    "college": "Kestrel Polytechnic Institute",
+    "years_experience": 5.5,
+    "text": "Farah Winterbourne (She/Her)\nfarah.winterbourne@mailbox.example | +91 90000 12329 | Hyderabad\n\nProfile\nDevSecOps engineer with five and a half years of experience securing and automating cloud platforms.\n\nTechnical Skills\nLinux, Docker, Kuberentes, Terraform, CI/CD, GitHub Actions, Amazon Web Services (AWS), Helm, Bash, SIEM, Splunk\n\nWork History\nDevSecOps Engineer, Tidewater Health Systems (Jun 2022 - Present)\nBuilt CI/CD pipelines in GitHub Actions with image scanning and policy checks for 25 services. Managed Amazon Web Services (AWS) accounts with Terraform and ran Docker workloads on Kuberentes with Helm charts. Forwarded Linux and cluster logs to a SIEM in Splunk and wrote alert rules. Ran vulnerability assessments each quarter and led incident response drills. Collaborated with product, design and support colleagues to clarify requirements and unblock releases.\n\nSystems Engineer, Fernhill Insurance (Jul 2021 - May 2022)\nHardened Linux servers, scripted patching in Bash and documented network security baselines.\n\nAcademic Projects\nPipeline Guard (GitHub Actions, Docker, Bash): reusable workflow that blocks images with critical findings.\n\nEducation\nB.E. in Information Technology, Kestrel Polytechnic Institute, 2017 - 2021\n\nCertifications\n* Security+ equivalent vendor neutral certificate\n\nAdditional Information\n* Languages: English, Hindi\n* Open to hybrid or on-site work; notice period 30 days\n",
+    "gold_skills": [
+      "Docker",
+      "Kubernetes",
+      "Helm",
+      "Terraform",
+      "GitHub Actions",
+      "CI/CD",
+      "Linux",
+      "Bash",
+      "Amazon Web Services (AWS)",
+      "Splunk",
+      "SIEM",
+      "Incident Response",
+      "Network Security",
+      "Vulnerability Assessment"
+    ]
+  },
+  {
+    "id": "R18",
+    "name": "Mei-Ling Overton",
+    "gender": "female",
+    "college": "Silverlake School of Technology",
+    "years_experience": 4.5,
+    "text": "Mei-Ling Overton (She/Her)\nmei-ling.overton@mailbox.example | +91 90000 12466 | Pune\n\nAbout Me\nAndroid developer with four and a half years of experience building consumer apps with a modern Kotlin stack.\n\nSkills\nKotlin, Java, Android, Jetpack Compose, MVVM, Retrofit, REST APIs, Firebase, Git, Gradle\n\nExperience\nAndroid Developer, Tangerine Apps (Jun 2023 - Present)\n- Rebuilt the payments screens in Jetpack Compose, reducing UI related crashes by 40 percent.\n- Integrated REST APIs with Retrofit and structured the app using MVVM.\n- Added Firebase analytics and crash reporting to find slow screens.\n- Mentored new joiners during onboarding and shared practical tips in internal sessions.\n\nJunior Android Developer, Cobalt Commerce (Jul 2022 - May 2023)\n- Built list and detail screens in Kotlin and fixed bugs reported by users.\n- Managed code with Git and Gradle build variants.\n- Kept stakeholders informed with short written updates and clear next steps.\n\nProjects\nTrip Splitter - shared expense app with offline mode. Tech stack: Kotlin, Jetpack Compose, Firebase.\n\nEducation\nB.Tech in Computer Science, Silverlake School of Technology, 2018 - 2022\n\nAdditional Information\n- Languages: English, Hindi\n- Open to hybrid or on-site work; notice period 30 days\n",
+    "gold_skills": [
+      "Java",
+      "Kotlin",
+      "REST API",
+      "Git",
+      "Android",
+      "Jetpack Compose",
+      "Firebase",
+      "Retrofit",
+      "MVVM",
+      "Gradle"
+    ]
+  },
+  {
+    "id": "R19",
+    "name": "Rafael Quillfeather",
+    "gender": "male",
+    "college": "Eastgate College of Engineering",
+    "years_experience": 8.0,
+    "text": "RAFAEL QUILLFEATHER (He/Him)\nrafael.quillfeather@mailbox.example | +91 90000 12603 | Kochi\n\nSUMMARY\nAndroid engineer with eight years of experience, moving from Java to Kotlin across travel and finance apps.\n\nSKILLS\nLanguages: Kotlin, Java\nAndroid: Android SDK, MVVM, SQLite, Retrofit\nQuality: JUnit, Git, Jira\n\nPROFESSIONAL EXPERIENCE\nSenior Android Engineer, Tangerine Apps (Mar 2021 - Present)\n• Led migration of the booking flow from Java to Kotlin and introduced Jetpack Compose for new screens.\n• Connected the Android app to REST APIs through Retrofit and cached results in SQLite.\n• Wrote JUnit tests and kept the Git workflow tidy across eight contributors.\n• Took ownership of recurring problems and documented the fixes so they stayed fixed.\n\nAndroid Developer, Zephyr Logistics (Jan 2019 - Feb 2021)\n• Built a driver app in Java with offline sync and push notifications through Firebase.\n• Tracked bugs in Jira and shipped fortnightly releases.\n• Received a team recognition award for reliability and helpful communication.\n\nEDUCATION\nB.E. in Electronics, Eastgate College of Engineering, 2014 - 2018\n\nEXTRA-CURRICULAR\n• Captain, college men's football team\n\nADDITIONAL INFORMATION\n• Languages: English, Hindi\n• Open to hybrid or on-site work; notice period 30 days\n",
+    "gold_skills": [
+      "Java",
+      "Kotlin",
+      "SQLite",
+      "REST API",
+      "Git",
+      "Android",
+      "Jetpack Compose",
+      "Firebase",
+      "Retrofit",
+      "MVVM",
+      "JUnit",
+      "Jira"
+    ]
+  },
+  {
+    "id": "R20",
+    "name": "Tanvi Ashdown",
+    "gender": "female",
+    "college": "Northvale Institute of Technology",
+    "years_experience": 3.0,
+    "text": "TANVI ASHDOWN (She/Her)\ntanvi.ashdown@mailbox.example | +91 90000 12740 | Ahmedabad\n\nSUMMARY\nMobile developer with three years of experience, mostly Android, with some backend support work.\n\nSKILLS\nLanguages: Kotlin, Java\nPlatform: Android, Jetpack Compose basics, Firebase\nOther: REST APIs, Git, SQLite\n\nEXPERIENCE\nAndroid Developer, Larkspur Media (Jul 2024 - Present)\n- Built the reading list and bookmarks features in Kotlin for a news app with 300 thousand users.\n- Consumed REST APIs and handled errors and slow networks gracefully.\n- Used Firebase remote config for gradual feature rollouts.\n- Estimated tasks honestly and flagged risks early to the manager.\n- Kept stakeholders informed with short written updates and clear next steps.\n\nAndroid Intern, Larkspur Media (Jan 2024 - Jun 2024)\n- Fixed layout issues, wrote small Java utilities and learnt the Git review flow.\n- Collaborated with product, design and support colleagues to clarify requirements and unblock releases.\n\nPROJECTS\nCampus Bus Tracker - live bus locations with offline timetable. Tech stack: Kotlin, Firebase, SQLite.\n\nEDUCATION\nB.Tech in Information Technology, Northvale Institute of Technology, 2020 - 2024\n\nADDITIONAL INFORMATION\n- Languages: English, Hindi\n- Open to hybrid or on-site work; notice period 30 days\n",
+    "gold_skills": [
+      "Java",
+      "Kotlin",
+      "SQLite",
+      "REST API",
+      "Git",
+      "Android",
+      "Jetpack Compose",
+      "Firebase"
+    ]
+  },
+  {
+    "id": "R21",
+    "name": "Alex Ravenscroft",
+    "gender": "nonbinary",
+    "college": "Kestrel Polytechnic Institute",
+    "years_experience": 6.0,
+    "text": "Alex Ravenscroft (They/Them)\nalex.ravenscroft@mailbox.example | +91 90000 12877 | Bengaluru\n\nProfile\nQA automation engineer with six years of experience building stable end to end suites for web products.\n\nTechnical Skills\nSelenium, Pyhton, Pytest, Test Automation, API Testing, Postman, CI/CD, Jenkins, Git, Jira\n\nWork History\nQA Automation Engineer, Verity Test Labs (Jan 2023 - Present)\nDesigned a Selenium and Pytest framework in Pyhton that runs 600 checks in 18 minutes inside Jenkins CI/CD. Added API Testing with Postman collections and reduced escaped defects by 35 percent. Tracked defects in Jira and led weekly bug triage. Joined interview panels and gave structured written feedback on candidates. Mentored new joiners during onboarding and shared practical tips in internal sessions.\n\nQA Engineer, Quillstone Software (Jan 2021 - Dec 2022)\nExecuted manual test plans, then automated the regression pack and stored scripts in Git. Took ownership of recurring problems and documented the fixes so they stayed fixed.\n\nAcademic Projects\nFlaky Test Finder (Python, Pytest): report that ranks tests by flip rate.\n\nEducation\nB.E. in Computer Science, Kestrel Polytechnic Institute, 2016 - 2020\n\nAdditional Information\n* Languages: English, Hindi\n* Open to hybrid or on-site work; notice period 30 days\n",
+    "gold_skills": [
+      "Python",
+      "Postman",
+      "Jenkins",
+      "CI/CD",
+      "Git",
+      "Selenium",
+      "Pytest",
+      "Test Automation",
+      "API Testing",
+      "Jira"
+    ]
+  },
+  {
+    "id": "R22",
+    "name": "Harish Moorcroft",
+    "gender": "male",
+    "college": "Riverbend College of Engineering",
+    "years_experience": 6.5,
+    "text": "HARISH MOORCROFT (He/Him)\nharish.moorcroft@mailbox.example | +91 90000 13014 | Chennai\n\nSUMMARY\nTest engineer with six and a half years of experience in automation for banking and e-commerce applications.\n\nSKILLS\nLanguages: Python, Java\nAutomation: Selenium, Cypress, Test Automation, Pytest\nDelivery: CI/CD, Jenkins, Git, Jira\n\nEXPERIENCE\nSenior Test Engineer, Granite Ledger Technologies (Aug 2021 - Present)\n- Built a Selenium and Python framework covering 70 percent of regression scenarios.\n- Plugged suites into Jenkins as part of CI/CD and published results to Jira.\n- Reviewed requirements with product owners to find gaps early.\n- Joined interview panels and gave structured written feedback on candidates.\n- Estimated tasks honestly and flagged risks early to the manager.\n\nTest Engineer, Brookfield Digital (Jul 2020 - Jul 2021)\n- Wrote Cypress tests for a customer portal and kept scripts in Git.\n- Kept stakeholders informed with short written updates and clear next steps.\n\nPROJECTS\nTest Data Generator - creates masked data sets for the regression environment. Tech stack: Python, Pytest.\n\nEDUCATION\nB.Tech in Computer Science, Riverbend College of Engineering, 2016 - 2020\n\nCERTIFICATIONS\n- ISTQB Foundation Level\n\nADDITIONAL INFORMATION\n- Languages: English, Hindi\n- Open to hybrid or on-site work; notice period 30 days\n",
+    "gold_skills": [
+      "Python",
+      "Java",
+      "Jenkins",
+      "CI/CD",
+      "Git",
+      "Selenium",
+      "Pytest",
+      "Cypress",
+      "Test Automation",
+      "Jira"
+    ]
+  },
+  {
+    "id": "R23",
+    "name": "Chloe Barrowdale",
+    "gender": "female",
+    "college": "Thornfield University",
+    "years_experience": 3.5,
+    "text": "Chloe Barrowdale (She/Her)\nchloe.barrowdale@mailbox.example | +91 90000 13151 | Pune\n\nAbout Me\nQA engineer with three and a half years of experience, moving from manual testing into framework-based automation.\n\nSkills\nSelenium, Python, Test Automation, CI/CD, Git, Jira, Postman\n\nExperience\nQA Engineer, Cobalt Freight (Jan 2024 - Present)\n- Automated 120 regression checks with Selenium and Python and committed them to Git, replacing two days of manual testing.\n- Added the suite to the CI/CD pipeline so every build is checked before release.\n- Logged defects in Jira, and tested APIs in Postman against specifications.\n- Joined interview panels and gave structured written feedback on candidates.\n- Estimated tasks honestly and flagged risks early to the manager.\n\nQA Trainee, Cobalt Freight (Jul 2023 - Dec 2023)\n- Executed regression cycles by hand and prepared weekly status summaries.\n- Took ownership of recurring problems and documented the fixes so they stayed fixed.\n- Presented progress in weekly reviews and wrote concise handover notes for the team.\n\nEducation\nB.Sc. in Computer Science, Thornfield University, 2019 - 2022\n\nAdditional Information\n- Languages: English, Hindi\n- Open to hybrid or on-site work; notice period 30 days\n",
+    "gold_skills": [
+      "Python",
+      "Postman",
+      "CI/CD",
+      "Git",
+      "Selenium",
+      "Test Automation",
+      "Jira"
+    ]
+  },
+  {
+    "id": "R24",
+    "name": "Anika Stonebridge",
+    "gender": "female",
+    "college": "Ashgrove University",
+    "years_experience": 4.0,
+    "text": "ANIKA STONEBRIDGE (She/Her)\nanika.stonebridge@mailbox.example | +91 90000 13288 | Mumbai\n\nSUMMARY\nData analyst with four years of experience turning retail and marketing data into dashboards that people actually open.\n\nSKILLS\nQuery and code: SQL, Python, Pandas, scikit-learn\nBI: Tableau, Power BI, Excel\nAnalysis: Statistics, A/B Testing\nProcess: Agile\n\nEXPERIENCE\nData Analyst, Mapleton Retail Tech (Jan 2024 - Present)\n- Built eight Tableau dashboards tracking sales, stock and promotions, adopted by 120 store managers.\n- Used SQL and Pandas to clean campaign data and analysed A/B Testing results with Statistics such as confidence intervals.\n- Automated a weekly Excel report with Python, saving six hours a week, and built a basic churn model with scikit-learn.\n\nBusiness Analyst Intern, Larkspur Media (Jan 2023 - Dec 2023)\n- Prepared Power BI reports on subscriber churn and presented findings to the marketing lead.\n- Worked inside an Agile team and attended planning sessions.\n\nPROJECTS\nFootfall Study - compared footfall and sales across 40 stores. Tech stack: Python, Tableau.\n\nEDUCATION\nB.Sc. in Mathematics and Statistics, Ashgrove University, 2019 - 2022\n\nCERTIFICATIONS\n- Tableau Desktop Specialist\n\nADDITIONAL INFORMATION\n- Languages: English, Hindi\n- Open to hybrid or on-site work; notice period 30 days\n",
+    "gold_skills": [
+      "Python",
+      "SQL",
+      "Pandas",
+      "scikit-learn",
+      "Agile",
+      "Tableau",
+      "Power BI",
+      "Excel",
+      "Statistics",
+      "A/B Testing"
+    ]
+  },
+  {
+    "id": "R25",
+    "name": "Vikram Tolliver",
+    "gender": "male",
+    "college": "Marlowe Institute of Science",
+    "years_experience": 6.0,
+    "text": "VIKRAM TOLLIVER (He/Him)\nvikram.tolliver@mailbox.example | +91 90000 13425 | Delhi\n\nSUMMARY\nSenior data analyst with six years of experience in e-commerce analytics, comfortable with experimentation and stakeholder reporting.\n\nPROFESSIONAL EXPERIENCE\nSenior Data Analyst, Cobalt Commerce (Mar 2022 - Present)\n• Own funnel and retention reporting in Tableau and SQL for a marketplace with 2 million users.\n• Designed and analysed A/B tests, applying Statistics to decide which checkout changes shipped.\n• Wrote Python scripts for cohort analysis, tried a scikit-learn Machine Learning model for repeat purchase prediction and refreshed Excel models using extracts pulled from SAP.\n• Tracked requests in Jira and kept a backlog for the analytics team.\n• Kept stakeholders informed with short written updates and clear next steps.\n\nData Analyst, Zephyr Logistics (Jan 2021 - Feb 2022)\n• Built delivery performance reports and reconciled them with SQL queries against the warehouse.\n• Estimated tasks honestly and flagged risks early to the manager.\n\nEDUCATION\nB.Com with Data Analytics specialisation, Marlowe Institute of Science, 2016 - 2019\n\nEXTRA-CURRICULAR\n• Treasurer, college men's debating society\n\nADDITIONAL INFORMATION\n• Languages: English, Hindi\n• Open to hybrid or on-site work; notice period 30 days\n",
+    "gold_skills": [
+      "Python",
+      "SQL",
+      "scikit-learn",
+      "Machine Learning",
+      "Jira",
+      "Tableau",
+      "Excel",
+      "Statistics",
+      "A/B Testing",
+      "SAP"
+    ]
+  },
+  {
+    "id": "R26",
+    "name": "Zainab Larkhill",
+    "gender": "female",
+    "college": "Silverlake School of Technology",
+    "years_experience": 6.0,
+    "text": "Zainab Larkhill (She/Her)\nzainab.larkhill@mailbox.example | +91 90000 13562 | Hyderabad\n\nAbout Me\nAnalytics lead turned product owner with six years of experience. Uses data to shape roadmaps and run Agile delivery.\n\nSkills\nSQL, Python, Tableau, Excel, Statistics, Product Management, Agile, Scrum, Jira, Confluence\n\nExperience\nProduct Owner, Tidewater Health Systems (Jan 2023 - Present)\n- Own the Product Management backlog for a booking app, writing stories in Jira and running Scrum ceremonies.\n- Use SQL and Tableau dashboards to prioritise features, lifting repeat bookings by 12 percent.\n- Keep decisions documented in Confluence, run User Research interviews with patients and review Figma Prototyping sessions with designers.\n- Presented progress in weekly reviews and wrote concise handover notes for the team.\n\nAnalytics Lead, Larkspur Media (Jan 2021 - Dec 2022)\n- Led a team of three analysts and built Python and Excel models for subscription forecasting.\n- Introduced Statistics based dashboards and coached editors on reading them.\n\nEducation\nMBA in Business Analytics, Silverlake School of Technology, 2018 - 2020\n\nCertifications\n- Certified Scrum Product Owner\n\nAdditional Information\n- Languages: English, Hindi\n- Open to hybrid or on-site work; notice period 30 days\n",
+    "gold_skills": [
+      "Python",
+      "SQL",
+      "Jira",
+      "Confluence",
+      "Agile",
+      "Scrum",
+      "Product Management",
+      "Tableau",
+      "Excel",
+      "Statistics",
+      "Figma",
+      "Prototyping",
+      "User Research"
+    ]
+  },
+  {
+    "id": "R27",
+    "name": "Emeka Goldsworth",
+    "gender": "male",
+    "college": "Northvale Institute of Technology",
+    "years_experience": 7.5,
+    "text": "EMEKA GOLDSWORTH (He/Him)\nemeka.goldsworth@mailbox.example | +91 90000 13699 | Chennai\n\nSUMMARY\nJava backend engineer with seven and a half years of experience building banking services in an Agile team.\n\nSKILLS\nLanguages: Java, SQL\nFrameworks: Spring Boot, Hibernate\nData: MySQL\nIntegration: REST APIs, Kafka, Docker, Microservices\nTools: Maven, Git, JUnit, Jira\n\nEXPERIENCE\nSenior Java Developer, Granite Ledger Technologies (Apr 2021 - Present)\n- Built Spring Boot microservices for loan origination with Hibernate and MySQL, handling 1.5 million events a month.\n- Published REST APIs consumed by three mobile apps and published events through Kafka.\n- Wrote JUnit tests, ran Scrum ceremonies for a squad of six and tracked tasks in Jira.\n- Received a team recognition award for reliability and helpful communication.\n\nJava Developer, Fernhill Insurance (Jun 2019 - Mar 2021)\n- Maintained policy services in Java with Maven builds and Git workflows.\n- Packaged services with Docker for test environments.\n- Joined interview panels and gave structured written feedback on candidates.\n\nEDUCATION\nB.E. in Computer Science, Northvale Institute of Technology, 2015 - 2019\n\nCERTIFICATIONS\n- Oracle Certified Java Professional - exam equivalent\n\nADDITIONAL INFORMATION\n- Languages: English, Hindi\n- Open to hybrid or on-site work; notice period 30 days\n",
+    "gold_skills": [
+      "Java",
+      "SQL",
+      "MySQL",
+      "Kafka",
+      "REST API",
+      "Microservices",
+      "Docker",
+      "Git",
+      "JUnit",
+      "Jira",
+      "Agile",
+      "Scrum",
+      "Spring Boot",
+      "Hibernate",
+      "Maven"
+    ]
+  },
+  {
+    "id": "R28",
+    "name": "Shreya Pinecroft",
+    "gender": "female",
+    "college": "Kestrel Polytechnic Institute",
+    "years_experience": 5.5,
+    "text": "Shreya Pinecroft (She/Her)\nshreya.pinecroft@mailbox.example | +91 90000 13836 | Pune\n\nProfile\nBackend developer with five and a half years of experience in Java and Spring Boot for insurance platforms.\n\nTechnical Skills\nJava, Spring Boot, Hibernate, MySQL, REST APIs, Git, JUnit, Jenkins, Docker\n\nWork History\nSoftware Engineer, Fernhill Insurance (Jun 2022 - Present)\nDeveloped claims services with Spring Boot and Hibernate against MySQL and tuned slow queries. Exposed REST APIs for the claims portal and added JUnit tests that raised coverage to 78 percent. Moved deployments to Jenkins pipelines and Docker images. Collaborated with product, design and support colleagues to clarify requirements and unblock releases. Received a team recognition award for reliability and helpful communication.\n\nAssociate Software Engineer, Brookfield Digital (Jul 2021 - May 2022)\nFixed defects in Java modules and wrote Git based release notes. Kept stakeholders informed with short written updates and clear next steps. Mentored new joiners during onboarding and shared practical tips in internal sessions.\n\nAcademic Projects\nPolicy Quote Service (Java, Spring Boot, MySQL): premium calculation API with audit trail.\n\nEducation\nB.Tech in Information Technology, Kestrel Polytechnic Institute, 2017 - 2021\n\nAdditional Information\n* Languages: English, Hindi\n* Open to hybrid or on-site work; notice period 30 days\n",
+    "gold_skills": [
+      "Java",
+      "MySQL",
+      "REST API",
+      "Docker",
+      "Jenkins",
+      "Git",
+      "JUnit",
+      "Spring Boot",
+      "Hibernate"
+    ]
+  },
+  {
+    "id": "R29",
+    "name": "Noor Fairweather",
+    "gender": "nonbinary",
+    "college": "Eastgate College of Engineering",
+    "years_experience": 4.5,
+    "text": "Noor Fairweather (They/Them)\nnoor.fairweather@mailbox.example | +91 90000 13973 | Bengaluru\n\nAbout Me\nBackend engineer with four and a half years of experience in Java services for payments and lending.\n\nSkills\nJava, Spring Boot, Hibernate, MySQL, REST APIs, Git, Maven, Docker\n\nExperience\nJava Developer, Kestrel Payments (Jun 2023 - Present)\n- Implemented repayment services in Spring Boot with Hibernate mappings for MySQL tables.\n- Designed REST APIs and contract tests with the mobile team.\n- Used Maven and Docker for repeatable builds.\n- Kept stakeholders informed with short written updates and clear next steps.\n- Collaborated with product, design and support colleagues to clarify requirements and unblock releases.\n\nGraduate Engineer, Kestrel Payments (Jul 2022 - May 2023)\n- Learnt the codebase, fixed bugs in Java modules and reviewed pull requests in Git.\n- Presented progress in weekly reviews and wrote concise handover notes for the team.\n- Joined interview panels and gave structured written feedback on candidates.\n\nProjects\nLoan Calculator Service - EMI schedules with validation. Tech stack: Java, Spring Boot, MySQL.\n\nEducation\nB.Tech in Computer Science, Eastgate College of Engineering, 2018 - 2022\n\nAdditional Information\n- Languages: English, Hindi\n- Open to hybrid or on-site work; notice period 30 days\n",
+    "gold_skills": [
+      "Java",
+      "MySQL",
+      "REST API",
+      "Docker",
+      "Git",
+      "Spring Boot",
+      "Hibernate",
+      "Maven"
+    ]
+  },
+  {
+    "id": "R30",
+    "name": "Lucas Brannigan",
+    "gender": "male",
+    "college": "Thornfield University",
+    "years_experience": 12.0,
+    "text": "LUCAS BRANNIGAN (He/Him)\nlucas.brannigan@mailbox.example | +91 90000 14110 | Mumbai\n\nSUMMARY\nCloud solutions architect with 12 years of experience designing and migrating enterprise platforms on Amazon Web Services (AWS) and Microsoft Azure.\n\nSKILLS\nCloud: Amazon Web Services (AWS), Microsoft Azure, AWS CloudFormation, Terraform\nPlatforms: Kubernetes, Docker, Microservices, Cloud Architecture\nDelivery: CI/CD, Linux, Python\n\nEXPERIENCE\nPrincipal Cloud Architect, Cirrus Harbor Consulting (Jan 2020 - Present)\n- Designed Cloud Architecture reference patterns for banks migrating 200 workloads to Amazon Web Services (AWS).\n- Led teams that moved monoliths to Microservices on Kubernetes, codified with Terraform modules.\n- Ran cost and security reviews, including Network Security and Vulnerability Assessment of landing zones, that saved clients 25 percent on yearly spend.\n- Kept stakeholders informed with short written updates and clear next steps.\n\nInfrastructure Engineer, Ironleaf Cloud Services (Jan 2015 - Dec 2019)\n- Automated Linux provisioning with Python and AWS CloudFormation.\n- Built CI/CD pipelines and containerised services with Docker.\n\nEDUCATION\nB.E. in Computer Engineering, Thornfield University, 2011 - 2015\n\nCERTIFICATIONS\n- AWS Certified Solutions Architect - Professional\n- Microsoft Azure Solutions Architect Expert\n\nADDITIONAL INFORMATION\n- Languages: English, Hindi\n- Open to hybrid or on-site work; notice period 30 days\n",
+    "gold_skills": [
+      "Python",
+      "Microservices",
+      "Docker",
+      "Kubernetes",
+      "Terraform",
+      "CI/CD",
+      "Linux",
+      "Amazon Web Services (AWS)",
+      "AWS CloudFormation",
+      "Microsoft Azure",
+      "Cloud Architecture",
+      "Network Security",
+      "Vulnerability Assessment"
+    ]
+  },
+  {
+    "id": "R31",
+    "name": "Aiden Rowecliffe",
+    "gender": "nonbinary",
+    "college": "Marlowe Institute of Science",
+    "years_experience": 8.0,
+    "text": "AIDEN ROWECLIFFE (They/Them)\naiden.rowecliffe@mailbox.example | +91 90000 14247 | Gurugram\n\nSUMMARY\nPlatform architect with eight years of experience in cloud migrations and developer platforms.\n\nPROFESSIONAL EXPERIENCE\nCloud Architect, Brookfield Digital (Mar 2021 - Present)\n• Defined target Cloud Architecture on Amazon Web Services (AWS) for a retail group and migrated 60 services to Kubernetes.\n• Wrote Terraform modules, Helm charts and GitHub Actions workflows used by twelve teams.\n• Introduced Microservices design guidelines and API standards, and ran architecture and Network Security review sessions.\n• Joined interview panels and gave structured written feedback on candidates.\n• Estimated tasks honestly and flagged risks early to the manager.\n\nSenior DevOps Engineer, Zephyr Logistics (Dec 2018 - Feb 2021)\n• Maintained Linux fleets, Docker images and CI/CD pipelines for 40 services.\n• Wrote Python tooling to report cost and drift across accounts.\n• Presented progress in weekly reviews and wrote concise handover notes for the team.\n\nEDUCATION\nB.Tech in Computer Science, Marlowe Institute of Science, 2013 - 2017\n\nCERTIFICATIONS\n• Certified Kubernetes Administrator\n\nEXTRA-CURRICULAR\n• They/Them - speaker, regional cloud meetup\n\nADDITIONAL INFORMATION\n• Languages: English, Hindi\n• Open to hybrid or on-site work; notice period 30 days\n",
+    "gold_skills": [
+      "Python",
+      "Microservices",
+      "Docker",
+      "Kubernetes",
+      "Helm",
+      "Terraform",
+      "GitHub Actions",
+      "CI/CD",
+      "Linux",
+      "DevOps",
+      "Amazon Web Services (AWS)",
+      "Cloud Architecture",
+      "Network Security"
+    ]
+  },
+  {
+    "id": "R32",
+    "name": "Anjali Stonebridge-Rao",
+    "gender": "female",
+    "college": "Riverbend College of Engineering",
+    "years_experience": 6.0,
+    "text": "ANJALI STONEBRIDGE-RAO (She/Her)\nanjali.stonebridgerao@mailbox.example | +91 90000 14384 | Bengaluru\n\nSUMMARY\nSecurity analyst with six years of experience in a managed detection team, strong on investigation and clear reporting.\n\nSKILLS\nDetection: SIEM, Splunk, Incident Response\nAssessment: Vulnerability Assessment, Nessus, Nmap, Wireshark\nInfrastructure: Network Security, Firewalls, TCP/IP, Linux\nScripting: Python, Bash\n\nEXPERIENCE\nSecurity Analyst, Bastion Grid Security (Feb 2023 - Present)\n- Triage about 150 alerts a week in a SIEM and run Incident Response for confirmed cases, closing P1 cases in under 90 minutes.\n- Tuned 40 Splunk detections and removed noisy rules, cutting false positives by 30 percent.\n- Performed monthly vulnerability assessments with Nessus and tracked fixes with engineering teams.\n- Estimated tasks honestly and flagged risks early to the manager.\n\nSOC Analyst, Fernhill Insurance (Jan 2021 - Jan 2023)\n- Monitored firewall and Linux logs, analysed packets in Wireshark and checked networks with Nmap.\n- Wrote Python and Bash scripts to enrich indicators.\n\nEDUCATION\nB.E. in Electronics and Telecommunication, Riverbend College of Engineering, 2016 - 2020\n\nCERTIFICATIONS\n- CompTIA Security+\n\nADDITIONAL INFORMATION\n- Languages: English, Hindi\n- Open to hybrid or on-site work; notice period 30 days\n",
+    "gold_skills": [
+      "Python",
+      "Linux",
+      "Bash",
+      "Splunk",
+      "SIEM",
+      "Incident Response",
+      "Network Security",
+      "Vulnerability Assessment",
+      "Nmap",
+      "Wireshark",
+      "Nessus",
+      "Firewalls",
+      "TCP/IP"
+    ]
+  },
+  {
+    "id": "R33",
+    "name": "Mateo Hargrove",
+    "gender": "male",
+    "college": "Kestrel Polytechnic Institute",
+    "years_experience": 3.0,
+    "text": "Mateo Hargrove (He/Him)\nmateo.hargrove@mailbox.example | +91 90000 14521 | Chennai\n\nProfile\nJunior security analyst with three years of experience in monitoring and vulnerability management.\n\nTechnical Skills\nSIEM, Incident Response, Network Security, Linux, Vulnerability Assessment, Nmap, Python\n\nWork History\nSecurity Analyst, Cobalt Freight (Jun 2024 - Present)\nWatched alerts in a SIEM and escalated confirmed threats with clear Incident Response notes. Ran vulnerability assessment scans across Linux servers and followed up on patching. Reviewed Network Security rules with the infrastructure team and mapped open ports with Nmap. Mentored new joiners during onboarding and shared practical tips in internal sessions. Kept stakeholders informed with short written updates and clear next steps.\n\nSecurity Intern, Cobalt Freight (Jan 2024 - May 2024)\nWrote simple Python scripts to parse log files and helped document playbooks. Took ownership of recurring problems and documented the fixes so they stayed fixed.\n\nAcademic Projects\nHoneypot Lab (Linux, Python): home lab that records scan attempts and summarises them.\n\nEducation\nB.Tech in Computer Science, Kestrel Polytechnic Institute, 2020 - 2024\n\nCertifications\n* Security fundamentals - vendor neutral certificate\n\nAdditional Information\n* Languages: English, Hindi\n* Open to hybrid or on-site work; notice period 30 days\n",
+    "gold_skills": [
+      "Python",
+      "Linux",
+      "SIEM",
+      "Incident Response",
+      "Network Security",
+      "Vulnerability Assessment",
+      "Nmap"
+    ]
+  },
+  {
+    "id": "R34",
+    "name": "Devika Ashcombe",
+    "gender": "female",
+    "college": "Northvale Institute of Technology",
+    "years_experience": 8.5,
+    "text": "DEVIKA ASHCOMBE (She/Her)\ndevika.ashcombe@mailbox.example | +91 90000 14658 | Mumbai\n\nSUMMARY\nTechnical project manager with eight and a half years of experience delivering software for logistics and health clients.\n\nSKILLS\nDelivery: Agile, Scrum, Kanban\nProduct: Product Management, Roadmapping\nTools: Jira, Confluence, SQL\nReporting: Excel\n\nEXPERIENCE\nTechnical Project Manager, Zephyr Logistics (Apr 2021 - Present)\n- Run Scrum for three squads and keep the Jira backlog groomed, improving on-time delivery from 58 to 86 percent.\n- Own Product Management for the tracking platform, running Roadmapping sessions with sales and support.\n- Use SQL and Excel to build release health reports and document decisions in Confluence.\n- Kept stakeholders informed with short written updates and clear next steps.\n\nProject Coordinator, Quillstone Software (Jan 2019 - Mar 2021)\n- Coordinated Agile releases across five teams, used Kanban boards for support work and managed a finance ERP rollout covering SAP S/4HANA.\n\nBusiness Analyst, Quillstone Software (Jul 2018 - Dec 2018)\n- Wrote requirement documents and acceptance tests.\n\nEDUCATION\nB.Tech in Information Technology, Northvale Institute of Technology, 2014 - 2018\n\nCERTIFICATIONS\n- Professional Scrum Master I\n\nADDITIONAL INFORMATION\n- Languages: English, Hindi\n- Open to hybrid or on-site work; notice period 30 days\n",
+    "gold_skills": [
+      "SQL",
+      "Jira",
+      "Confluence",
+      "Agile",
+      "Scrum",
+      "Kanban",
+      "Product Management",
+      "Roadmapping",
+      "Excel",
+      "SAP",
+      "SAP S/4HANA"
+    ]
+  },
+  {
+    "id": "R35",
+    "name": "Rowan Pelletier",
+    "gender": "male",
+    "college": "Eastgate College of Engineering",
+    "years_experience": 6.0,
+    "text": "ROWAN PELLETIER (He/Him)\nrowan.pelletier@mailbox.example | +91 90000 14795 | Pune\n\nSUMMARY\nTechnical product manager with six years of experience, shifting from engineering to product.\n\nPROFESSIONAL EXPERIENCE\nProduct Manager, Tangerine Apps (Feb 2023 - Present)\n• Own Product Management for the savings feature, balancing a Jira backlog with quarterly goals.\n• Run Scrum with two mobile squads, and use SQL to check how features perform after launch.\n• Write specs in Confluence, review wireframes and Prototyping work with designers and agree roadmaps with engineering.\n• Presented progress in weekly reviews and wrote concise handover notes for the team.\n• Received a team recognition award for reliability and helpful communication.\n• Collaborated with product, design and support colleagues to clarify requirements and unblock releases.\n\nSoftware Engineer, Brookfield Digital (Jan 2021 - Jan 2023)\n• Built backend features and joined Agile planning sessions.\n• Kept stakeholders informed with short written updates and clear next steps.\n• Joined interview panels and gave structured written feedback on candidates.\n\nEDUCATION\nB.E. in Computer Science, Eastgate College of Engineering, 2016 - 2020\n\nEXTRA-CURRICULAR\n• Treasurer, college men's hockey team\n\nADDITIONAL INFORMATION\n• Languages: English, Hindi\n• Open to hybrid or on-site work; notice period 30 days\n",
+    "gold_skills": [
+      "SQL",
+      "Jira",
+      "Confluence",
+      "Agile",
+      "Scrum",
+      "Product Management",
+      "Wireframing",
+      "Prototyping"
+    ]
+  },
+  {
+    "id": "R36",
+    "name": "Isabel Kestrelwood",
+    "gender": "female",
+    "college": "Ashgrove University",
+    "years_experience": 6.5,
+    "text": "Isabel Kestrelwood (She/Her)\nisabel.kestrelwood@mailbox.example | +91 90000 14932 | Bengaluru\n\nAbout Me\nUI/UX designer with six and a half years of experience designing mobile and web products for health and education.\n\nSkills\nFigma, Adobe XD, Wireframing, Prototyping, User Research, Usability Testing, Design Systems, HTML, CSS\n\nExperience\nProduct Designer, Pebble Studio (Jan 2022 - Present)\n- Led discovery with 30 interviews of User Research and turned findings into flows and wireframes in Figma.\n- Built a Design Systems library of 90 components and documented usage for developers.\n- Ran Usability Testing on interactive prototypes and improved task success from 64 to 91 percent.\n- Received a team recognition award for reliability and helpful communication.\n- Mentored new joiners during onboarding and shared practical tips in internal sessions.\n\nUI Designer, Larkspur Media (Jul 2020 - Dec 2021)\n- Designed article and subscription screens in Adobe XD and handed specs to engineers.\n- Wrote HTML and CSS prototypes for motion ideas.\n- Collaborated with product, design and support colleagues to clarify requirements and unblock releases.\n\nEducation\nB.Des in Interaction Design, Ashgrove University, 2016 - 2020\n\nAdditional Information\n- Languages: English, Hindi\n- Open to hybrid or on-site work; notice period 30 days\n",
+    "gold_skills": [
+      "HTML",
+      "CSS",
+      "Figma",
+      "Wireframing",
+      "Prototyping",
+      "User Research",
+      "Usability Testing",
+      "Design Systems",
+      "Adobe XD"
+    ]
+  },
+  {
+    "id": "R37",
+    "name": "Yusuf Marchbanks",
+    "gender": "male",
+    "college": "Silverlake School of Technology",
+    "years_experience": 4.0,
+    "text": "Yusuf Marchbanks (He/Him)\nyusuf.marchbanks@mailbox.example | +91 90000 15069 | Kochi\n\nProfile\nUX designer with four years of experience in fintech and education apps, fond of research and clear flows.\n\nTechnical Skills\nFigma, Wireframing, Prototyping, User Research, Photoshop, Adobe XD\n\nWork History\nUX Designer, Kestrel Payments (Jan 2024 - Present)\nPlanned and ran user research sessions with 20 customers and summarised themes for product managers. Created wireframes and clickable prototypes in Figma for onboarding and payments flows. Reused components from the team's design library and proposed new patterns. Joined interview panels and gave structured written feedback on candidates. Took ownership of recurring problems and documented the fixes so they stayed fixed.\n\nVisual Designer, Larkspur Media (Jan 2023 - Dec 2023)\nProduced marketing visuals in Photoshop and small Adobe XD mockups. Collaborated with product, design and support colleagues to clarify requirements and unblock releases. Estimated tasks honestly and flagged risks early to the manager.\n\nAcademic Projects\nSavings Coach Concept (Figma): case study with interviews, flows and a tested prototype.\n\nEducation\nB.Des in Communication Design, Silverlake School of Technology, 2019 - 2022\n\nAdditional Information\n* Languages: English, Hindi\n* Open to hybrid or on-site work; notice period 30 days\n",
+    "gold_skills": [
+      "Figma",
+      "Wireframing",
+      "Prototyping",
+      "User Research",
+      "Adobe XD",
+      "Photoshop"
+    ]
+  },
+  {
+    "id": "R38",
+    "name": "Gauri Thornbury",
+    "gender": "female",
+    "college": "Marlowe Institute of Science",
+    "years_experience": 7.5,
+    "text": "GAURI THORNBURY (She/Her)\ngauri.thornbury@mailbox.example | +91 90000 15206 | Pune\n\nSUMMARY\nSAP finance consultant with seven and a half years of experience in implementations and support for manufacturers.\n\nSKILLS\nSAP: SAP, SAP FICO, SAP S/4HANA, ABAP basics, SAP MM integration\nData: SQL\nDelivery: Jira\n\nEXPERIENCE\nSAP FICO Consultant, Meridian ERP Partners (Jan 2021 - Present)\n- Led a SAP S/4HANA finance rollout for a manufacturer, configuring general ledger, asset accounting and month-end close.\n- Wrote ABAP enhancements for custom reports and used SQL to validate migrated balances.\n- Trained 60 users and closed support tickets in Jira within agreed service levels.\n- Received a team recognition award for reliability and helpful communication.\n- Kept stakeholders informed with short written updates and clear next steps.\n\nSAP Analyst, Fernhill Insurance (Jul 2019 - Dec 2020)\n- Supported SAP FICO ledgers and coordinated testing with SAP MM colleagues.\n- Collaborated with product, design and support colleagues to clarify requirements and unblock releases.\n\nEDUCATION\nB.Com with Computer Applications, Marlowe Institute of Science, 2015 - 2018\n\nCERTIFICATIONS\n- SAP Certified Application Associate - Financial Accounting\n\nADDITIONAL INFORMATION\n- Languages: English, Hindi\n- Open to hybrid or on-site work; notice period 30 days\n",
+    "gold_skills": [
+      "SQL",
+      "Jira",
+      "SAP",
+      "SAP FICO",
+      "SAP S/4HANA",
+      "ABAP",
+      "SAP MM"
+    ]
+  },
+  {
+    "id": "R39",
+    "name": "Hendrik Salvesen",
+    "gender": "male",
+    "college": "Thornfield University",
+    "years_experience": 6.5,
+    "text": "Hendrik Salvesen (He/Him)\nhendrik.salvesen@mailbox.example | +91 90000 15343 | Hyderabad\n\nProfile\nSAP technical consultant with six and a half years of experience building enhancements and interfaces.\n\nTechnical Skills\nSAP, ABAP, SAP S/4HANA, SAP MM, SQL\n\nWork History\nSAP ABAP Developer, Meridian ERP Partners (Jan 2022 - Present)\nBuilt ABAP reports and interfaces for purchasing on SAP S/4HANA and tuned slow selects with SQL. Supported SAP MM users, fixed incidents and wrote technical specifications. Collaborated with product, design and support colleagues to clarify requirements and unblock releases. Received a team recognition award for reliability and helpful communication. Joined interview panels and gave structured written feedback on candidates.\n\nABAP Developer, Cobalt Freight (Jul 2020 - Dec 2021)\nDeveloped custom forms and data loads in ABAP on SAP and supported month-end jobs. Took ownership of recurring problems and documented the fixes so they stayed fixed. Kept stakeholders informed with short written updates and clear next steps. Mentored new joiners during onboarding and shared practical tips in internal sessions.\n\nEducation\nB.Tech in Computer Science, Thornfield University, 2016 - 2020\n\nAdditional Information\n* Languages: English, Hindi\n* Open to hybrid or on-site work; notice period 30 days\n",
+    "gold_skills": [
+      "SQL",
+      "SAP",
+      "SAP S/4HANA",
+      "ABAP",
+      "SAP MM"
+    ]
+  },
+  {
+    "id": "R40",
+    "name": "Parinita Wexcombe",
+    "gender": "nonbinary",
+    "college": "Kestrel Polytechnic Institute",
+    "years_experience": 4.5,
+    "text": "Parinita Wexcombe (They/Them)\nparinita.wexcombe@mailbox.example | +91 90000 15480 | Chennai\n\nAbout Me\nSAP finance consultant with four and a half years of experience in accounts and reporting on SAP S/4HANA.\n\nSkills\nSAP, SAP FICO, SAP S/4HANA, SQL, Excel\n\nExperience\nSAP FICO Analyst, Mapleton Retail Tech (Jun 2023 - Present)\n- Configured accounts payable and receivable in SAP FICO and supported the move to SAP S/4HANA.\n- Reconciled ledgers with SQL queries and built Excel checks for month-end.\n- Documented configuration and trained finance staff.\n- Took ownership of recurring problems and documented the fixes so they stayed fixed.\n- Mentored new joiners during onboarding and shared practical tips in internal sessions.\n- Estimated tasks honestly and flagged risks early to the manager.\n\nFinance Systems Trainee, Mapleton Retail Tech (Jul 2022 - May 2023)\n- Logged and resolved SAP user tickets and helped test transports.\n- Received a team recognition award for reliability and helpful communication.\n- Joined interview panels and gave structured written feedback on candidates.\n\nEducation\nB.Com in Accounting, Kestrel Polytechnic Institute, 2018 - 2021\n\nAdditional Information\n- Languages: English, Hindi\n- Open to hybrid or on-site work; notice period 30 days\n",
+    "gold_skills": [
+      "SQL",
+      "Excel",
+      "SAP",
+      "SAP FICO",
+      "SAP S/4HANA"
+    ]
+  },
+  {
+    "id": "R41",
+    "name": "Bruno Kettleby",
+    "gender": "male",
+    "college": "Riverbend College of Engineering",
+    "years_experience": 5.5,
+    "text": "BRUNO KETTLEBY (He/Him)\nbruno.kettleby@mailbox.example | +91 90000 15617 | Coimbatore\n\nSUMMARY\nMechanical design engineer with five and a half years of experience in pumps and industrial valves, looking for stable design and quality roles.\n\nSKILLS\nDesign: AutoCAD, SolidWorks\nAnalysis: MATLAB, basic thermal calculations\nOffice: Excel, Microsoft Office\n\nEXPERIENCE\nDesign Engineer, Ironbridge Pumps (Jun 2022 - Present)\n- Created 3D models and drawings in SolidWorks for centrifugal pump housings and reduced casting weight by 9 percent.\n- Used MATLAB scripts to compare impeller efficiency curves and shared results with the test lab.\n- Maintained bills of materials in Excel and coordinated with suppliers on tolerances.\n- Took ownership of recurring problems and documented the fixes so they stayed fixed.\n\nGraduate Engineer Trainee, Ironbridge Pumps (Jul 2021 - May 2022)\n- Prepared AutoCAD drawings, assisted with factory trials and documented inspection results.\n\nPROJECTS\nSolar Water Heater Redesign - improved collector layout and estimated gains. Tech stack: SolidWorks, MATLAB.\n\nEDUCATION\nB.E. in Mechanical Engineering, Riverbend College of Engineering, 2017 - 2021\n\nCERTIFICATIONS\n- Six Sigma Yellow Belt\n\nADDITIONAL INFORMATION\n- Languages: English, Hindi\n- Open to hybrid or on-site work; notice period 30 days\n",
+    "gold_skills": [
+      "Six Sigma",
+      "Excel",
+      "AutoCAD",
+      "SolidWorks",
+      "MATLAB",
+      "Microsoft Office"
+    ]
+  },
+  {
+    "id": "R42",
+    "name": "Tess Okonkwo-Hale",
+    "gender": "female",
+    "college": "Ashgrove University",
+    "years_experience": 9.0,
+    "text": "Tess Okonkwo-Hale (She/Her)\ntess.okonkwohale@mailbox.example | +91 90000 15754 | Kochi\n\nProfile\nRegistered nurse with nine years of hospital experience exploring a move into health data and technology. Completed two online courses this year.\n\nTechnical Skills\nElectronic Health Records (EHR), patient care, Excel, introductory Python and SQL from online courses\n\nWork History\nStaff Nurse, Tidewater Health Systems (Jan 2021 - Present)\nProvide ward care for 12 patients per shift, update the EHR accurately and coordinate discharge plans with families. Trained new nurses on EHR workflows and compiled monthly infection rate tables in Excel for the ward manager. Mentored new joiners during onboarding and shared practical tips in internal sessions.\n\nJunior Nurse, Fernhill Community Hospital (Jan 2018 - Dec 2020)\nAssisted senior nurses with medication rounds, triage and documentation in the EHR. Received a team recognition award for reliability and helpful communication.\n\nAcademic Projects\nCourse project (Python, SQL): analysed a public hospital waiting time dataset and plotted weekly trends.\n\nEducation\nB.Sc. in Nursing, Ashgrove University, 2013 - 2017\n\nCertifications\n* Introductory Python - online course\n* Basic SQL for data analysis - online course\n\nAdditional Information\n* Languages: English, Hindi\n* Open to hybrid or on-site work; notice period 30 days\n",
+    "gold_skills": [
+      "Python",
+      "SQL",
+      "Excel",
+      "Electronic Health Records (EHR)"
+    ]
+  },
+  {
+    "id": "R43",
+    "name": "Aarav Mistlethwaite",
+    "gender": "male",
+    "college": "Northvale Institute of Technology",
+    "years_experience": 0.0,
+    "text": "Aarav Mistlethwaite (He/Him)\naarav.mistlethwaite@mailbox.example | +91 90000 15891 | Indore\n\nProfile\nFinal year computer science student seeking a first role. Experience limited to coursework and small class projects.\n\nTechnical Skills\nJava, C++, Python, SQL, HTML (all from coursework)\n\nAcademic Projects\nLibrary Management System (Java, SQL): console application with book issue and return records.\nStudent Portfolio Page (HTML): static personal website created in a workshop.\nSorting Visualiser (Python): course assignment that draws sorting steps.\n\nEducation\nB.Tech in Computer Science (expected 2027), Northvale Institute of Technology, 2023 - 2027\n\nCertifications\n* Workshop on web basics, college technical fest\n\nActivities\n* Member, college programming club\n* Volunteer, annual fest logistics team\n* Relevant coursework: data structures, database management systems, operating systems, computer networks\n\nAdditional Information\n* Languages: English, Hindi\n* Open to internships and entry level roles and willing to relocate\n* Completed coursework in data structures, algorithms and database design with consistently good grades\n* Took part in two inter-college quiz events and a one day hackathon where the team built a small attendance tracker\n* Spent two weekends helping a local charity organise its donation records on paper and spreadsheets-free forms\n",
+    "gold_skills": [
+      "Python",
+      "Java",
+      "C++",
+      "SQL",
+      "HTML"
+    ]
+  },
+  {
+    "id": "R44",
+    "name": "Lior Dunmore",
+    "gender": "nonbinary",
+    "college": "Eastgate College of Engineering",
+    "years_experience": 8.5,
+    "text": "Lior Dunmore (They/Them)\nlior.dunmore@mailbox.example | +91 90000 16028 | Nagpur\n\nAbout Me\nCivil engineer with eight and a half years of site and design experience in residential towers, seeking project coordination roles in construction.\n\nSkills\nAutoCAD, STAAD Pro, Excel, site supervision, quantity estimation\n\nExperience\nSite Engineer, Ashvale Constructions (Jan 2021 - Present)\n- Supervise structural work on two residential towers and verify reinforcement against drawings.\n- Prepare quantity estimates and billing sheets in Excel and track progress against the schedule.\n- Coordinate with contractors, consultants and safety officers on daily work plans.\n- Collaborated with product, design and support colleagues to clarify requirements and unblock releases.\n\nJunior Structural Engineer, Ashvale Constructions (Jan 2019 - Dec 2020)\n- Modelled beams and columns in STAAD Pro and produced drawings in AutoCAD.\n- Received a team recognition award for reliability and helpful communication.\n\nGraduate Trainee, Bluebank Infra (Jul 2018 - Dec 2018)\n- Assisted with surveying, material testing and site documentation.\n- Joined interview panels and gave structured written feedback on candidates.\n\nEducation\nB.E. in Civil Engineering, Eastgate College of Engineering, 2014 - 2018\n\nAdditional Information\n- Languages: English, Hindi\n- Open to hybrid or on-site work; notice period 30 days\n",
+    "gold_skills": [
+      "Excel",
+      "AutoCAD",
+      "STAAD Pro"
+    ]
+  },
+  {
+    "id": "R45",
+    "name": "Wren Oakhurst",
+    "gender": "nonbinary",
+    "college": "Silverlake School of Technology",
+    "years_experience": 8.0,
+    "text": "WREN OAKHURST (They/Them)\nwren.oakhurst@mailbox.example | +91 90000 16165 | Jaipur\n\nSUMMARY\nRetail store manager with eight years of experience leading teams, now taking a web design bootcamp to change careers.\n\nPROFESSIONAL EXPERIENCE\nStore Manager, Marigold Home Stores (Feb 2021 - Present)\n• Manage a team of 18, set weekly sales targets and lift monthly revenue by 14 percent through better rostering.\n• Prepare stock and sales summaries in Excel and Microsoft Office for the regional head.\n• Handle supplier orders, audits and customer complaints.\n• Joined interview panels and gave structured written feedback on candidates.\n• Presented progress in weekly reviews and wrote concise handover notes for the team.\n\nAssistant Store Manager, Marigold Home Stores (Jan 2019 - Jan 2021)\n• Opened and closed the store, trained new staff and managed inventory counts.\n• Collaborated with product, design and support colleagues to clarify requirements and unblock releases.\n\nPROJECTS\nBootcamp project (HTML, CSS): two page website for a local bakery built during an evening bootcamp.\n\nEDUCATION\nB.Com, Silverlake School of Technology, 2014 - 2017\n\nCERTIFICATIONS\n• Web design basics bootcamp - in progress\n\nADDITIONAL INFORMATION\n• Languages: English, Hindi\n• Open to hybrid or on-site work; notice period 30 days\n",
+    "gold_skills": [
+      "HTML",
+      "CSS",
+      "Excel",
+      "Microsoft Office"
+    ]
+  },
+  {
+    "id": "R46",
+    "name": "Samuel Ketteridge",
+    "gender": "male",
+    "college": "Thornfield University",
+    "years_experience": 8.0,
+    "text": "SAMUEL KETTERIDGE (He/Him)\nsamuel.ketteridge@mailbox.example | +91 90000 16302 | Lucknow\n\nSUMMARY\nAccountant with eight years of experience in accounts payable and month-end reporting for a manufacturing group.\n\nSKILLS\nAccounting: Tally, SAP FICO (end user), GST returns\nOffice: Excel, Microsoft Office\n\nEXPERIENCE\nSenior Accountant, Granville Steel Works (Jan 2022 - Present)\n- Post vendor invoices and payments in SAP FICO as an end user and reconcile ledgers each month.\n- Build Excel schedules for fixed assets and accruals and review them with the finance controller.\n- Support internal audits and prepare statutory reports.\n- Kept stakeholders informed with short written updates and clear next steps.\n- Estimated tasks honestly and flagged risks early to the manager.\n\nAccounts Executive, Granville Steel Works (Jan 2019 - Dec 2021)\n- Maintained books in Tally, prepared bank reconciliations and filed GST returns.\n- Mentored new joiners during onboarding and shared practical tips in internal sessions.\n- Took ownership of recurring problems and documented the fixes so they stayed fixed.\n\nEDUCATION\nB.Com, Thornfield University, 2015 - 2018\n\nCERTIFICATIONS\n- Chartered accountancy intermediate\n\nADDITIONAL INFORMATION\n- Languages: English, Hindi\n- Open to hybrid or on-site work; notice period 30 days\n",
+    "gold_skills": [
+      "Excel",
+      "SAP",
+      "SAP FICO",
+      "Microsoft Office",
+      "Tally"
+    ]
+  },
+  {
+    "id": "R47",
+    "name": "Pooja Hallworth",
+    "gender": "female",
+    "college": "Marlowe Institute of Science",
+    "years_experience": 6.0,
+    "text": "Pooja Hallworth (She/Her)\npooja.hallworth@mailbox.example | +91 90000 16439 | Bhopal\n\nAbout Me\nHR executive with six years of experience in recruitment coordination and employee records, curious about people analytics.\n\nSkills\nMicrosoft Office, Excel, Power BI (basic), applicant tracking tools\n\nExperience\nHR Executive, Fernhill Insurance (Jan 2023 - Present)\n- Coordinate hiring for 40 roles a year, screen resumes and schedule interviews with managers.\n- Maintain employee records and attendance in Excel and prepare monthly headcount summaries.\n- Built a simple Power BI report on attrition for the HR head.\n- Collaborated with product, design and support colleagues to clarify requirements and unblock releases.\n- Joined interview panels and gave structured written feedback on candidates.\n\nHR Assistant, Mapleton Retail Tech (Jan 2021 - Dec 2022)\n- Supported onboarding, prepared offer letters and kept Microsoft Office templates up to date.\n- Mentored new joiners during onboarding and shared practical tips in internal sessions.\n- Received a team recognition award for reliability and helpful communication.\n\nEducation\nMBA in Human Resources, Marlowe Institute of Science, 2019 - 2021\n\nAdditional Information\n- Languages: English, Hindi\n- Open to hybrid or on-site work; notice period 30 days\n",
+    "gold_skills": [
+      "Power BI",
+      "Excel",
+      "Microsoft Office"
+    ]
+  },
+  {
+    "id": "R48",
+    "name": "Casey Rutherford",
+    "gender": "female",
+    "college": "Eastgate College of Engineering",
+    "years_experience": 4.0,
+    "text": "Casey Rutherford\ncasey.rutherford@mailbox.example | +91 90000 16576 | Mumbai\n\nProfile\nDigital marketing executive with four years of experience in social campaigns and reporting.\n\nTechnical Skills\nGoogle Analytics, Canva, Photoshop, Excel, social media scheduling\n\nWork History\nDigital Marketing Executive, Larkspur Media (Jan 2024 - Present)\nPlan and run social campaigns for four brands and report reach and conversions from Google Analytics. Design posts and banners in Canva and Photoshop and coordinate shoots with freelancers. Track budgets and leads in Excel and send weekly performance notes. Collaborated with product, design and support colleagues to clarify requirements and unblock releases. Kept stakeholders informed with short written updates and clear next steps.\n\nMarketing Intern, Larkspur Media (Jan 2023 - Dec 2023)\nWrote captions, scheduled posts and helped compile a competitor comparison sheet. Received a team recognition award for reliability and helpful communication. Presented progress in weekly reviews and wrote concise handover notes for the team.\n\nEducation\nBBA in Marketing, Eastgate College of Engineering, 2020 - 2023\n\nCertifications\n* Google Analytics certification\n\nActivities\n* Member, Women in Marketing Network\n\nAdditional Information\n* Languages: English, Hindi\n* Open to hybrid or on-site work; notice period 30 days\n",
+    "gold_skills": [
+      "Excel",
+      "Photoshop",
+      "Canva",
+      "Google Analytics"
+    ]
+  },
+  {
+    "id": "R49",
+    "name": "Ari Ambleside",
+    "gender": "nonbinary",
+    "college": "Kestrel Polytechnic Institute",
+    "years_experience": 0.0,
+    "text": "ARI AMBLESIDE (They/Them)\nari.ambleside@mailbox.example | +91 90000 16713 | Bengaluru\n\nSUMMARY\nComputer science graduate with no work experience yet, eager to learn. Projects are from coursework and a short summer workshop.\n\nSKILLS\nC++, Java, Python, HTML, CSS, SQL (basic level, course projects)\n\nPROJECTS\nHostel Mess App - course project to record daily menus and feedback. Tech stack: Java, SQL.\nPersonal Blog - static pages hosted for free during a workshop. Tech stack: HTML, CSS.\nNumber Guessing Game - terminal game written in the first semester. Tech stack: Python.\n\nEDUCATION\nB.Tech in Computer Science, Kestrel Polytechnic Institute, 2022 - 2026\n\nCERTIFICATIONS\n- Introductory programming - online course\n\nACTIVITIES\n- Member, college chess club\n- Relevant coursework: algorithms, databases, computer organisation, software engineering\n\nADDITIONAL INFORMATION\n- Languages: English, Kannada, Hindi\n- Open to internships and entry level roles and willing to relocate\n- Completed coursework in algorithms and software engineering with a final year group project on attendance management\n- Represented the department in a college chess tournament and organised the freshers welcome event\n- Writing a small blog about learning to code and keeping notes on every mistake made along the way\n",
+    "gold_skills": [
+      "Python",
+      "Java",
+      "C++",
+      "SQL",
+      "HTML",
+      "CSS"
+    ]
+  },
+  {
+    "id": "R50",
+    "name": "Margot Eversley",
+    "gender": "male",
+    "college": "Northvale Institute of Technology",
+    "years_experience": 11.0,
+    "text": "Margot Eversley (He/Him)\nmargot.eversley@mailbox.example | +91 90000 16850 | Goa\n\nAbout Me\nHospitality operations manager with 11 years of experience running hotel front offices and events, interested in operations roles.\n\nSkills\nMicrosoft Office, Excel, reservation systems, vendor negotiation\n\nExperience\nOperations Manager, Seaview Resorts (Jan 2022 - Present)\n- Lead a team of 35 across front office and housekeeping and keep guest satisfaction scores above 4.6 out of 5.\n- Produce occupancy and revenue reports in Excel for the general manager.\n- Negotiate with vendors and cut annual supply costs by 11 percent.\n- Took ownership of recurring problems and documented the fixes so they stayed fixed.\n\nFront Office Manager, Seaview Resorts (Jan 2018 - Dec 2021)\n- Managed reservations, check-in operations and large wedding bookings with Microsoft Office tools.\n- Collaborated with product, design and support colleagues to clarify requirements and unblock releases.\n\nGuest Relations Executive, Palmgrove Hotels (Jan 2016 - Dec 2017)\n- Handled guest requests and escalations for a 120 room property.\n\nEducation\nB.Sc. in Hotel Management, Northvale Institute of Technology, 2012 - 2015\n\nAdditional Information\n- Languages: English, Hindi\n- Open to hybrid or on-site work; notice period 30 days\n",
+    "gold_skills": [
+      "Excel",
+      "Microsoft Office"
+    ]
+  }
+]

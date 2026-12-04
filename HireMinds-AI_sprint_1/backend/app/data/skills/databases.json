@@ -1,0 +1,536 @@
+[
+  {
+    "name": "MySQL",
+    "category": "Databases & Data Stores",
+    "aliases": [
+      "mysql",
+      "mysql workbench",
+      "innodb"
+    ]
+  },
+  {
+    "name": "PostgreSQL",
+    "category": "Databases & Data Stores",
+    "aliases": [
+      "postgresql",
+      "postgres",
+      "psql",
+      "postgres sql",
+      "pgadmin"
+    ]
+  },
+  {
+    "name": "MongoDB",
+    "category": "Databases & Data Stores",
+    "aliases": [
+      "mongodb",
+      "mongo",
+      "mongo db",
+      "mongodb atlas",
+      "mongodb aggregation"
+    ]
+  },
+  {
+    "name": "Redis",
+    "category": "Databases & Data Stores",
+    "aliases": [
+      "redis",
+      "redis cache",
+      "redis streams"
+    ]
+  },
+  {
+    "name": "SQLite",
+    "category": "Databases & Data Stores",
+    "aliases": [
+      "sqlite",
+      "sqlite3"
+    ]
+  },
+  {
+    "name": "Elasticsearch",
+    "category": "Databases & Data Stores",
+    "aliases": [
+      "elasticsearch",
+      "elastic search",
+      "elastic stack",
+      "es cluster"
+    ]
+  },
+  {
+    "name": "Firebase",
+    "category": "Databases & Data Stores",
+    "aliases": [
+      "firebase",
+      "firestore",
+      "firebase realtime database",
+      "cloud firestore",
+      "firebase auth"
+    ]
+  },
+  {
+    "name": "Oracle Database",
+    "category": "Databases & Data Stores",
+    "aliases": [
+      "oracle db",
+      "oracle sql",
+      "oracle database",
+      "oracle 12c",
+      "oracle 19c",
+      "oracle rac"
+    ]
+  },
+  {
+    "name": "Microsoft SQL Server",
+    "category": "Databases & Data Stores",
+    "aliases": [
+      "microsoft sql server",
+      "sql server",
+      "mssql",
+      "ms sql",
+      "sql server management studio",
+      "ssms"
+    ]
+  },
+  {
+    "name": "MariaDB",
+    "category": "Databases & Data Stores",
+    "aliases": [
+      "mariadb",
+      "maria db"
+    ]
+  },
+  {
+    "name": "Apache Cassandra",
+    "category": "Databases & Data Stores",
+    "aliases": [
+      "cassandra",
+      "apache cassandra",
+      "scylladb",
+      "datastax"
+    ]
+  },
+  {
+    "name": "Amazon DynamoDB",
+    "category": "Databases & Data Stores",
+    "aliases": [
+      "dynamodb",
+      "amazon dynamodb",
+      "dynamo db"
+    ]
+  },
+  {
+    "name": "Neo4j",
+    "category": "Databases & Data Stores",
+    "aliases": [
+      "neo4j",
+      "cypher query language",
+      "cypher"
+    ],
+    "ambiguous_aliases": [
+      "cypher"
+    ]
+  },
+  {
+    "name": "CouchDB",
+    "category": "Databases & Data Stores",
+    "aliases": [
+      "couchdb",
+      "couchbase",
+      "pouchdb"
+    ]
+  },
+  {
+    "name": "Amazon RDS",
+    "category": "Databases & Data Stores",
+    "aliases": [
+      "amazon rds",
+      "aws rds",
+      "rds",
+      "amazon aurora",
+      "aws aurora",
+      "aurora"
+    ],
+    "ambiguous_aliases": [
+      "aurora"
+    ]
+  },
+  {
+    "name": "Snowflake",
+    "category": "Databases & Data Stores",
+    "aliases": [
+      "snowflake",
+      "snowflake db",
+      "snowflake data warehouse",
+      "snowpark"
+    ],
+    "ambiguous_aliases": [
+      "snowflake"
+    ]
+  },
+  {
+    "name": "Google BigQuery",
+    "category": "Databases & Data Stores",
+    "aliases": [
+      "bigquery",
+      "google bigquery",
+      "big query",
+      "bq"
+    ],
+    "ambiguous_aliases": [
+      "bq"
+    ]
+  },
+  {
+    "name": "Amazon Redshift",
+    "category": "Databases & Data Stores",
+    "aliases": [
+      "redshift",
+      "amazon redshift",
+      "aws redshift"
+    ]
+  },
+  {
+    "name": "ClickHouse",
+    "category": "Databases & Data Stores",
+    "aliases": [
+      "clickhouse",
+      "click house",
+      "apache druid",
+      "druid",
+      "apache pinot"
+    ],
+    "ambiguous_aliases": [
+      "druid"
+    ]
+  },
+  {
+    "name": "InfluxDB",
+    "category": "Databases & Data Stores",
+    "aliases": [
+      "influxdb",
+      "influx db",
+      "timescaledb",
+      "timescale",
+      "time series database",
+      "time-series databases"
+    ]
+  },
+  {
+    "name": "Memcached",
+    "category": "Databases & Data Stores",
+    "aliases": [
+      "memcached",
+      "memcache",
+      "in-memory cache",
+      "hazelcast"
+    ]
+  },
+  {
+    "name": "Supabase",
+    "category": "Databases & Data Stores",
+    "aliases": [
+      "supabase",
+      "planetscale",
+      "neon database",
+      "appwrite",
+      "pocketbase"
+    ]
+  },
+  {
+    "name": "CockroachDB",
+    "category": "Databases & Data Stores",
+    "aliases": [
+      "cockroachdb",
+      "cockroach db",
+      "yugabytedb",
+      "tidb",
+      "vitess"
+    ]
+  },
+  {
+    "name": "Azure Cosmos DB",
+    "category": "Databases & Data Stores",
+    "aliases": [
+      "cosmos db",
+      "azure cosmos db",
+      "cosmosdb",
+      "azure sql",
+      "azure sql database"
+    ]
+  },
+  {
+    "name": "Apache HBase",
+    "category": "Databases & Data Stores",
+    "aliases": [
+      "hbase",
+      "apache hbase",
+      "bigtable",
+      "google bigtable"
+    ]
+  },
+  {
+    "name": "Apache Solr",
+    "category": "Databases & Data Stores",
+    "aliases": [
+      "solr",
+      "apache solr",
+      "lucene",
+      "apache lucene",
+      "meilisearch",
+      "typesense",
+      "algolia"
+    ]
+  },
+  {
+    "name": "OpenSearch",
+    "category": "Databases & Data Stores",
+    "aliases": [
+      "opensearch",
+      "open search",
+      "amazon opensearch",
+      "aws opensearch"
+    ]
+  },
+  {
+    "name": "Pinecone",
+    "category": "Databases & Data Stores",
+    "aliases": [
+      "pinecone",
+      "pinecone db"
+    ]
+  },
+  {
+    "name": "Weaviate",
+    "category": "Databases & Data Stores",
+    "aliases": [
+      "weaviate",
+      "milvus",
+      "qdrant",
+      "chroma",
+      "chromadb",
+      "pgvector",
+      "lancedb"
+    ]
+  },
+  {
+    "name": "FAISS",
+    "category": "Databases & Data Stores",
+    "aliases": [
+      "faiss",
+      "annoy",
+      "hnsw",
+      "approximate nearest neighbor",
+      "ann search"
+    ]
+  },
+  {
+    "name": "Vector Databases",
+    "category": "Databases & Data Stores",
+    "aliases": [
+      "vector databases",
+      "vector database",
+      "vector db",
+      "vector store",
+      "vector stores",
+      "vector search"
+    ]
+  },
+  {
+    "name": "Graph Databases",
+    "category": "Databases & Data Stores",
+    "aliases": [
+      "graph databases",
+      "graph database",
+      "graph db",
+      "arangodb",
+      "janusgraph",
+      "amazon neptune",
+      "gremlin",
+      "sparql",
+      "rdf"
+    ]
+  },
+  {
+    "name": "NoSQL",
+    "category": "Databases & Data Stores",
+    "aliases": [
+      "nosql",
+      "no-sql",
+      "nosql databases",
+      "document databases",
+      "key-value store",
+      "wide-column store"
+    ]
+  },
+  {
+    "name": "Relational Databases",
+    "category": "Databases & Data Stores",
+    "aliases": [
+      "relational databases",
+      "relational database",
+      "rdbms",
+      "relational dbms",
+      "database management systems",
+      "dbms"
+    ]
+  },
+  {
+    "name": "Database Design",
+    "category": "Databases & Data Stores",
+    "aliases": [
+      "database design",
+      "schema design",
+      "database normalization",
+      "normalization",
+      "erd",
+      "entity relationship diagram",
+      "er modeling",
+      "database schema"
+    ]
+  },
+  {
+    "name": "Query Optimization",
+    "category": "Databases & Data Stores",
+    "aliases": [
+      "query optimization",
+      "query tuning",
+      "sql tuning",
+      "sql optimization",
+      "query performance",
+      "indexing",
+      "database indexing",
+      "execution plans",
+      "explain analyze"
+    ]
+  },
+  {
+    "name": "Stored Procedures",
+    "category": "Databases & Data Stores",
+    "aliases": [
+      "stored procedures",
+      "stored procedure",
+      "triggers and functions",
+      "database triggers",
+      "user-defined functions"
+    ]
+  },
+  {
+    "name": "Database Administration",
+    "category": "Databases & Data Stores",
+    "aliases": [
+      "database administration",
+      "dba",
+      "database admin",
+      "database tuning",
+      "backup and recovery",
+      "database replication",
+      "database sharding",
+      "sharding",
+      "database partitioning"
+    ],
+    "ambiguous_aliases": [
+      "dba"
+    ]
+  },
+  {
+    "name": "Database Migration",
+    "category": "Databases & Data Stores",
+    "aliases": [
+      "database migration",
+      "database migrations",
+      "schema migration",
+      "schema migrations",
+      "flyway",
+      "liquibase",
+      "data migration"
+    ]
+  },
+  {
+    "name": "IBM Db2",
+    "category": "Databases & Data Stores",
+    "aliases": [
+      "db2",
+      "ibm db2",
+      "informix",
+      "ibm informix"
+    ]
+  },
+  {
+    "name": "SAP HANA",
+    "category": "Databases & Data Stores",
+    "aliases": [
+      "sap hana",
+      "hana",
+      "hana db",
+      "sap hana database"
+    ]
+  },
+  {
+    "name": "Teradata",
+    "category": "Databases & Data Stores",
+    "aliases": [
+      "teradata",
+      "vertica",
+      "greenplum",
+      "netezza",
+      "exadata"
+    ]
+  },
+  {
+    "name": "Transactions & ACID",
+    "category": "Databases & Data Stores",
+    "aliases": [
+      "acid",
+      "acid transactions",
+      "database transactions",
+      "transaction management",
+      "isolation levels",
+      "cap theorem",
+      "eventual consistency"
+    ]
+  },
+  {
+    "name": "ORM",
+    "category": "Databases & Data Stores",
+    "aliases": [
+      "orm",
+      "object relational mapping",
+      "object-relational mapping",
+      "orms"
+    ],
+    "ambiguous_aliases": [
+      "orm"
+    ]
+  },
+  {
+    "name": "Amazon S3",
+    "category": "Databases & Data Stores",
+    "aliases": [
+      "amazon s3",
+      "object storage",
+      "azure blob storage",
+      "blob storage",
+      "google cloud storage",
+      "minio",
+      "s3 buckets"
+    ]
+  },
+  {
+    "name": "Data Replication & Backup",
+    "category": "Databases & Data Stores",
+    "aliases": [
+      "data replication",
+      "pg_dump",
+      "point-in-time recovery",
+      "pitr",
+      "database backups",
+      "change data capture",
+      "cdc",
+      "debezium"
+    ],
+    "ambiguous_aliases": [
+      "cdc"
+    ]
+  }
+]
