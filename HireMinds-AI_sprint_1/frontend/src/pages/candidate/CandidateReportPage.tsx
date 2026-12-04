@@ -33,6 +33,7 @@ import {
   Tooltip,
   Cell,
 } from 'recharts';
+import { parseServerDate } from '../../utils/datetime';
 
 export const CandidateReportPage: React.FC = () => {
   const { jobId, resumeId } = useParams<{ jobId: string; resumeId: string }>();
@@ -145,7 +146,7 @@ export const CandidateReportPage: React.FC = () => {
             </div>
             <div className="text-right">
               <span className="text-[11px] text-slate-500">
-                Generated: {new Date(report.generated_at).toLocaleDateString()}
+                Generated: {parseServerDate(report.generated_at).toLocaleDateString()}
               </span>
             </div>
           </div>

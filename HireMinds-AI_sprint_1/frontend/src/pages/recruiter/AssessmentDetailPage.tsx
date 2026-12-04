@@ -23,6 +23,7 @@ import {
   BookOpen,
   FileQuestion,
 } from 'lucide-react';
+import { parseServerDate } from '../../utils/datetime';
 
 export const AssessmentDetailPage: React.FC = () => {
   const { assessmentId } = useParams<{ assessmentId: string }>();
@@ -204,7 +205,7 @@ export const AssessmentDetailPage: React.FC = () => {
             title="Publishing"
             subtitle={
               assessment.is_published
-                ? `Published${assessment.published_at ? ` on ${new Date(assessment.published_at).toLocaleString()}` : ''}${
+                ? `Published${assessment.published_at ? ` on ${parseServerDate(assessment.published_at).toLocaleString()}` : ''}${
                     assessment.invite_deadline_hours ? ` - candidates have ${assessment.invite_deadline_hours} h to start` : ''
                   }`
                 : 'Draft: review the questions below, then publish to send it to shortlisted candidates of this job.'
@@ -411,7 +412,7 @@ export const AssessmentDetailPage: React.FC = () => {
                             )}
                           </td>
                           <td className="py-3 px-3 text-slate-400">
-                            {new Date(att.started_at).toLocaleDateString()}
+                            {parseServerDate(att.started_at).toLocaleDateString()}
                           </td>
                         </tr>
                       );

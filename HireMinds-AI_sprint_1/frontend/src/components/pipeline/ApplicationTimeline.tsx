@@ -1,6 +1,7 @@
 import React from 'react';
 import type { TimelineEvent } from '../../types/pipeline';
 import { statusLabel } from './stages';
+import { parseServerDate } from '../../utils/datetime';
 
 /** Recruiter view of the audit trail: what moved the application, with reasons. */
 export const ApplicationTimeline: React.FC<{ events: TimelineEvent[] }> = ({ events }) => {
@@ -17,7 +18,7 @@ export const ApplicationTimeline: React.FC<{ events: TimelineEvent[] }> = ({ eve
             <strong>{statusLabel(ev.to_status)}</strong>
             <span className="text-slate-500"> · {ev.actor_type.replace(/_/g, ' ')}</span>
           </p>
-          <p className="text-[10px] text-slate-500">{new Date(ev.created_at).toLocaleString()}</p>
+          <p className="text-[10px] text-slate-500">{parseServerDate(ev.created_at).toLocaleString()}</p>
           {ev.reason && <p className="text-[11px] text-slate-400 mt-0.5">Reason: {ev.reason}</p>}
         </li>
       ))}

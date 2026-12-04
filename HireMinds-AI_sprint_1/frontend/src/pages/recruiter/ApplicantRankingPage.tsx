@@ -26,6 +26,7 @@ import {
   MessageSquare,
   Building,
 } from 'lucide-react';
+import { parseServerDate } from '../../utils/datetime';
 
 export const ApplicantRankingPage: React.FC = () => {
   const { jobId } = useParams<{ jobId: string }>();
@@ -245,7 +246,7 @@ export const ApplicantRankingPage: React.FC = () => {
                           </div>
                           <div className="text-[11px] text-slate-400">{cand.candidate_email || 'Applicant'}</div>
                           <div className="text-[10px] text-slate-500 mt-0.5">
-                            {cand.applied_at ? `Applied ${new Date(cand.applied_at).toLocaleDateString()}` : 'Applied recently'}
+                            {cand.applied_at ? `Applied ${parseServerDate(cand.applied_at).toLocaleDateString()}` : 'Applied recently'}
                           </div>
                         </td>
 

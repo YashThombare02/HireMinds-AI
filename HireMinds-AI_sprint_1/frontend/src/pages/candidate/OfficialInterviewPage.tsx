@@ -12,6 +12,7 @@ import { CountdownBadge, useCountdown } from '../../components/assessment/Countd
 import { interviewService } from '../../services/interviewService';
 import { getErrorMessage } from '../../services/api';
 import type { InterviewQuestionPublic, InterviewSessionInfo } from '../../types/interview';
+import { parseServerDate } from '../../utils/datetime';
 
 const MAX_ANSWER_CHARS = 10000;
 
@@ -57,7 +58,7 @@ export const OfficialInterviewPage: React.FC = () => {
   const bottomRef = useRef<HTMLDivElement | null>(null);
 
   const deadlineMs = useMemo(
-    () => (session?.deadline_at ? new Date(session.deadline_at).getTime() : null),
+    () => (session?.deadline_at ? parseServerDate(session.deadline_at).getTime() : null),
     [session?.deadline_at]
   );
   const secondsLeft = useCountdown(deadlineMs);

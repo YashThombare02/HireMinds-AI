@@ -24,6 +24,7 @@ import {
   ToggleLeft,
   ToggleRight,
 } from 'lucide-react';
+import { parseServerDate } from '../../utils/datetime';
 
 export const JobListPage: React.FC = () => {
   const navigate = useNavigate();
@@ -212,7 +213,7 @@ export const JobListPage: React.FC = () => {
                         : `${job.min_experience_years}+ yrs exp`}
                     </span>
                     <span>•</span>
-                    <span>Posted {new Date(job.created_at).toLocaleDateString()}</span>
+                    <span>Posted {parseServerDate(job.created_at).toLocaleDateString()}</span>
                   </div>
 
                   <div className="flex flex-wrap gap-1 mt-2">

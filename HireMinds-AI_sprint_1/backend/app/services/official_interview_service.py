@@ -30,7 +30,7 @@ from app.models.job import ApplicationStatus, JobApplication
 from app.models.resume import Resume
 from app.models.user import User
 from app.services import interview_service, pipeline_service
-from app.services.llm_client import BaseLLMClient, LLMResponseError, get_llm_client
+from app.services.llm_client import BaseLLMClient, LLMConfigurationError, LLMResponseError, get_llm_client
 
 logger = logging.getLogger(__name__)
 
@@ -146,6 +146,53 @@ def _first_question(
     }
 
 
+class _UnavailableClient(BaseLLMClient):
+    """Stands in when no model is configured; every call fails so each caller's own fallback runs."""
+
+    model = "unavailable"
+
+    def __init__(self, reason: str):
+        self.reason = reason
+
+    def generate_json(self, prompt: str) -> Any:
+        raise LLMConfigurationError(self.reason)
+
+
+def resolve_client(llm_client: Optional[BaseLLMClient] = None) -> BaseLLMClient:
+    """
+    The configured model, or a client that always fails when none is configured.
+
+    An official interview must still be runnable without a model key: the first question
+    comes from a template, answers get the deterministic rubric, and the result is flagged
+    for a recruiter (``needs_review_reasons``) instead of moving the pipeline by itself.
+    """
+    if llm_client is not None:
+        return llm_client
+    try:
+        return get_llm_client()
+    except LLMConfigurationError as exc:
+        logger.warning("No LLM configured for the official interview; using templates: %s", exc)
+        return _UnavailableClient(str(exc))
+
+
+def fallback_first_question(job: Any, candidate_skills: List[str], weak_areas: List[str]) -> Dict[str, Any]:
+    """First question without the model: a weak test area, else a required skill on the resume, else the first one."""
+    required = list(job.required_skills or [])
+    on_resume = {skill.lower() for skill in candidate_skills}
+    if weak_areas:
+        skill, why = weak_areas[0], "a topic that was weaker in their technical test"
+    else:
+        skill = next((r for r in required if r.lower() in on_resume), required[0] if required else "your main technical skill")
+        why = "a required skill for the role"
+    return {
+        "prompt": (f"Walk me through how you approach {skill} in real work. "
+                   "What problem did you solve with it, which trade-off did you face, and why did you decide as you did?"),
+        "skill_tag": skill[:120],
+        "difficulty": "medium",
+        "rationale": f"Standard question about {why}, used because the AI model was unavailable.",
+    }
+
+
 # --------------------------------------------------------------------------- #
 # Time box                                                                     #
 # --------------------------------------------------------------------------- #
@@ -216,16 +263,15 @@ def start_official_interview(
     resume = db.get(Resume, application.resume_id)
     candidate_skills = interview_service._candidate_skills(resume)
     weak_areas = weak_areas_from_test(db, application)
-    client = llm_client or get_llm_client()
+    client = resolve_client(llm_client)
 
     try:
         first = _first_question(job, candidate_skills, weak_areas, client)
-    except Exception:
-        flag_application(
-            db, application.id,
-            "The interview could not start (AI service problem). The candidate was not penalised; try again later.",
-        )
-        raise
+        model_used = getattr(client, "model", "unknown")
+    except Exception as exc:  # noqa: BLE001 - the interview must start; a fault only changes where the question comes from
+        logger.warning("Official first question fell back to a template: %s", exc)
+        first = fallback_first_question(job, candidate_skills, weak_areas)
+        model_used = "template-fallback"
 
     started = _now()
     session = InterviewSession(
@@ -243,7 +289,7 @@ def start_official_interview(
             min(settings.OFFICIAL_INTERVIEW_QUESTION_COUNT, settings.INTERVIEW_MAX_QUESTION_COUNT),
         ),
         max_follow_ups=settings.INTERVIEW_MAX_FOLLOW_UPS,
-        generation_model=getattr(client, "model", "unknown"),
+        generation_model=model_used,
         generation_prompt_version=settings.INTERVIEW_PROMPT_VERSION,
         started_at=started,
         deadline_at=started + timedelta(minutes=settings.OFFICIAL_INTERVIEW_DURATION_MINUTES),
@@ -276,6 +322,7 @@ def submit_official_answer(
     llm_client: Optional[BaseLLMClient] = None,
 ) -> Dict[str, Any]:
     """Time-boxed wrapper over the shared answer flow for official sessions."""
+    llm_client = resolve_client(llm_client)
     if expire_if_needed(db, session, llm_client):
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
@@ -517,6 +564,7 @@ def finalize_official(
     pipeline (contract C6). A fault anywhere leaves the application status alone and
     sets ``pipeline_flag``; the candidate is never failed by a system problem.
     """
+    llm_client = resolve_client(llm_client)
     try:
         evaluation = interview_service._finalize_core(db, session, llm_client)
     except Exception:  # noqa: BLE001 - see docstring

@@ -94,13 +94,50 @@ def test_starting_again_resumes_the_same_session(world):
     assert world.db.query(InterviewSession).count() == 1
 
 
-def test_model_failure_leaves_status_and_flags_the_application(world):
-    with pytest.raises(LLMTimeoutError):
-        official.start_official_interview(world.db, world.candidate, world.app.id, ScriptedLLM(fail=True))
+def test_model_failure_starts_the_interview_with_a_template_question(world):
+    """Used to raise and flag; an outage must not block the candidate (see resolve_client)."""
+    session, resumed = official.start_official_interview(
+        world.db, world.candidate, world.app.id, ScriptedLLM(fail=True))
+    assert resumed is False
+    assert session.generation_model == "template-fallback"
+    first = session.questions[0]
+    assert "Walk me through how you approach" in first.prompt
+    assert "unavailable" in first.rationale
     world.db.refresh(world.app)
+    assert world.app.status == S.INTERVIEW_PENDING and world.app.pipeline_flag is None
+
+
+def test_template_question_prefers_a_weak_test_area_then_a_resume_skill():
+    job = SimpleNamespace(required_skills=["Docker", "Python", "SQL"])
+    assert "Kubernetes" in official.fallback_first_question(job, ["Python"], ["Kubernetes"])["prompt"]
+    assert official.fallback_first_question(job, ["python"], [])["skill_tag"] == "Python"
+    assert official.fallback_first_question(job, [], [])["skill_tag"] == "Docker"
+    empty = SimpleNamespace(required_skills=[])
+    assert "main technical skill" in official.fallback_first_question(empty, [], [])["prompt"]
+
+
+def test_no_configured_model_still_starts_and_the_result_goes_to_review(world, monkeypatch):
+    from app.services.llm_client import LLMConfigurationError
+
+    def no_key():
+        raise LLMConfigurationError("GEMINI_API_KEY is not configured.")
+
+    monkeypatch.setattr(official, "get_llm_client", no_key)
+    session, _ = official.start_official_interview(world.db, world.candidate, world.app.id)
+    session.target_question_count = 2
+    world.db.commit()
+    for _ in range(2):
+        question = official.interview_service.get_current_unanswered_question(session)
+        official.submit_official_answer(
+            world.db, session, question,
+            "I use connection pooling because opening a connection per request is slow, however it needs limits.",
+            world.candidate)
+        world.db.refresh(session)
+    assert session.status == InterviewStatus.COMPLETED
+    world.db.refresh(world.app)
+    # Template scoring never moves the pipeline by itself; a recruiter decides.
     assert world.app.status == S.INTERVIEW_PENDING
-    assert world.app.pipeline_flag
-    assert world.db.query(InterviewSession).count() == 0
+    assert "without the AI model" in world.app.pipeline_flag
 
 
 def test_expired_session_is_finalized_not_resumed(world):

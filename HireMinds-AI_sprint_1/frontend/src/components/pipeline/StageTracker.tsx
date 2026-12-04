@@ -2,6 +2,7 @@ import React from 'react';
 import { Check, Ban } from 'lucide-react';
 import type { PipelineStatus, TimelineEvent } from '../../types/pipeline';
 import { STAGES, buildTracker } from './stages';
+import { parseServerDate } from '../../utils/datetime';
 
 interface StageTrackerProps {
   status: PipelineStatus;
@@ -9,7 +10,7 @@ interface StageTrackerProps {
   appliedAt?: string;
 }
 
-const fmt = (iso?: string) => (iso ? new Date(iso).toLocaleDateString() : '');
+const fmt = (iso?: string) => (iso ? parseServerDate(iso).toLocaleDateString() : '');
 
 export const StageTracker: React.FC<StageTrackerProps> = ({ status, events, appliedAt }) => {
   const model = buildTracker(status, events, appliedAt);

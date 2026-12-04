@@ -21,6 +21,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { getErrorMessage } from '../../services/api';
+import { parseServerDate } from '../../utils/datetime';
 
 export const ResumeManagementPage: React.FC = () => {
   const navigate = useNavigate();
@@ -248,7 +249,7 @@ export const ResumeManagementPage: React.FC = () => {
                       )}
                     </td>
                     <td className="py-3.5 px-3 text-slate-400">
-                      {new Date(r.created_at).toLocaleDateString()}
+                      {parseServerDate(r.created_at).toLocaleDateString()}
                     </td>
                     <td className="py-3.5 px-3 text-right">
                       <div className="flex items-center justify-end gap-2">

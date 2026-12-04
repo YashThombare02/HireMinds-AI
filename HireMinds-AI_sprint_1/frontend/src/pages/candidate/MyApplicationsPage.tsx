@@ -12,6 +12,7 @@ import { PipelineStatusBadge } from '../../components/pipeline/StatusBadge';
 import { jobService } from '../../services/jobService';
 import { getErrorMessage } from '../../services/api';
 import type { PaginatedApplications, PipelineApplication, TimelineEvent } from '../../types/pipeline';
+import { parseServerDate } from '../../utils/datetime';
 
 const PAGE_SIZE = 10;
 
@@ -43,7 +44,7 @@ const ApplicationCard: React.FC<{ app: PipelineApplication }> = ({ app }) => {
         <div>
           <h3 className="text-sm font-semibold text-white">{app.job_title || `Job #${app.job_id}`}</h3>
           <p className="text-xs text-slate-400">
-            {app.company_name || 'Company'} · Applied {new Date(app.created_at).toLocaleDateString()}
+            {app.company_name || 'Company'} · Applied {parseServerDate(app.created_at).toLocaleDateString()}
           </p>
         </div>
         <PipelineStatusBadge status={app.status} />

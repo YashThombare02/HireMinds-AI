@@ -24,6 +24,7 @@ import {
   Award,
   Layers,
 } from 'lucide-react';
+import { parseServerDate } from '../../utils/datetime';
 
 export const MockInterviewListPage: React.FC = () => {
   const navigate = useNavigate();
@@ -202,7 +203,7 @@ export const MockInterviewListPage: React.FC = () => {
                       <div className="flex items-center justify-between">
                         <span className="text-slate-400">Date:</span>
                         <span className="text-slate-200">
-                          {new Date(sess.created_at).toLocaleDateString()}
+                          {parseServerDate(sess.created_at).toLocaleDateString()}
                         </span>
                       </div>
                     </div>

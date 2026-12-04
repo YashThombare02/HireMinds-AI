@@ -19,6 +19,7 @@ import type {
   AttemptStart,
 } from '../../types/assessment';
 import { Clock, Code, ListOrdered, ArrowRight, ArrowLeft, Send } from 'lucide-react';
+import { parseServerDate } from '../../utils/datetime';
 
 type AnswerMap = Record<number, { selected_option?: string; code?: string }>;
 type SaveState = 'idle' | 'saving' | 'saved' | 'error';
@@ -109,7 +110,7 @@ export const AssessmentRunnerPage: React.FC = () => {
       setResultPassing(res.passing_score);
       const secs =
         res.seconds_remaining ??
-        (res.expires_at ? Math.round((new Date(res.expires_at).getTime() - Date.now()) / 1000) : res.duration_minutes * 60);
+        (res.expires_at ? Math.round((parseServerDate(res.expires_at).getTime() - Date.now()) / 1000) : res.duration_minutes * 60);
       setDeadlineMs(Date.now() + Math.max(0, secs) * 1000);
     } catch (err) {
       if (isConflict(err)) {
