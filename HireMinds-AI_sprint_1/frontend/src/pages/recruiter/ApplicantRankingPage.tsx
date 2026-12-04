@@ -9,6 +9,7 @@ import { Alert } from '../../components/ui/Alert';
 import { LoadingSpinner } from '../../components/ui/LoadingSpinner';
 import { EmptyState } from '../../components/ui/EmptyState';
 import { ApplicantsPanel } from '../../components/pipeline/ApplicantsPanel';
+import { PipelineStatusBadge } from '../../components/pipeline/StatusBadge';
 import { jobService } from '../../services/jobService';
 import { matchingService } from '../../services/matchingService';
 import { Job, AtsCandidateRanking, ApplicationStatus } from '../../types';
@@ -65,26 +66,6 @@ export const ApplicantRankingPage: React.FC = () => {
       setError(getErrorMessage(err));
     } finally {
       setLoading(false);
-    }
-  };
-
-  const handleStatusChange = async (
-    ranking: AtsCandidateRanking,
-    newStatus: ApplicationStatus
-  ) => {
-    setError(null);
-    try {
-      await jobService.updateApplicationStatus(ranking.application_id, newStatus);
-      setRankings((prev) =>
-        prev.map((r) =>
-          r.application_id === ranking.application_id
-            ? { ...r, application_status: newStatus }
-            : r
-        )
-      );
-      setSuccessMsg(`Updated ${ranking.candidate_name}'s status to ${newStatus.replace('_', ' ')}.`);
-    } catch (err) {
-      setError(getErrorMessage(err));
     }
   };
 
@@ -296,21 +277,12 @@ export const ApplicantRankingPage: React.FC = () => {
 
                         {/* Status Dropdown */}
                         <td className="py-3 px-3">
-                          <select
-                            value={cand.application_status || (cand.status as any) || 'applied'}
-                            onChange={(e) =>
-                              handleStatusChange(cand, e.target.value as ApplicationStatus)
-                            }
-                            className="bg-slate-950 border border-slate-800 rounded-lg px-2 py-1 text-xs text-slate-200 focus:outline-none focus:border-indigo-500"
-                          >
-                            <option value="applied">Applied</option>
-                            <option value="under_review">Under Review</option>
-                            <option value="shortlisted">Shortlisted</option>
-                            <option value="assessment_pending">Assessment Pending</option>
-                            <option value="interview_scheduled">Interview Scheduled</option>
-                            <option value="accepted">Accepted</option>
-                            <option value="rejected">Rejected</option>
-                          </select>
+                          {/* Stage changes need a recorded reason; they live in the Manage panel below. */}
+                          {cand.application_status ? (
+                            <PipelineStatusBadge status={cand.application_status} />
+                          ) : (
+                            <span className="text-slate-500 text-xs">-</span>
+                          )}
                         </td>
 
                         {/* Actions */}
