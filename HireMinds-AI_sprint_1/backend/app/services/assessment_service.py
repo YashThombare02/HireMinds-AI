@@ -39,7 +39,13 @@ from app.models.job import Job
 from app.models.resume import Resume
 from app.models.user import User, UserRole
 from app.services.coding_sandbox import CodingSandbox, SandboxResult
-from app.services.llm_client import BaseLLMClient, get_llm_client
+from app.services import question_bank
+from app.services.llm_client import (
+    BaseLLMClient,
+    LLMError,
+    LLMResponseError,
+    get_llm_client,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -511,22 +517,42 @@ def generate_assessment(
         difficulty=difficulty,
         additional_instructions=additional_instructions,
     )
-    client = llm_client or gemini_client or get_llm_client()
-    payload = client.generate_json(prompt)
-    questions = validate_generation_payload(payload, mcq_count, coding_count)
+
+    description = f"Generated from the requirements for {job.title} at {job.company_name}."
+    model_name: str
+    prompt_version: str
+    try:
+        client = llm_client or gemini_client or get_llm_client()
+        questions = _generate_validated_questions(client, prompt, mcq_count, coding_count)
+        model_name = client.model
+        prompt_version = settings.ASSESSMENT_PROMPT_VERSION
+    except (LLMError, AssessmentGenerationError) as exc:
+        if not _may_fall_back(exc):
+            raise
+        logger.warning(
+            "LLM generation failed for job=%s (%s); using the curated question bank",
+            job.id,
+            type(exc).__name__,
+        )
+        questions, info = _questions_from_bank(job, mcq_count, coding_count, difficulty)
+        model_name = BANK_MODEL_NAME
+        prompt_version = BANK_PROMPT_VERSION
+        description = (
+            f"Built from the curated question bank for {job.title} at {job.company_name} "
+            f"because the AI generator was unavailable. Skills matched: "
+            f"{', '.join(info['matched_skills']) or 'none (general fundamentals used)'}."
+        )
 
     assessment = Assessment(
         job_id=job.id,
         created_by_id=recruiter.id,
         title=(title or f"{job.title} Technical Assessment").strip()[:200],
-        description=(
-            f"Generated from the requirements for {job.title} at {job.company_name}."
-        ),
+        description=description,
         status=AssessmentStatus.ACTIVE,
         duration_minutes=duration_minutes,
         passing_score=passing_score,
-        generation_model=client.model,
-        generation_prompt_version=settings.ASSESSMENT_PROMPT_VERSION,
+        generation_model=model_name,
+        generation_prompt_version=prompt_version,
     )
     db.add(assessment)
     try:
@@ -550,9 +576,129 @@ def generate_assessment(
         assessment.id,
         job.id,
         len(questions),
-        client.model,
+        model_name,
     )
     return assessment
+
+
+# --------------------------------------------------------------------------- #
+# Publishing (which assessment shortlisted candidates receive)                 #
+# --------------------------------------------------------------------------- #
+def publish_assessment(
+    db: Session,
+    assessment: Assessment,
+    invite_deadline_hours: Optional[int] = None,
+) -> Assessment:
+    """
+    Publish an assessment for its job.
+
+    At most one assessment per job is published, so the pipeline always knows
+    which test to send: publishing one unpublishes the job's previous one. Open
+    attempts on the previous one are untouched, so nobody loses work.
+    """
+    if assessment.status != AssessmentStatus.ACTIVE:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Only an active assessment can be published.",
+        )
+    if not assessment.questions:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="An assessment with no questions cannot be published.",
+        )
+
+    try:
+        (
+            db.query(Assessment)
+            .filter(
+                Assessment.job_id == assessment.job_id,
+                Assessment.is_published.is_(True),
+                Assessment.id != assessment.id,
+            )
+            .update({Assessment.is_published: False}, synchronize_session=False)
+        )
+        assessment.is_published = True
+        assessment.published_at = _now()
+        assessment.invite_deadline_hours = (
+            invite_deadline_hours
+            if invite_deadline_hours is not None
+            else settings.ASSESSMENT_DEFAULT_INVITE_DEADLINE_HOURS
+        )
+        db.commit()
+    except Exception:
+        db.rollback()
+        raise
+    db.refresh(assessment)
+    return assessment
+
+
+def unpublish_assessment(db: Session, assessment: Assessment) -> Assessment:
+    """Stop sending this assessment to newly shortlisted candidates."""
+    assessment.is_published = False
+    db.commit()
+    db.refresh(assessment)
+    return assessment
+
+
+# --------------------------------------------------------------------------- #
+# Retry and question-bank fallback                                             #
+# --------------------------------------------------------------------------- #
+BANK_MODEL_NAME = "question-bank"
+BANK_PROMPT_VERSION = "bank-v1"
+_RETRY_NOTE = (
+    "\n\nYour previous reply was rejected: {reason}\n"
+    "Reply again with ONLY the corrected JSON object in the exact shape above."
+)
+
+
+def _generate_validated_questions(
+    client: BaseLLMClient,
+    prompt: str,
+    mcq_count: int,
+    coding_count: int,
+) -> List[Dict[str, Any]]:
+    """
+    Ask the model once, and once more if its answer is unusable.
+
+    Unusable means no JSON at all (``LLMResponseError``) or JSON that fails
+    validation. The second request repeats the prompt with the rejection reason
+    so the model can correct itself. Transport failures (timeout, API error,
+    missing key) are not retried here: retrying will not help and the caller
+    may fall back instead.
+    """
+    last_error: Optional[Exception] = None
+    for attempt in range(2):
+        request = prompt if attempt == 0 else prompt + _RETRY_NOTE.format(reason=str(last_error)[:300])
+        try:
+            payload = client.generate_json(request)
+            return validate_generation_payload(payload, mcq_count, coding_count)
+        except (AssessmentGenerationError, LLMResponseError) as exc:
+            last_error = exc
+            logger.info("LLM output rejected on attempt %d: %s", attempt + 1, exc)
+    assert last_error is not None
+    raise last_error
+
+
+def _may_fall_back(exc: Exception) -> bool:
+    """Whether this failure should use the question bank instead of an error."""
+    if isinstance(exc, AssessmentGenerationError):
+        return settings.ASSESSMENT_BANK_FALLBACK_ENABLED and settings.ASSESSMENT_FALLBACK_ON_INVALID_OUTPUT
+    return settings.ASSESSMENT_BANK_FALLBACK_ENABLED
+
+
+def _questions_from_bank(
+    job: Job,
+    mcq_count: int,
+    coding_count: int,
+    difficulty: Optional[str],
+) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
+    skills = list(getattr(job, "required_skills", None) or []) + list(
+        getattr(job, "preferred_skills", None) or []
+    )
+    payload, info = question_bank.select_questions(
+        skills, mcq_count, coding_count, difficulty=difficulty, seed=job.id or 0
+    )
+    return validate_generation_payload(payload, mcq_count, coding_count), info
 
 
 # --------------------------------------------------------------------------- #
@@ -632,6 +778,9 @@ def build_assessment_response(assessment: Assessment) -> Dict[str, Any]:
         "passing_score": assessment.passing_score,
         "generation_model": assessment.generation_model,
         "generation_prompt_version": assessment.generation_prompt_version,
+        "is_published": bool(assessment.is_published),
+        "published_at": assessment.published_at,
+        "invite_deadline_hours": assessment.invite_deadline_hours,
         "question_count": len(questions),
         "questions": questions,
         "created_at": assessment.created_at,

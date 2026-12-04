@@ -105,12 +105,27 @@ class AssessmentResponse(BaseModel):
     passing_score: float
     generation_model: Optional[str] = None
     generation_prompt_version: Optional[str] = None
+    # Lane L: pipeline publishing. Additive, with defaults for old clients.
+    is_published: bool = False
+    published_at: Optional[datetime] = None
+    invite_deadline_hours: Optional[int] = None
     question_count: int
     questions: List[AssessmentQuestionAdmin]
     created_at: datetime
     updated_at: datetime
 
     model_config = ConfigDict(from_attributes=True)
+
+
+class AssessmentPublishRequest(BaseModel):
+    """Publish an assessment so shortlisted candidates receive it."""
+
+    invite_deadline_hours: Optional[int] = Field(
+        None,
+        ge=1,
+        le=24 * 30,
+        description="Hours a candidate has to start after being invited; defaults to the platform setting.",
+    )
 
 
 class AttemptStartResponse(BaseModel):

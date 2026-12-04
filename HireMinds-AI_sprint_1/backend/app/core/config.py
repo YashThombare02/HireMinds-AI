@@ -132,6 +132,18 @@ class Settings(BaseSettings):
     CODE_EXECUTION_PIDS_LIMIT: int = 64
     CODE_EXECUTION_MAX_OUTPUT_BYTES: int = 10000
 
+    # ---- lane L settings ----
+    # When the LLM is unavailable (no key, timeout, API error, unusable JSON after
+    # one retry), build the assessment from the curated question bank instead of
+    # failing. Set to false to get the explicit 5xx errors back.
+    ASSESSMENT_BANK_FALLBACK_ENABLED: bool = True
+    # Output that parses but fails validation twice stays a 422 by default. Turn
+    # this on to fall back to the bank in that case too.
+    ASSESSMENT_FALLBACK_ON_INVALID_OUTPUT: bool = False
+    # How long an invited candidate has to start a published assessment.
+    ASSESSMENT_DEFAULT_INVITE_DEADLINE_HOURS: int = 72
+    # ---- end lane L settings ----
+
     # ---- lane Y settings ----
     # Email is optional: with SMTP_HOST empty, notifications stay in-app only.
     SMTP_HOST: str = ""

@@ -13,10 +13,11 @@ fields exist only in the bank and must never reach a candidate:
 from __future__ import annotations
 
 import json
+import random
 from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 BANK_DIR = Path(__file__).resolve().parents[1] / "data" / "question_bank"
 CODING_FILE = "coding.json"
@@ -68,6 +69,94 @@ def load_question_bank() -> QuestionBank:
 def strip_bank_only_fields(question: Dict[str, Any]) -> Dict[str, Any]:
     """Copy of a bank question without ids or reference solutions."""
     return {k: v for k, v in question.items() if k not in BANK_ONLY_FIELDS}
+
+
+# Skills any software role is reasonably asked about; used to top up a test when
+# the job names too few bank skills, so a short test is never silently padded
+# with questions about unrelated technologies.
+FUNDAMENTALS = ("DSA", "OOP", "Git")
+
+_ALIASES = {
+    "js": "javascript", "nodejs": "javascript", "node": "javascript", "typescript": "javascript",
+    "ts": "javascript", "reactjs": "react", "py": "python", "python3": "python",
+    "postgres": "sql", "postgresql": "sql", "mysql": "sql", "sqlite": "sql",
+    "algorithms": "dsa", "datastructures": "dsa", "oops": "oop", "objectoriented": "oop",
+    "github": "git", "gitlab": "git", "containers": "docker", "dockercompose": "docker",
+    "flask": "python", "django": "python",
+}
+
+
+def _norm(text: str) -> str:
+    return "".join(ch for ch in str(text).lower() if ch.isalnum())
+
+
+def _wanted_tags(job_skills: Sequence[str]) -> set:
+    """Bank skill tags (normalised) that the job's skill list points at."""
+    bank_tags = {_norm(tag) for tag in ("Python", "JavaScript", "SQL", "React", "FastAPI",
+                                         "OOP", "DSA", "Git", "Docker")}
+    wanted = set()
+    for skill in job_skills:
+        normalised = _norm(skill)
+        if not normalised:
+            continue
+        if normalised in _ALIASES:
+            wanted.add(_ALIASES[normalised])
+        for tag in bank_tags:
+            # "Python 3.11" -> python, "React Native" -> react
+            if tag in normalised:
+                wanted.add(tag)
+    return wanted
+
+
+def select_questions(
+    job_skills: Sequence[str],
+    mcq_count: int,
+    coding_count: int,
+    difficulty: Optional[str] = None,
+    seed: int = 0,
+) -> Tuple[Dict[str, List[Dict[str, Any]]], Dict[str, Any]]:
+    """
+    Pick bank questions for a job, as a payload the generation validator accepts.
+
+    Preference order: questions whose skill matches the job, then the general
+    fundamentals (DSA, OOP, Git). Within a pool, the requested difficulty comes
+    first. Choice is deterministic for a given ``seed`` (use the job id) so the
+    same job gets the same test unless it is regenerated deliberately.
+
+    Returns ``(payload, info)``; ``info`` says which skills matched and how many
+    questions came from the fundamentals top-up.
+    """
+    bank = load_question_bank()
+    wanted = _wanted_tags(job_skills)
+    rng = random.Random(seed)
+
+    def order(pool: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+        pool = list(pool)
+        rng.shuffle(pool)
+        if difficulty in {"easy", "medium", "hard"}:
+            pool.sort(key=lambda q: q["difficulty"] != difficulty)  # stable: keeps shuffle inside groups
+        return pool
+
+    def pick(items: List[Dict[str, Any]], count: int) -> Tuple[List[Dict[str, Any]], int]:
+        matched = order([q for q in items if _norm(q["skill_tag"]) in wanted])
+        filler = order([q for q in items
+                        if _norm(q["skill_tag"]) not in wanted and q["skill_tag"] in FUNDAMENTALS])
+        chosen = (matched + filler)[:count]
+        topped_up = sum(1 for q in chosen if _norm(q["skill_tag"]) not in wanted)
+        return chosen, topped_up
+
+    mcq, mcq_filler = pick(bank.mcq, max(0, mcq_count))
+    coding, coding_filler = pick(bank.coding, max(0, coding_count))
+    payload = {
+        "mcq_questions": [strip_bank_only_fields(q) for q in mcq],
+        "coding_questions": [strip_bank_only_fields(q) for q in coding],
+    }
+    info = {
+        "matched_skills": sorted(wanted),
+        "fundamentals_top_up": mcq_filler + coding_filler,
+        "question_ids": [q["id"] for q in mcq + coding],
+    }
+    return payload, info
 
 
 def _same(actual: Any, expected: Any) -> bool:
