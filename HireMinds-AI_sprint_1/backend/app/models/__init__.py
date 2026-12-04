@@ -27,6 +27,9 @@ from app.models.interview import (
 from app.models.job import ApplicationEvent
 from app.models.notification import Notification, NotificationPreference
 # --- end lane Y ---
+# --- lane V ---
+from app.models.resume_insight import ResumeSuggestion, ResumeJobRecommendation
+# --- end lane V ---
 
 __all__ = [
     "Base",
@@ -54,4 +57,8 @@ __all__ = [
     "Notification",
     "NotificationPreference",
     # --- end lane Y ---
+    # --- lane V ---
+    "ResumeSuggestion",
+    "ResumeJobRecommendation",
+    # --- end lane V ---
 ]
