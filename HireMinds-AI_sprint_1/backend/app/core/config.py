@@ -91,9 +91,9 @@ class Settings(BaseSettings):
     @classmethod
     def _validate_llm_provider(cls, v: str) -> str:
         provider = (v or "gemini").strip().lower()
-        if provider not in {"gemini", "deepseek"}:
+        if provider not in {"gemini", "deepseek", "groq"}:
             raise ValueError(
-                "LLM_PROVIDER must be 'gemini' or 'deepseek'; "
+                "LLM_PROVIDER must be 'gemini', 'deepseek' or 'groq'; "
                 f"got {v!r}."
             )
         return provider
@@ -118,6 +118,14 @@ class Settings(BaseSettings):
     DEEPSEEK_TIMEOUT_SECONDS: float = 60.0
     DEEPSEEK_MAX_OUTPUT_TOKENS: int = 8192
     DEEPSEEK_TEMPERATURE: float = 0.4
+
+    # Groq API (OpenAI-compatible chat completions).
+    GROQ_API_KEY: str = ""
+    GROQ_MODEL: str = "openai/gpt-oss-120b"
+    GROQ_API_BASE_URL: str = "https://api.groq.com/openai/v1"
+    GROQ_TIMEOUT_SECONDS: float = 60.0
+    GROQ_MAX_OUTPUT_TOKENS: int = 8192
+    GROQ_TEMPERATURE: float = 0.4
 
     ASSESSMENT_PROMPT_VERSION: str = "assessment-v1"
     ASSESSMENT_MAX_MCQ_QUESTIONS: int = 20
