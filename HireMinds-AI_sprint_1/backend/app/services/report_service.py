@@ -237,6 +237,9 @@ def build_mock_interview_section(
         .filter(
             InterviewSession.job_id == job_id,
             InterviewSession.candidate_id == candidate_id,
+            # Official (pipeline) interviews carry an application_id; this section is the
+            # practice one, so an official result must not be presented as a mock.
+            InterviewSession.application_id.is_(None),
         )
         .order_by(InterviewSession.created_at.desc())
         .first()
