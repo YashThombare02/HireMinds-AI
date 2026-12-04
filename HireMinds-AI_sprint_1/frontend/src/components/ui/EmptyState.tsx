@@ -23,7 +23,11 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
   const renderIcon = () => {
     if (!icon) return null;
     if (React.isValidElement(icon)) return icon;
-    if (typeof icon === 'function') {
+    // lucide icons are forwardRef objects, not functions; rendering one as a child crashes React (#31).
+    if (
+      typeof icon === 'function' ||
+      (typeof icon === 'object' && icon !== null && ('render' in icon || '$$typeof' in icon))
+    ) {
       const IconComp = icon as React.ElementType;
       return <IconComp className="w-6 h-6" />;
     }
