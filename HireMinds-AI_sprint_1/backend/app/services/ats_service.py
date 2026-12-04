@@ -997,6 +997,15 @@ def compute_ats_score(
         "confidence": aggregate["confidence"],
     }
 
+    # Requirement-level evidence and section comparison (V5). Purely additive:
+    # the score above is already final, so a failure here only drops the extras.
+    try:
+        from app.services import matching_engine
+
+        breakdown.update(matching_engine.requirement_breakdown(resume, job, use_semantic=use_semantic))
+    except Exception:  # noqa: BLE001 - extras must never break scoring
+        logger.exception("Requirement-level matching failed; score returned without it")
+
     return {
         "ats_score": aggregate["ats_score"],
         "status": aggregate["status"],
@@ -1033,6 +1042,14 @@ def compute_and_store(
         use_semantic=use_semantic,
         semantic_score=match_data.get("semantic_score") if use_semantic else _UNSET,
     )
+    # Lexical signals fitted on the real job corpus (V5), stored next to the score.
+    try:
+        from app.services import matching_engine
+
+        ats_data["breakdown"]["corpus_signals"] = matching_engine.corpus_signals(db, resume, job)
+    except Exception:  # noqa: BLE001 - extras must never break scoring
+        logger.exception("Corpus signals failed; result stored without them")
+
     result = match_service.upsert_match_result(db, resume, job, match_data, ats_data=ats_data)
     return result, ats_data
 
