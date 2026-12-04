@@ -4,12 +4,14 @@ Phase 9: AI Mock Interview API endpoints.
 Routes
 ------
 POST /interviews/start                            Candidate starts or resumes an interview
+POST /interviews/official/start                   Candidate starts/resumes the official interview (interview_pending only)
 GET  /interviews/                                 Candidate/Recruiter lists sessions
 GET  /interviews/{session_id}                     Views full session details
 GET  /interviews/{session_id}/current-question    Gets current unanswered question
 POST /interviews/{session_id}/questions/{question_id}/answer  Candidate submits an answer
 POST /interviews/{session_id}/complete            Candidate finalizes session
 GET  /interviews/{session_id}/evaluation          Retrieves session evaluation report
+GET  /interviews/{session_id}/report              Transcript + per-criterion rubric report
 
 Security & Authorization
 ------------------------
@@ -21,9 +23,9 @@ Security & Authorization
 from __future__ import annotations
 
 import logging
-from typing import List, Optional
+from typing import Any, Dict, List, Optional
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
 from sqlalchemy.orm import Session
 
 from app.api.deps import get_current_user, require_candidate
@@ -47,8 +49,9 @@ from app.schemas.interview import (
     InterviewSessionListResponse,
     InterviewSessionResponse,
     InterviewStartRequest,
+    OfficialInterviewStartRequest,
 )
-from app.services import interview_service
+from app.services import interview_service, official_interview_service
 from app.services.llm_client import (
     LLMAPIError,
     LLMConfigurationError,
@@ -104,6 +107,8 @@ def _format_session_response(session: InterviewSession) -> InterviewSessionRespo
         job_id=session.job_id,
         candidate_id=session.candidate_id,
         resume_id=session.resume_id,
+        application_id=session.application_id,
+        deadline_at=session.deadline_at,
         status=session.status,
         title=session.title,
         description=session.description,
@@ -153,6 +158,38 @@ def start_or_resume_interview(
         raise HTTPException(status_code=status.HTTP_504_GATEWAY_TIMEOUT, detail=str(exc))
     except (LLMAPIError, LLMResponseError) as exc:
         raise HTTPException(status_code=status.HTTP_502_BAD_GATEWAY, detail=str(exc))
+
+
+@router.post(
+    "/official/start",
+    response_model=InterviewSessionResponse,
+    status_code=status.HTTP_201_CREATED,
+    summary="Start or resume the official interview for an application",
+    description=(
+        "Only for an application in interview_pending. Time-boxed and resumable: calling it "
+        "again returns the same in-progress session (200). A model failure leaves the "
+        "application status unchanged and flags it for the recruiter."
+    ),
+)
+def start_official_interview(
+    request: OfficialInterviewStartRequest,
+    response: Response,
+    current_user: User = Depends(require_candidate),
+    db: Session = Depends(get_db),
+):
+    try:
+        session, resumed = official_interview_service.start_official_interview(
+            db=db, candidate=current_user, application_id=request.application_id
+        )
+    except LLMConfigurationError as exc:
+        raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail=str(exc))
+    except LLMTimeoutError as exc:
+        raise HTTPException(status_code=status.HTTP_504_GATEWAY_TIMEOUT, detail=str(exc))
+    except (LLMAPIError, LLMResponseError) as exc:
+        raise HTTPException(status_code=status.HTTP_502_BAD_GATEWAY, detail=str(exc))
+    if resumed:
+        response.status_code = status.HTTP_200_OK
+    return _format_session_response(session)
 
 
 @router.get(
@@ -252,8 +289,13 @@ def submit_answer(
     session = _get_session_or_404(db, session_id)
     question = _get_question_or_404(db, question_id)
 
+    submit = (
+        official_interview_service.submit_official_answer
+        if session.application_id is not None
+        else interview_service.submit_interview_answer
+    )
     try:
-        result = interview_service.submit_interview_answer(
+        result = submit(
             db=db,
             session=session,
             question=question,
@@ -321,3 +363,23 @@ def get_interview_evaluation(
         )
 
     return InterviewEvaluationResponse.model_validate(session.evaluation)
+
+
+@router.get(
+    "/{session_id}/report",
+    response_model=Dict[str, Any],
+    summary="Get the interview transcript and rubric report",
+    description=(
+        "Transcript with each answer's rubric in the fixed order correctness, relevance, "
+        "clarity, reasoning (score + written justification), plus the session summary. "
+        "needs_review is true when the result was not allowed to move the application."
+    ),
+)
+def get_interview_report(
+    session_id: int,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    session = _get_session_or_404(db, session_id)
+    _assert_can_view_session(session, current_user)
+    return official_interview_service.build_report(session)

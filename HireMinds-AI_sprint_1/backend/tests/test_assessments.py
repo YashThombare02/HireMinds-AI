@@ -907,13 +907,17 @@ class TestCodingScoring:
         assert "disabled" in result.message.lower()
 
     def test_docker_command_uses_restrictive_flags(self):
-        completed = MagicMock()
-        completed.returncode = 0
-        completed.stdout = '__HIREMINDS_RESULT__[{"index": 0, "passed": true}]'
-        completed.stderr = ""
+        import re
+
+        from app.services.coding_sandbox import ProcessOutcome
+
+        def fake_run(command, stdin_text, timeout_seconds, **_):
+            marker = re.search(r"__HIREMINDS_RESULT__[0-9a-f]+:", stdin_text).group(0)
+            return ProcessOutcome(returncode=0, stdout=marker + '[{"index": 0, "passed": true}]')
+
         sandbox = CodingSandbox(enabled=True, backend="docker", image="python:3.12-slim")
         with patch("app.services.coding_sandbox.shutil.which", return_value="/usr/bin/docker"), patch(
-            "app.services.coding_sandbox.subprocess.run", return_value=completed
+            "app.services.coding_sandbox.run_process", side_effect=fake_run
         ) as run:
             result = sandbox.evaluate(
                 code="def add(a,b): return a+b",
@@ -929,8 +933,8 @@ class TestCodingScoring:
         assert "--cap-drop" in command and "ALL" in command
         assert "--security-opt" in command and "no-new-privileges" in command
         assert "--user" in command and "65534:65534" in command
-        assert any(":ro" in part for part in command)
-        assert command[-3:] == ["-I", "-B", "/workspace/harness.py"]
+        assert "--volume" not in command and "-v" not in command
+        assert command[-4:] == ["python", "-I", "-B", "-"]
 
     def test_harness_contains_code_and_parses_result(self):
         harness = build_harness("def add(a,b): return a+b", [{"input": [1, 2], "expected": 3}], "add")
