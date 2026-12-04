@@ -15,6 +15,12 @@ git checkout develop
 git checkout -b <yourname>/work      # yash/work, vaibhav/work, lekhit/work
 ```
 
+**Branch rules**
+- `main` is demo-ready; nobody pushes to it. `develop` is the integration branch; you reach it only through the MERGE prompt.
+- Your branch is `yash/work`, `vaibhav/work` or `lekhit/work`, always cut from the latest `origin/develop`. If it already exists: `git checkout <yourname>/work; git merge origin/develop`.
+- Make small commits (`feat(...)`, `fix(...)`, `test(...)`, `docs(...)`).
+- Never force-push, never `git reset --hard` on shared branches, never delete a branch you did not create.
+
 Open your agent **inside this folder**. Then paste **P0** below (once per new agent session), then your prompts in order.
 
 ## P0. Paste first in every new session
@@ -34,6 +40,7 @@ Standing rules for every prompt I give you:
    MIGRATION REVISION: ... or none
    LEFT / RISKS: ...
 7. If a check fails, fix it before reporting. If you cannot, say so plainly.
+8. Branch workflow: stay on my own branch (<yourname>/work, cut from origin/develop), make small commits (`feat(...)`, `fix(...)`, `test(...)`, `docs(...)`), never push to main, never force-push, never reset shared branches. Merge into develop only through the MERGE prompt.
 Reply "ready" and wait for my first step.
 ```
 
