@@ -48,7 +48,13 @@ def update_preferences(
     return pref
 
 
+# Security mail the user cannot opt out of: a muted "password_reset" would lock them out.
+ALWAYS_EMAIL_TYPES = frozenset({"password_reset"})
+
+
 def _wants_email(db: Session, user_id: int, type_: str) -> bool:
+    if type_ in ALWAYS_EMAIL_TYPES:
+        return True
     pref = get_preferences(db, user_id)
     return pref.email_enabled and type_ not in (pref.muted_email_types or [])
 

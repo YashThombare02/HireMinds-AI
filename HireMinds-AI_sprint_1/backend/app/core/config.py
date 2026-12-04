@@ -6,6 +6,10 @@ from pydantic import AnyHttpUrl, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
+_DEFAULT_SECRET_KEY = "hireminds_super_secret_jwt_key_development_32chars"
+_DEV_ENVIRONMENTS = {"development", "dev", "local", "test", "testing"}
+
+
 class Settings(BaseSettings):
     """
     Application settings powered by Pydantic Settings.
@@ -48,9 +52,25 @@ class Settings(BaseSettings):
         return f"mysql+pymysql://{self.DB_USER}:{self.DB_PASSWORD}@{self.DB_HOST}:{self.DB_PORT}/{self.DB_NAME}?charset=utf8mb4"
 
     # Security & JWT Authentication
-    SECRET_KEY: str = "hireminds_super_secret_jwt_key_development_32chars"
+    SECRET_KEY: str = _DEFAULT_SECRET_KEY
     ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 1440  # 24 hours
+    # ---- lane Y auth hardening ----
+    # Refresh tokens are stateless JWTs bound to the user's current password hash,
+    # so changing the password revokes every refresh token.
+    REFRESH_TOKEN_EXPIRE_DAYS: int = 14
+    PASSWORD_RESET_EXPIRE_MINUTES: int = 30
+    # Failed logins allowed per (client IP, email) inside the window before a 429.
+    # The client IP alone gets 4x this, to slow password spraying across emails.
+    LOGIN_RATE_LIMIT_ATTEMPTS: int = 5
+    LOGIN_RATE_LIMIT_WINDOW_SECONDS: int = 300
+    # Password-reset requests allowed per (client IP, email) inside the window.
+    PASSWORD_RESET_RATE_LIMIT_ATTEMPTS: int = 3
+    PASSWORD_RESET_RATE_LIMIT_WINDOW_SECONDS: int = 900
+    # Optional extra CORS origin pattern (for example preview deployments). Empty by
+    # default: only BACKEND_CORS_ORIGINS are allowed. It used to be "any origin".
+    BACKEND_CORS_ORIGIN_REGEX: str = ""
+    # ---- end lane Y auth hardening ----
 
     # Phase 7: ATS scoring weights (must sum to 1.0)
     # These are initial assumptions, not validated hiring criteria.
@@ -198,6 +218,22 @@ class Settings(BaseSettings):
     RESUME_OCR_ENABLED: bool = True
     RESUME_OCR_MAX_PAGES: int = 5
     # ---- end lane V settings ----
+
+    @model_validator(mode="after")
+    def _validate_secrets_and_cors(self) -> "Settings":
+        """Refuse to start in production with a guessable signing key or wildcard CORS."""
+        if "*" in self.BACKEND_CORS_ORIGINS:
+            raise ValueError(
+                "BACKEND_CORS_ORIGINS must list explicit origins; '*' is not allowed "
+                "because credentials are enabled."
+            )
+        if self.ENVIRONMENT.strip().lower() not in _DEV_ENVIRONMENTS:
+            if self.SECRET_KEY == _DEFAULT_SECRET_KEY or len(self.SECRET_KEY) < 32:
+                raise ValueError(
+                    "SECRET_KEY must be set to a unique value of at least 32 characters when "
+                    f"ENVIRONMENT is '{self.ENVIRONMENT}'. The built-in default is for development only."
+                )
+        return self
 
     @model_validator(mode="after")
     def _validate_ats_weights(self) -> "Settings":
