@@ -165,6 +165,9 @@ class Settings(BaseSettings):
     # Each candidate sees the questions (and the options inside each MCQ) in an
     # order that is fixed for their attempt but differs between candidates.
     ASSESSMENT_SHUFFLE_PER_CANDIDATE: bool = True
+    # Seconds between sweeps that submit expired attempts. 0 (default) = off; the script
+    # scripts/auto_submit_expired.py or lazy submit on open still work.
+    ASSESSMENT_AUTO_SUBMIT_INTERVAL_SECONDS: int = 0
     # Extra seconds after the deadline before the server stops accepting answers,
     # so a submit that was in flight when the timer ran out is not lost.
     ASSESSMENT_TIMER_GRACE_SECONDS: int = 15

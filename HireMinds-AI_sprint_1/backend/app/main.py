@@ -1,13 +1,56 @@
 """
 HireMinds AI - FastAPI Application Entrypoint
 """
+import asyncio
+import logging
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import RedirectResponse
 from app.core.config import settings
 from app.api.v1.api import api_router
 
+logger = logging.getLogger(__name__)
+
+
+def _sweep_expired_attempts() -> int:
+    """One pass of auto-submit with its own session (runs in a worker thread)."""
+    from app.core.database import SessionLocal
+    from app.services import assessment_service
+
+    db = SessionLocal()
+    try:
+        return assessment_service.auto_submit_expired_attempts(db)
+    finally:
+        db.close()
+
+
+async def _auto_submit_loop(interval: int) -> None:
+    while True:
+        try:
+            count = await asyncio.to_thread(_sweep_expired_attempts)
+            if count:
+                logger.info("Auto-submitted %s expired assessment attempt(s)", count)
+        except Exception:  # noqa: BLE001 - the loop must survive any single failed sweep
+            logger.exception("Expired-attempt sweep failed")
+        await asyncio.sleep(interval)
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    task = None
+    if settings.ASSESSMENT_AUTO_SUBMIT_INTERVAL_SECONDS > 0:
+        task = asyncio.create_task(_auto_submit_loop(settings.ASSESSMENT_AUTO_SUBMIT_INTERVAL_SECONDS))
+    try:
+        yield
+    finally:
+        if task:
+            task.cancel()
+
+
 app = FastAPI(
+    lifespan=lifespan,
     title=settings.PROJECT_NAME,
     version=settings.VERSION,
     description="HireMinds AI - Intelligent recruitment, resume matching, and candidate assessment platform.",

@@ -16,6 +16,7 @@ from app.api.deps import (
 )
 from app.models.user import User, UserRole
 from app.models.resume import Resume
+from app.models.interview import InterviewSession
 from app.models.job import Job, JobApplication, ApplicationStatus
 from app.schemas.job import (
     JobCreate,
@@ -388,10 +389,20 @@ def list_job_applicants(
         pairs = [(a, None) for a in apps]
     total_pages = math.ceil(total / page_size) if total > 0 else 1
 
+    # One query for the page: newest official session per application.
+    sessions = {}
+    ids = [a.id for a, _ in pairs]
+    if ids:
+        rows = (db.query(InterviewSession.application_id, InterviewSession.id)
+                .filter(InterviewSession.application_id.in_(ids))
+                .order_by(InterviewSession.id.asc()).all())
+        sessions = {application_id: session_id for application_id, session_id in rows}
+
     items = []
     for app, skill_match in pairs:
         response = _application_response(app)
         response.skill_match = skill_match
+        response.interview_session_id = sessions.get(app.id)
         items.append(response)
 
     return PaginatedApplicationsResponse(

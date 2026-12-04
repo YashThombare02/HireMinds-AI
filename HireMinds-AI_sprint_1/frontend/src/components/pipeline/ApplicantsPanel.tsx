@@ -301,6 +301,14 @@ export const ApplicantsPanel: React.FC<ApplicantsPanelProps> = ({ jobId, require
                         >
                           Dossier
                         </Link>
+                        {a.interview_session_id && (
+                          <Link
+                            to={`/recruiter/interviews/${a.interview_session_id}/results`}
+                            className="text-indigo-400 hover:text-indigo-300 font-medium"
+                          >
+                            Interview
+                          </Link>
+                        )}
                         <Button size="sm" variant="secondary" onClick={() => setActive(a)}>
                           Manage
                         </Button>

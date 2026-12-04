@@ -55,7 +55,9 @@ def extract_education(text: str) -> List[Dict[str, Any]]:
     # If no explicit degree pattern matched, search for educational keywords
     if not education_records and re.search(r"\b(University|Institute|College|School|Academy)\b", text, re.IGNORECASE):
         for line in lines:
-            if re.search(r"\b(University|Institute|College)\b", line, re.IGNORECASE):
+            # Same institution words as the guard above; "School" alone stays excluded
+            # (too many non-education hits) but "School of X" and Academy are real institutions.
+            if re.search(r"\b(University|Institute|College|Academy|School of)\b", line, re.IGNORECASE):
                 education_records.append({
                     "degree": "Higher Education",
                     "institution_context": line.strip(),
