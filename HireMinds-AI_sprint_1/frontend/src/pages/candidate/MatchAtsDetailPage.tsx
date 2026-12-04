@@ -9,7 +9,9 @@ import { LoadingSpinner } from '../../components/ui/LoadingSpinner';
 import { jobService } from '../../services/jobService';
 import { resumeService } from '../../services/resumeService';
 import { matchingService } from '../../services/matchingService';
-import { Job, Resume, MatchResult, AtsExplanation } from '../../types';
+import { Job, MatchResult } from '../../types';
+import type { AtsExplanationDetailed, ResumeDetail } from '../../types/resume';
+import { RequirementEvidence } from '../../components/resume/RequirementEvidence';
 import { getErrorMessage } from '../../services/api';
 import {
   ArrowLeft,
@@ -31,11 +33,11 @@ export const MatchAtsDetailPage: React.FC = () => {
   const navigate = useNavigate();
 
   const [job, setJob] = useState<Job | null>(null);
-  const [resumes, setResumes] = useState<Resume[]>([]);
+  const [resumes, setResumes] = useState<ResumeDetail[]>([]);
   const [selectedResumeId, setSelectedResumeId] = useState<number | null>(null);
 
   const [matchResult, setMatchResult] = useState<MatchResult | null>(null);
-  const [atsData, setAtsData] = useState<AtsExplanation | null>(null);
+  const [atsData, setAtsData] = useState<AtsExplanationDetailed | null>(null);
 
   const [loading, setLoading] = useState(true);
   const [computing, setComputing] = useState(false);
@@ -162,8 +164,9 @@ export const MatchAtsDetailPage: React.FC = () => {
 
           {/* Select Resume dropdown */}
           <div className="flex items-center gap-2">
-            <span className="text-xs text-slate-400 shrink-0">Evaluate Resume:</span>
+            <label htmlFor="evaluate-resume" className="text-xs text-slate-400 shrink-0">Evaluate Resume:</label>
             <select
+              id="evaluate-resume"
               value={selectedResumeId || ''}
               onChange={handleResumeChange}
               disabled={computing}
@@ -345,6 +348,14 @@ export const MatchAtsDetailPage: React.FC = () => {
               </div>
             </div>
           </Card>
+        )}
+
+        {/* Requirement-level evidence (V5 matching engine) */}
+        {atsData && (
+          <RequirementEvidence
+            requirements={atsData.requirement_matches}
+            sections={atsData.section_comparison}
+          />
         )}
 
         {/* Explainable ATS Component Breakdown */}
