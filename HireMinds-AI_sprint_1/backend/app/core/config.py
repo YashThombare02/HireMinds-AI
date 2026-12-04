@@ -142,6 +142,17 @@ class Settings(BaseSettings):
     ASSESSMENT_FALLBACK_ON_INVALID_OUTPUT: bool = False
     # How long an invited candidate has to start a published assessment.
     ASSESSMENT_DEFAULT_INVITE_DEADLINE_HOURS: int = 72
+    # Each candidate sees the questions (and the options inside each MCQ) in an
+    # order that is fixed for their attempt but differs between candidates.
+    ASSESSMENT_SHUFFLE_PER_CANDIDATE: bool = True
+    # Extra seconds after the deadline before the server stops accepting answers,
+    # so a submit that was in flight when the timer ran out is not lost.
+    ASSESSMENT_TIMER_GRACE_SECONDS: int = 15
+    # Legacy behaviour: an assessment that is NOT published can still be started
+    # by any candidate. Published assessments always require the pipeline invite
+    # (application status assessment_pending). Set false to require the invite
+    # for every assessment.
+    ASSESSMENT_LEGACY_OPEN_ACCESS: bool = True
     # ---- end lane L settings ----
 
     # ---- lane Y settings ----

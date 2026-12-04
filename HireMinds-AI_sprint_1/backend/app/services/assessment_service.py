@@ -18,11 +18,14 @@ Design rules
 from __future__ import annotations
 
 import logging
+import random
 import re
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
+from types import SimpleNamespace
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from fastapi import HTTPException, status
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.core.config import settings
@@ -35,7 +38,7 @@ from app.models.assessment import (
     AttemptStatus,
     QuestionType,
 )
-from app.models.job import Job
+from app.models.job import ApplicationEvent, ApplicationStatus, Job, JobApplication
 from app.models.resume import Resume
 from app.models.user import User, UserRole
 from app.services.coding_sandbox import CodingSandbox, SandboxResult
@@ -854,21 +857,23 @@ def start_attempt(
             detail="This assessment has no questions.",
         )
 
-    existing = (
-        db.query(AssessmentAttempt)
-        .filter(
-            AssessmentAttempt.assessment_id == assessment.id,
-            AssessmentAttempt.candidate_id == candidate.id,
-        )
-        .first()
-    )
+    existing = _existing_attempt(db, assessment, candidate)
     if existing is not None:
         if existing.status == AttemptStatus.IN_PROGRESS:
+            if auto_submit_if_expired(db, existing):
+                raise HTTPException(
+                    status_code=status.HTTP_409_CONFLICT,
+                    detail="Time is up. Your saved answers were submitted automatically.",
+                )
             return existing
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
             detail="You have already submitted this assessment. Only one attempt is allowed.",
         )
+
+    # A new attempt is the only thing the pipeline invite gates: resuming or
+    # reading an existing attempt must keep working after the status moves on.
+    require_invite_if_gated(db, assessment, candidate)
 
     attempt = AssessmentAttempt(
         assessment_id=assessment.id,
@@ -876,13 +881,321 @@ def start_attempt(
         status=AttemptStatus.IN_PROGRESS,
     )
     db.add(attempt)
+    try:
+        db.commit()
+    except IntegrityError:
+        # Two simultaneous starts: the unique (assessment, candidate) constraint
+        # lets exactly one win. The loser gets the winner's attempt, not a second one.
+        db.rollback()
+        winner = _existing_attempt(db, assessment, candidate)
+        if winner is None:
+            raise
+        return winner
+    db.refresh(attempt)
+    return attempt
+
+
+def _existing_attempt(
+    db: Session, assessment: Assessment, candidate: User
+) -> Optional[AssessmentAttempt]:
+    return (
+        db.query(AssessmentAttempt)
+        .filter(
+            AssessmentAttempt.assessment_id == assessment.id,
+            AssessmentAttempt.candidate_id == candidate.id,
+        )
+        .first()
+    )
+
+
+# --------------------------------------------------------------------------- #
+# Pipeline invite gate                                                         #
+# --------------------------------------------------------------------------- #
+def is_gated(assessment: Assessment) -> bool:
+    """Whether starting this assessment requires the pipeline invite."""
+    return bool(assessment.is_published) or not settings.ASSESSMENT_LEGACY_OPEN_ACCESS
+
+
+def _aware(value: Optional[datetime]) -> Optional[datetime]:
+    """SQLite hands back naive datetimes; treat them as UTC."""
+    if value is None:
+        return None
+    return value if value.tzinfo is not None else value.replace(tzinfo=timezone.utc)
+
+
+def invite_time(db: Session, application: JobApplication) -> Optional[datetime]:
+    """When the candidate was moved to assessment_pending (falls back to last update)."""
+    event = (
+        db.query(ApplicationEvent)
+        .filter(
+            ApplicationEvent.application_id == application.id,
+            ApplicationEvent.to_status == ApplicationStatus.ASSESSMENT_PENDING.value,
+        )
+        .order_by(ApplicationEvent.id.desc())
+        .first()
+    )
+    return _aware(event.created_at if event is not None else application.updated_at)
+
+
+def invite_expires_at(
+    db: Session, assessment: Assessment, application: Optional[JobApplication]
+) -> Optional[datetime]:
+    if application is None or not assessment.invite_deadline_hours:
+        return None
+    invited = invite_time(db, application)
+    return invited + timedelta(hours=assessment.invite_deadline_hours) if invited else None
+
+
+def require_invite_if_gated(db: Session, assessment: Assessment, candidate: User) -> None:
+    """
+    Only a candidate the pipeline has invited (application status
+    ``assessment_pending``) may start a published assessment, and only before the
+    invite deadline. Everything else is refused with the same errors the stage
+    gate (contract C7) uses: 404 when it is not their application, 409 otherwise.
+    """
+    if not is_gated(assessment):
+        return
+    if not assessment.is_published:
+        # With legacy open access off, unpublished tests are not startable at all.
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Assessment not found.")
+
+    # Imported here: pipeline_service will import this module for contracts C3/C4.
+    from app.services import pipeline_service
+
+    application = (
+        db.query(JobApplication)
+        .filter(
+            JobApplication.job_id == assessment.job_id,
+            JobApplication.candidate_id == candidate.id,
+        )
+        .first()
+    )
+    if application is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Application not found")
+    pipeline_service.require_application_status(
+        db, application.id, candidate.id, {ApplicationStatus.ASSESSMENT_PENDING}
+    )
+
+    expires = invite_expires_at(db, assessment, application)
+    if expires is not None and _now() > expires:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Your invitation to this assessment has expired. Please contact the recruiter.",
+        )
+
+
+# --------------------------------------------------------------------------- #
+# Contracts C3 and C4 (read by the pipeline)                                   #
+# --------------------------------------------------------------------------- #
+def get_published_assessment_for_job(db: Session, job_id: int) -> Optional[Assessment]:
+    """Contract C3: the assessment shortlisted candidates of this job receive, if any."""
+    return (
+        db.query(Assessment)
+        .filter(
+            Assessment.job_id == job_id,
+            Assessment.is_published.is_(True),
+            Assessment.status == AssessmentStatus.ACTIVE,
+        )
+        .order_by(Assessment.published_at.desc(), Assessment.id.desc())
+        .first()
+    )
+
+
+def attempt_passed(attempt: AssessmentAttempt) -> Optional[bool]:
+    """
+    Contract C4: did the candidate reach the pass mark?
+
+    ``None`` while the result is not final or when nothing could be scored (for
+    example every question is coding and the sandbox is unavailable). The
+    pipeline treats ``None`` as "do not decide", never as a fail.
+    """
+    if attempt.status not in (AttemptStatus.EVALUATED, AttemptStatus.PARTIALLY_EVALUATED):
+        return None
+    if attempt.score is None:
+        return None
+    return attempt.score >= attempt.assessment.passing_score
+
+
+# --------------------------------------------------------------------------- #
+# Server-enforced timer                                                        #
+# --------------------------------------------------------------------------- #
+def attempt_deadline(attempt: AssessmentAttempt) -> Optional[datetime]:
+    started = _aware(attempt.started_at)
+    if started is None:
+        return None
+    return started + timedelta(minutes=attempt.assessment.duration_minutes)
+
+
+def seconds_remaining(attempt: AssessmentAttempt) -> Optional[int]:
+    deadline = attempt_deadline(attempt)
+    if deadline is None:
+        return None
+    return max(0, int((deadline - _now()).total_seconds()))
+
+
+def is_attempt_expired(attempt: AssessmentAttempt) -> bool:
+    """True once the deadline plus the grace period has passed."""
+    deadline = attempt_deadline(attempt)
+    if deadline is None:
+        return False
+    return _now() > deadline + timedelta(seconds=settings.ASSESSMENT_TIMER_GRACE_SECONDS)
+
+
+def _saved_answers(db: Session, attempt: AssessmentAttempt) -> List[SimpleNamespace]:
+    rows = (
+        db.query(AssessmentAnswer)
+        .filter(AssessmentAnswer.attempt_id == attempt.id)
+        .order_by(AssessmentAnswer.id)
+        .all()
+    )
+    return [
+        SimpleNamespace(
+            question_id=row.question_id,
+            selected_option=row.selected_option,
+            answer_text=row.answer_text,
+        )
+        for row in rows
+    ]
+
+
+def auto_submit_if_expired(
+    db: Session,
+    attempt: AssessmentAttempt,
+    *,
+    sandbox: Optional[CodingSandbox] = None,
+) -> bool:
+    """
+    Submit an in-progress attempt whose time is up, using only the answers the
+    candidate had autosaved. Returns True when it did.
+    """
+    if attempt.status != AttemptStatus.IN_PROGRESS or not is_attempt_expired(attempt):
+        return False
+    submit_attempt(
+        db,
+        attempt,
+        _saved_answers(db, attempt),
+        sandbox=sandbox,
+        auto_submitted=True,
+    )
+    return True
+
+
+def auto_submit_expired_attempts(
+    db: Session,
+    *,
+    assessment_id: Optional[int] = None,
+    candidate_id: Optional[int] = None,
+    sandbox: Optional[CodingSandbox] = None,
+) -> int:
+    """
+    Finalise every expired in-progress attempt (optionally for one assessment or
+    candidate). A candidate who closes the browser would otherwise leave their
+    application waiting forever, so this also runs from
+    ``scripts/auto_submit_expired.py``. Returns how many attempts it submitted.
+    """
+    query = db.query(AssessmentAttempt).filter(AssessmentAttempt.status == AttemptStatus.IN_PROGRESS)
+    if assessment_id is not None:
+        query = query.filter(AssessmentAttempt.assessment_id == assessment_id)
+    if candidate_id is not None:
+        query = query.filter(AssessmentAttempt.candidate_id == candidate_id)
+
+    submitted = 0
+    for attempt in query.all():
+        try:
+            if auto_submit_if_expired(db, attempt, sandbox=sandbox):
+                submitted += 1
+        except Exception:  # noqa: BLE001 - one bad attempt must not block the others
+            db.rollback()
+            logger.exception("Auto-submit failed for attempt id=%s", attempt.id)
+    return submitted
+
+
+def save_progress(
+    db: Session,
+    attempt: AssessmentAttempt,
+    answers: Sequence[Any],
+) -> AssessmentAttempt:
+    """
+    Autosave answers without grading them. Saved answers are what an automatic
+    submission uses when the time runs out.
+    """
+    if attempt.status != AttemptStatus.IN_PROGRESS:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="This attempt has already been submitted.",
+        )
+    if auto_submit_if_expired(db, attempt):
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Time is up. Your saved answers were submitted automatically.",
+        )
+
+    submitted = _validate_submission(attempt.assessment, answers)
+    question_map = {question.id: question for question in attempt.assessment.questions}
+    for question_id, answer in submitted.items():
+        question = question_map[question_id]
+        is_mcq = question.question_type == QuestionType.MCQ
+        selected = (
+            str(answer.selected_option).strip().upper()
+            if is_mcq and answer.selected_option
+            else None
+        )
+        _upsert_answer(
+            db,
+            attempt,
+            question,
+            selected_option=selected,
+            answer_text=None if is_mcq else answer.answer_text,
+            is_correct=None,
+            points_awarded=0.0,
+            evaluation_details={"status": "saved"},
+        )
     db.commit()
     db.refresh(attempt)
     return attempt
 
 
+# --------------------------------------------------------------------------- #
+# Per-candidate question and option order                                      #
+# --------------------------------------------------------------------------- #
+def _attempt_seed(attempt: AssessmentAttempt) -> str:
+    return f"attempt:{attempt.id}:{attempt.candidate_id}:{attempt.assessment_id}"
+
+
+def questions_for_attempt(attempt: AssessmentAttempt) -> List[AssessmentQuestion]:
+    """
+    The assessment's questions in this candidate's order.
+
+    The order depends only on the attempt, so reloading the page, resuming after
+    a disconnect, or an auto-submit all see the same sequence, while another
+    candidate sees a different one. MCQs always come before coding questions.
+    """
+    ordered = sorted(attempt.assessment.questions, key=lambda q: (q.order_index, q.id))
+    if not settings.ASSESSMENT_SHUFFLE_PER_CANDIDATE:
+        return ordered
+    rng = random.Random(_attempt_seed(attempt))
+    mcq = [q for q in ordered if q.question_type == QuestionType.MCQ]
+    coding = [q for q in ordered if q.question_type != QuestionType.MCQ]
+    rng.shuffle(mcq)
+    rng.shuffle(coding)
+    return mcq + coding
+
+
+def _serialize_for_attempt(
+    attempt: AssessmentAttempt, question: AssessmentQuestion, position: int
+) -> Dict[str, Any]:
+    data = serialize_question_public(question)
+    data["order_index"] = position
+    if settings.ASSESSMENT_SHUFFLE_PER_CANDIDATE and data["options"]:
+        # Option keys stay attached to their text, so grading is unchanged; only
+        # the order in which they are displayed differs per candidate.
+        random.Random(f"{_attempt_seed(attempt)}:{question.id}").shuffle(data["options"])
+    return data
+
+
 def build_attempt_start_response(attempt: AssessmentAttempt) -> Dict[str, Any]:
     assessment = attempt.assessment
+    deadline = attempt_deadline(attempt)
     return {
         "attempt_id": attempt.id,
         "assessment_id": assessment.id,
@@ -891,9 +1204,11 @@ def build_attempt_start_response(attempt: AssessmentAttempt) -> Dict[str, Any]:
         "passing_score": assessment.passing_score,
         "status": attempt.status,
         "started_at": attempt.started_at,
+        "expires_at": deadline,
+        "seconds_remaining": seconds_remaining(attempt),
         "questions": [
-            serialize_question_public(question)
-            for question in assessment.questions
+            _serialize_for_attempt(attempt, question, position)
+            for position, question in enumerate(questions_for_attempt(attempt))
         ],
         "instructions": (
             "Answer all questions and submit once. Coding submissions are stored "
@@ -1026,6 +1341,7 @@ def submit_attempt(
     answers: Sequence[Any],
     *,
     sandbox: Optional[CodingSandbox] = None,
+    auto_submitted: bool = False,
 ) -> AssessmentAttempt:
     """
     Validate, store and deterministically evaluate all submitted answers.
@@ -1033,6 +1349,10 @@ def submit_attempt(
     MCQ answers are always evaluated. Coding answers are evaluated only through
     the secure sandbox. If the sandbox is unavailable, coding questions are
     excluded from the score denominator and reported as not evaluated.
+
+    The server owns the clock: a submission that arrives after the deadline (plus
+    grace) is replaced by the answers the candidate had autosaved, and a question
+    the candidate left out of the final submission keeps its autosaved answer.
     """
     if attempt.status != AttemptStatus.IN_PROGRESS:
         raise HTTPException(
@@ -1041,12 +1361,24 @@ def submit_attempt(
         )
 
     assessment = attempt.assessment
+    time_expired = auto_submitted or is_attempt_expired(attempt)
+    saved = _saved_answers(db, attempt)
+    if time_expired:
+        answers = saved
+        auto_submitted = True
+    else:
+        sent = {int(answer.question_id) for answer in answers}
+        answers = list(answers) + [row for row in saved if int(row.question_id) not in sent]
     submitted = _validate_submission(assessment, answers)
     sandbox = sandbox or CodingSandbox()
 
     questions = sorted(assessment.questions, key=lambda q: (q.order_index, q.id))
     answer_results: List[Dict[str, Any]] = []
     limitations: List[str] = []
+    if auto_submitted:
+        limitations.append(
+            "Time ran out. The answers saved before the deadline were submitted automatically."
+        )
 
     earned_points = 0.0
     evaluated_points = 0.0
@@ -1250,13 +1582,32 @@ def submit_attempt(
         "evaluation_complete": evaluation_complete,
         "sandbox_available": sandbox_available,
         "score_formula": "score = earned_points / evaluated_points * 100",
+        "auto_submitted": auto_submitted,
         "answers": answer_results,
         "limitations": limitations,
     }
 
     db.commit()
     db.refresh(attempt)
+    _notify_pipeline(db, attempt)
     return attempt
+
+
+def _notify_pipeline(db: Session, attempt: AssessmentAttempt) -> None:
+    """
+    Contract C5: tell the hiring pipeline this attempt has been graded.
+
+    The pipeline decides whether the attempt belongs to an application and what
+    to do. A failure there must never undo or fail the candidate's submission, so
+    it is logged and swallowed.
+    """
+    try:
+        from app.services import pipeline_service
+
+        pipeline_service.on_assessment_evaluated(db, attempt)
+    except Exception:  # noqa: BLE001 - the pipeline must never fail a candidate's submit
+        db.rollback()
+        logger.exception("Pipeline hook failed for assessment attempt id=%s", attempt.id)
 
 
 def _sanitize_answer_result(answer: Dict[str, Any]) -> Dict[str, Any]:

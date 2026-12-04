@@ -138,6 +138,10 @@ class AttemptStartResponse(BaseModel):
     passing_score: float = 60.0
     status: AttemptStatus
     started_at: datetime
+    # Lane L: the server owns the clock. Clients show seconds_remaining but the
+    # server rejects answers after expires_at (plus a short grace period).
+    expires_at: Optional[datetime] = None
+    seconds_remaining: Optional[int] = None
     questions: List[AssessmentQuestionPublic]
     instructions: str
 
@@ -162,6 +166,15 @@ class AttemptSubmitRequest(BaseModel):
     """Candidate submission for an assessment attempt."""
 
     answers: List[AnswerSubmit] = Field(default_factory=list)
+
+
+class AttemptProgressResponse(BaseModel):
+    """Result of an autosave: nothing is graded and nothing about answers is returned."""
+
+    attempt_id: int
+    saved: int
+    expires_at: Optional[datetime] = None
+    seconds_remaining: Optional[int] = None
 
 
 class AnswerResult(BaseModel):
