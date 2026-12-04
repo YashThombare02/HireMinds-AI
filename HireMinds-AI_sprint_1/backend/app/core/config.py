@@ -169,6 +169,27 @@ class Settings(BaseSettings):
     FRONTEND_BASE_URL: str = "http://localhost:5173"
     # ---- end lane Y settings ----
 
+    # ---- lane V settings ----
+    # Taxonomy-driven skill extractor (boundary-safe phrases, typo tolerance,
+    # section weighting). Off by default so stored resumes and scores stay
+    # reproducible until the new extractor has been compared on the benchmark.
+    NEW_SKILL_EXTRACTOR_ENABLED: bool = False
+    # Let the new extractor use the MiniLM model to recognise skill phrases that
+    # are not in the taxonomy. Off by default: it is slower and only helps on
+    # unseen wording; the extractor works fully offline without it.
+    SKILL_EMBEDDING_MATCH_ENABLED: bool = False
+    SKILL_EMBEDDING_MATCH_THRESHOLD: float = 0.82
+    # Edit-distance tolerance for typos like "Javascipt" or "Postgre SQL".
+    SKILL_FUZZY_MATCH_CUTOFF: float = 0.9
+    # Suggestions and job recommendations are cached per resume; recomputed when
+    # the resume changes or when a newer job is posted after the cache was made.
+    RECOMMENDED_JOBS_LIMIT: int = 10
+    # OCR is only tried when a PDF has no selectable text, and needs Tesseract on
+    # the server; without it the upload gets a clear error instead.
+    RESUME_OCR_ENABLED: bool = True
+    RESUME_OCR_MAX_PAGES: int = 5
+    # ---- end lane V settings ----
+
     @model_validator(mode="after")
     def _validate_ats_weights(self) -> "Settings":
         total = (
