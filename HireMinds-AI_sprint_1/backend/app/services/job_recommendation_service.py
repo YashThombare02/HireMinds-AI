@@ -87,6 +87,8 @@ def score_job(resume, job, corpus, resume_skills: set, resume_text: str) -> Dict
         "job_id": job.id, "title": job.title, "company_name": job.company_name,
         "location": job.location, "job_type": job.job_type,
         "match_score": round(score, 1),
+        "match_percent": int(round(score)),
+        "reason": "; ".join(reasons),
         "matched_skills": matched, "missing_skills": missing, "reasons": reasons,
         "min_experience_years": needed,
     }
