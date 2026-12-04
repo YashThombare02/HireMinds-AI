@@ -119,6 +119,8 @@ class RankedCandidate(BaseModel):
         description="1-based rank among scored candidates; null when no score is available",
     )
     application_id: Optional[int] = None
+    # Pipeline stage of the application, so lists can show where each candidate really is.
+    application_status: Optional[str] = None
     candidate_id: int
     candidate_name: Optional[str] = None
     resume_id: int

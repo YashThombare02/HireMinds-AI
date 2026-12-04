@@ -73,3 +73,20 @@ def test_start_response_carries_display_labels_over_http(api_context):  # noqa: 
     for question in started.json()["questions"]:
         labels = [o["label"] for o in question["options"]]
         assert labels == list("ABCDEF")[: len(labels)]
+
+
+def test_ranking_rows_carry_the_application_stage():
+    """The ranking table used to guess the stage (and showed 'Applied' for everyone)."""
+    from types import SimpleNamespace
+
+    from app.models.job import ApplicationStatus
+    from app.schemas.ats import RankedCandidate
+    from app.services import ats_service
+
+    application = SimpleNamespace(id=7, candidate_id=3, resume_id=5, job_id=1, candidate=None,
+                                  status=ApplicationStatus.INTERVIEW_PENDING)
+    scored = ats_service.build_ranking_item(
+        application, SimpleNamespace(ats_breakdown={}, ats_score=80.0, ats_status="scored", ats_confidence="medium"))
+    unscored = ats_service.build_unscored_ranking_item(application, "no resume text")
+    for row in (scored, unscored):
+        assert RankedCandidate(**row).application_status == "interview_pending"

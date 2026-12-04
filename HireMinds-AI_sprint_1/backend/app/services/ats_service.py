@@ -1096,6 +1096,11 @@ def build_score_response(result: MatchResult) -> Dict[str, Any]:
 # --------------------------------------------------------------------------- #
 # Ranking                                                                      #
 # --------------------------------------------------------------------------- #
+def _status_value(application) -> Optional[str]:
+    status = getattr(application, "status", None)
+    return getattr(status, "value", status)
+
+
 def build_ranking_item(application, result: MatchResult) -> Dict[str, Any]:
     """Build one ranked-candidate row from an application and its score."""
     breakdown = result.ats_breakdown or {}
@@ -1103,6 +1108,7 @@ def build_ranking_item(application, result: MatchResult) -> Dict[str, Any]:
     return {
         "rank": None,
         "application_id": getattr(application, "id", None),
+        "application_status": _status_value(application),
         "candidate_id": application.candidate_id,
         "candidate_name": getattr(candidate, "full_name", None),
         "resume_id": application.resume_id,
@@ -1121,6 +1127,7 @@ def build_unscored_ranking_item(application, reason: str) -> Dict[str, Any]:
     return {
         "rank": None,
         "application_id": getattr(application, "id", None),
+        "application_status": _status_value(application),
         "candidate_id": application.candidate_id,
         "candidate_name": getattr(candidate, "full_name", None),
         "resume_id": application.resume_id,
