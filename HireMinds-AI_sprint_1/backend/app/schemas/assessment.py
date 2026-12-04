@@ -23,6 +23,8 @@ class QuestionOption(BaseModel):
 
     key: str = Field(..., min_length=1, max_length=10)
     text: str = Field(..., min_length=1, max_length=1000)
+    # Display letter for the candidate's shuffled order; "key" stays the graded id.
+    label: Optional[str] = Field(default=None, max_length=10)
 
 
 class CodingTestCase(BaseModel):
