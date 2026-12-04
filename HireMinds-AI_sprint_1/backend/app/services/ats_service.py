@@ -949,8 +949,25 @@ def _compute_v2(resume: Resume, job: Job, use_semantic: bool) -> Dict[str, Any]:
             encoder = lambda texts: model.encode(list(texts), normalize_embeddings=True)  # noqa: E731
         except Exception:  # noqa: BLE001 - semantic is optional; the component is excluded when unavailable
             logger.warning("Semantic model unavailable; ats-v2 scored without it")
-    return scoring.score(parsed, job, resume_text=resume.raw_text or "", encoder=encoder,
-                         reviewed=bool(getattr(resume, "is_reviewed_by_candidate", False)), use_semantic=use_semantic)
+    result = scoring.score(parsed, job, resume_text=resume.raw_text or "", encoder=encoder,
+                           reviewed=bool(getattr(resume, "is_reviewed_by_candidate", False)), use_semantic=use_semantic)
+    breakdown = result["breakdown"]
+    # The response schema requires these; v2 carries the same policy text as v1, with an honest first limitation.
+    breakdown["disclaimer"] = DISCLAIMER
+    breakdown["limitations"] = [
+        "The weights were tuned on a small labelled benchmark written by the project team (15 jobs, 423 resume-job pairs), "
+        "not on real hiring outcomes.", *LIMITATIONS[1:]]
+    breakdown["missing_data_policy"] = MISSING_DATA_POLICY
+    # Section-by-section comparison is shared with v1; it is an extra, so a failure only drops it.
+    try:
+        from app.services import matching_engine
+
+        extras = matching_engine.requirement_breakdown(resume, job, use_semantic=use_semantic)
+        if extras.get("section_comparison"):
+            breakdown["section_comparison"] = extras["section_comparison"]
+    except Exception:  # noqa: BLE001 - extras must never break scoring
+        logger.exception("Section comparison failed; ats-v2 score returned without it")
+    return result
 
 
 def compute_ats_score(

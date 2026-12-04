@@ -210,3 +210,14 @@ def test_readiness_scanned_pdf_is_flagged():
     layout = readiness.inspect_pdf(_fitz_pdf(draw))
     rep = readiness.assess("", parse("", TODAY), layout)
     assert any(c["id"] in ("text_layer", "scanned_pages") and c["status"] == "fail" for c in rep["checks"])
+
+
+def test_v2_breakdown_satisfies_the_api_response_schema(monkeypatch):
+    """The endpoint validates the breakdown against AtsBreakdown; a v2 result missing a required field is a 500."""
+    from app.schemas.ats import AtsBreakdown
+    from app.services import ats_service
+
+    resume = SimpleNamespace(raw_text=RESUME, parsed_resume=None, parser_version=None, is_reviewed_by_candidate=False,
+                             extracted_skills=[], extracted_education=[], extracted_experience={}, extracted_projects=[])
+    result = ats_service._compute_v2(resume, job(), use_semantic=False)
+    AtsBreakdown(**result["breakdown"])

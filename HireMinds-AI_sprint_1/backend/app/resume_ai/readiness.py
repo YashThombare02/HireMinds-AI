@@ -39,7 +39,6 @@ _DATE_STYLES = [
     ("month_name", re.compile(rf"(?<![A-Za-z]){_MON}\.?,?\s+{_YEAR}", re.IGNORECASE)),
     ("month_apostrophe", re.compile(rf"(?<![A-Za-z]){_MON}\.?\s*['’]\d{{2}}", re.IGNORECASE)),
 ]
-_BARE_YEAR = re.compile(rf"(?<![\d/A-Za-z]){_YEAR}(?![\d/])")
 _BULLET = re.compile(r"^\s*([-•*·▪►➤○●–—■‣])\s+")
 _NUMBER = re.compile(r"\d")
 _ACTION_VERBS = frozenset(
@@ -173,9 +172,7 @@ def _date_styles(text: str) -> Counter:
                 continue
             taken.append(range(m.start(), m.end()))
             styles[name] += 1
-    for m in _BARE_YEAR.finditer(text):
-        if not any(m.start() in r for r in taken):
-            styles["year_only"] += 1
+    # Bare years ("2016 - 2020") are how education is normally dated, so they are not a competing style.
     return styles
 
 
