@@ -1,5 +1,9 @@
 # One command to run everything:   docker compose up --build
-# Then open http://localhost:8080  (API docs: http://localhost:8000/api/v1/docs)
+# Then open http://localhost:8080  (API docs, this PC only: http://localhost:8000/api/v1/docs)
+#
+# Teammates on the same network open  http://<this PC's LAN IP>:8080  (see docs/LAN_ACCESS.md).
+# Only the web port is published to the network. The API port is bound to this PC (127.0.0.1)
+# and MySQL is not published at all; nginx in `web` proxies /api to the API internally.
 #
 # Settings come from a `.env` file next to this one (copy `.env.example`); every value has a
 # working default, so the stack starts with no .env at all. Without an LLM key the app still
@@ -31,7 +35,8 @@ services:
       DB_NAME: hireminds_ai
       ENVIRONMENT: ${ENVIRONMENT:-development}
       SECRET_KEY: ${SECRET_KEY:-hireminds_super_secret_jwt_key_development_32chars}
-      FRONTEND_BASE_URL: http://localhost:${WEB_PORT:-8080}
+      # Links inside notification emails. Set PUBLIC_URL to http://<LAN IP>:8080 so teammates get working links.
+      FRONTEND_BASE_URL: ${PUBLIC_URL:-http://localhost:8080}
       LLM_PROVIDER: ${LLM_PROVIDER:-gemini}
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
       GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash}
@@ -41,8 +46,9 @@ services:
       ASSESSMENT_AUTO_SUBMIT_INTERVAL_SECONDS: ${ASSESSMENT_AUTO_SUBMIT_INTERVAL_SECONDS:-60}
     volumes:
       - uploads:/app/uploads
+    # Loopback only: the app reaches the API through nginx, so the LAN does not need (or get) this port.
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
     depends_on:
       db:
         condition: service_healthy
@@ -51,7 +57,8 @@ services:
     build: ./frontend
     restart: unless-stopped
     ports:
-      - "${WEB_PORT:-8080}:80"
+      # 0.0.0.0 = every network interface, so other devices on the LAN can connect.
+      - "0.0.0.0:${WEB_PORT:-8080}:80"
     depends_on:
       - api
 
