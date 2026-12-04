@@ -88,10 +88,27 @@ async def upload_resume(
     # Richer structured view (dated experience entries, tech stacks, certifications).
     # Best effort: a parser bug must never turn a good upload into a failure.
     parsed_resume = None
-    try:
-        parsed_resume = parse_resume(raw_text)
-    except Exception:  # noqa: BLE001 - see comment above
-        logger.exception("Structured resume parsing failed; storing the upload without it")
+    parser_version = None
+    if settings.RESUME_AI_V3_ENABLED:
+        try:
+            from app.resume_ai import PARSER_VERSION as V3_VERSION, legacy_fields, parse as parse_v3
+
+            parsed_resume = parse_v3(raw_text)
+            parser_version = V3_VERSION
+            legacy = legacy_fields(parsed_resume)
+            extracted_skills = legacy["extracted_skills"]
+            extracted_education = legacy["extracted_education"]
+            extracted_experience = legacy["extracted_experience"]
+            extracted_projects = legacy["extracted_projects"]
+        except Exception:  # noqa: BLE001 - fall back to the legacy parse below
+            logger.exception("resume_ai v3 parse failed; falling back to the legacy parser")
+            parsed_resume = None
+    if parsed_resume is None:
+        try:
+            parsed_resume = parse_resume(raw_text)
+            parser_version = PARSER_VERSION
+        except Exception:  # noqa: BLE001 - see comment above
+            logger.exception("Structured resume parsing failed; storing the upload without it")
 
     # 6. Save file to disk with unique collision-free filename
     safe_filename = f"{current_user.id}_{uuid.uuid4().hex[:8]}_{os.path.basename(file.filename)}"
@@ -113,7 +130,7 @@ async def upload_resume(
         extracted_projects=extracted_projects,
         parsed_resume=parsed_resume,
         total_experience_months=parsed_resume["total_experience_months"] if parsed_resume else None,
-        parser_version=PARSER_VERSION if parsed_resume else None,
+        parser_version=parser_version if parsed_resume else None,
         candidate_corrected_data=None,
         is_reviewed_by_candidate=False,
     )

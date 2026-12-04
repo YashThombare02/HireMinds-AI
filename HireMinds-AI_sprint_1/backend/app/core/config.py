@@ -215,6 +215,10 @@ class Settings(BaseSettings):
     # F1 0.849 vs 0.731 for the legacy extractor, at lower precision (0.763 vs 0.932).
     # Set false to return to the legacy matcher; stored resumes keep their skills until re-parsed.
     NEW_SKILL_EXTRACTOR_ENABLED: bool = True
+    # resume_ai v3: new parser at upload and the ats-v2 scorer (docs/ACCURACY_REPORT.md, benchmarks/eval_scoring.py:
+    # Spearman 0.746 / NDCG@10 0.988 vs 0.645 / 0.918 for ats-v1). Off by default so production scores stay
+    # byte-identical until it is switched on; stored resumes are re-parsed on demand when scored.
+    RESUME_AI_V3_ENABLED: bool = False
     # Let the new extractor use the MiniLM model to recognise skill phrases that
     # are not in the taxonomy. Off by default: it is slower and only helps on
     # unseen wording; the extractor works fully offline without it.

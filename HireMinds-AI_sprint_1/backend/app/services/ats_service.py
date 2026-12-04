@@ -933,6 +933,26 @@ def _aggregate(components: List[Dict[str, Any]]) -> Dict[str, Any]:
     }
 
 
+def _compute_v2(resume: Resume, job: Job, use_semantic: bool) -> Dict[str, Any]:
+    """ats-v2 (app/resume_ai/scoring.py). Re-parses stored resumes that predate the v3 parser."""
+    from app.resume_ai import PARSER_VERSION as V3, parse as parse_v3, scoring
+
+    parsed = getattr(resume, "parsed_resume", None)
+    if not parsed or getattr(resume, "parser_version", None) != V3:
+        parsed = parse_v3(resume.raw_text or "")
+    encoder = None
+    if use_semantic:
+        try:
+            from app.services.semantic_matcher import _get_model
+
+            model = _get_model()
+            encoder = lambda texts: model.encode(list(texts), normalize_embeddings=True)  # noqa: E731
+        except Exception:  # noqa: BLE001 - semantic is optional; the component is excluded when unavailable
+            logger.warning("Semantic model unavailable; ats-v2 scored without it")
+    return scoring.score(parsed, job, resume_text=resume.raw_text or "", encoder=encoder,
+                         reviewed=bool(getattr(resume, "is_reviewed_by_candidate", False)), use_semantic=use_semantic)
+
+
 def compute_ats_score(
     resume: Resume,
     job: Job,
@@ -946,6 +966,12 @@ def compute_ats_score(
     top-level fields (``ats_score``, ``status``, ``confidence``, ``weights``,
     ``scoring_version``).
     """
+    if settings.RESUME_AI_V3_ENABLED:
+        try:
+            return _compute_v2(resume, job, use_semantic)
+        except Exception:  # noqa: BLE001 - never lose a score to the new path; fall back to v1
+            logger.exception("ats-v2 scoring failed; falling back to ats-v1")
+
     weights = get_weights()
     data_quality = _resume_data_quality(resume)
 
