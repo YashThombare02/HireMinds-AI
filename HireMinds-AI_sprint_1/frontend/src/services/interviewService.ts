@@ -5,9 +5,10 @@ import {
   InterviewQuestion,
   InterviewSession,
 } from '../types';
+import type { InterviewReport, InterviewSessionInfo, OfficialAnswerResult } from '../types/interview';
 
 export const interviewService = {
-  // Start or resume
+  // Practice: start or resume. Never touches an application.
   async startInterview(params: {
     job_id: number;
     resume_id?: number;
@@ -17,6 +18,14 @@ export const interviewService = {
     title?: string;
   }): Promise<InterviewSession> {
     const res = await api.post<InterviewSession>('/interviews/start', params);
+    return res.data;
+  },
+
+  // Official: 201 for a new session, 200 for the same in-progress one (resume).
+  async startOfficialInterview(applicationId: number): Promise<InterviewSessionInfo> {
+    const res = await api.post<InterviewSessionInfo>('/interviews/official/start', {
+      application_id: applicationId,
+    });
     return res.data;
   },
 
@@ -35,7 +44,7 @@ export const interviewService = {
     return res.data;
   },
 
-  // Get active question
+  // Get active question (resume after a disconnect)
   async getCurrentQuestion(sessionId: number): Promise<{
     session_id: number;
     session_status: string;
@@ -48,18 +57,14 @@ export const interviewService = {
     return res.data;
   },
 
-  // Submit answer
+  // Submit answer. Practice sessions get the full rubric answer back; official ones the same shape.
   async submitAnswer(
     sessionId: number,
     questionId: number,
     answerText: string
-  ): Promise<{
+  ): Promise<Omit<OfficialAnswerResult, 'answer' | 'next_question'> & {
     answer: InterviewAnswer;
-    session_status: string;
-    has_next_question: boolean;
     next_question: InterviewQuestion | null;
-    is_completed: boolean;
-    message: string;
   }> {
     const res = await api.post(`/interviews/${sessionId}/questions/${questionId}/answer`, {
       answer_text: answerText,
@@ -76,6 +81,12 @@ export const interviewService = {
   // Get evaluation
   async getEvaluation(sessionId: number): Promise<InterviewEvaluation> {
     const res = await api.get<InterviewEvaluation>(`/interviews/${sessionId}/evaluation`);
+    return res.data;
+  },
+
+  // Recruiter: transcript, rubric and review flag
+  async getReport(sessionId: number): Promise<InterviewReport> {
+    const res = await api.get<InterviewReport>(`/interviews/${sessionId}/report`);
     return res.data;
   },
 };

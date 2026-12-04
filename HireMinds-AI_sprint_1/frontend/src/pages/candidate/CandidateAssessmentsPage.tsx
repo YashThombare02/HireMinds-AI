@@ -1,13 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AppLayout } from '../../components/layout/AppLayout';
-import { Card, CardHeader } from '../../components/ui/Card';
+import { Card } from '../../components/ui/Card';
 import { Button } from '../../components/ui/Button';
 import { Badge } from '../../components/ui/Badge';
 import { Alert } from '../../components/ui/Alert';
 import { LoadingSpinner } from '../../components/ui/LoadingSpinner';
 import { EmptyState } from '../../components/ui/EmptyState';
 import { assessmentService } from '../../services/assessmentService';
+import type { CandidateAssessmentItem } from '../../types/assessment';
 import { getErrorMessage } from '../../services/api';
 import {
   Layers,
@@ -19,18 +20,17 @@ import {
   Briefcase,
   Building,
   MapPin,
-  Sparkles,
   RotateCcw,
   Code,
+  CircleSlash,
 } from 'lucide-react';
 
 export const CandidateAssessmentsPage: React.FC = () => {
   const navigate = useNavigate();
 
-  const [assessments, setAssessments] = useState<any[]>([]);
+  const [assessments, setAssessments] = useState<CandidateAssessmentItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [filter, setFilter] = useState<'all' | 'pending' | 'completed'>('all');
 
   useEffect(() => {
     loadAssessments();
@@ -49,112 +49,18 @@ export const CandidateAssessmentsPage: React.FC = () => {
     }
   };
 
-  const filteredAssessments = assessments.filter((a) => {
-    const isCompleted = a.attempt_status === 'evaluated' || a.attempt_status === 'submitted';
-    if (filter === 'completed') return isCompleted;
-    if (filter === 'pending') return !isCompleted;
-    return true;
-  });
+  const isDone = (a: CandidateAssessmentItem) =>
+    a.attempt_status === 'evaluated' || a.attempt_status === 'submitted' || a.attempt_status === 'partially_evaluated';
+  const invitations = assessments.filter((a) => !isDone(a));
+  const results = assessments.filter(isDone);
 
-  const pendingCount = assessments.filter(
-    (a) => a.attempt_status !== 'evaluated' && a.attempt_status !== 'submitted'
-  ).length;
-  const completedCount = assessments.filter(
-    (a) => a.attempt_status === 'evaluated' || a.attempt_status === 'submitted'
-  ).length;
-
-  return (
-    <AppLayout>
-      <div className="space-y-6">
-        {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div>
-            <h1 className="text-2xl font-bold text-white flex items-center gap-2.5">
-              <Layers className="w-6 h-6 text-indigo-400" />
-              Technical Assessments
-            </h1>
-            <p className="text-sm text-slate-400 mt-1">
-              Take job-specific technical evaluations (MCQs & automated Python coding sandboxes) created by recruiters.
-            </p>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <Button
-              variant="secondary"
-              size="sm"
-              onClick={() => navigate('/candidate/jobs')}
-              leftIcon={<Briefcase className="w-4 h-4 text-slate-400" />}
-            >
-              Browse Open Jobs
-            </Button>
-          </div>
-        </div>
-
-        {error && (
-          <Alert variant="danger" onClose={() => setError(null)}>
-            {error}
-          </Alert>
-        )}
-
-        {/* Filter Tabs */}
-        <div className="flex items-center gap-2 border-b border-slate-800 pb-3">
-          <button
-            onClick={() => setFilter('all')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
-              filter === 'all'
-                ? 'bg-indigo-600/15 text-indigo-400 border border-indigo-500/30'
-                : 'text-slate-400 hover:text-white hover:bg-slate-800/60'
-            }`}
-          >
-            All Assessments ({assessments.length})
-          </button>
-          <button
-            onClick={() => setFilter('pending')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
-              filter === 'pending'
-                ? 'bg-indigo-600/15 text-indigo-400 border border-indigo-500/30'
-                : 'text-slate-400 hover:text-white hover:bg-slate-800/60'
-            }`}
-          >
-            Available / In Progress ({pendingCount})
-          </button>
-          <button
-            onClick={() => setFilter('completed')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
-              filter === 'completed'
-                ? 'bg-indigo-600/15 text-indigo-400 border border-indigo-500/30'
-                : 'text-slate-400 hover:text-white hover:bg-slate-800/60'
-            }`}
-          >
-            Completed ({completedCount})
-          </button>
-        </div>
-
-        {/* Assessment Cards */}
-        {loading ? (
-          <LoadingSpinner label="Loading assessments..." />
-        ) : filteredAssessments.length === 0 ? (
-          <EmptyState
-            icon={Layers}
-            title={filter === 'all' ? 'No technical assessments available yet' : `No ${filter} assessments`}
-            description={
-              filter === 'all'
-                ? 'When recruiters publish custom MCQ and coding assessments for vacancies, they will appear here.'
-                : 'Check back or explore new job openings.'
-            }
-            action={
-              <Button variant="primary" onClick={() => navigate('/candidate/jobs')}>
-                Explore Jobs
-              </Button>
-            }
-          />
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {filteredAssessments.map((ass) => {
-              const isCompleted = ass.attempt_status === 'evaluated' || ass.attempt_status === 'submitted';
-              const isInProgress = ass.attempt_status === 'in_progress';
-
-              return (
+  const renderCard = (ass: CandidateAssessmentItem) => {
+    const isCompleted = isDone(ass);
+    const isInProgress = ass.attempt_status === 'in_progress';
+    const partial = ass.attempt_status === 'partially_evaluated';
+    const expires = ass.invite_expires_at ? new Date(ass.invite_expires_at) : null;
+    const expired = expires !== null && expires.getTime() < Date.now();
+    return (
                 <Card
                   key={ass.id}
                   className="flex flex-col justify-between hover:border-slate-700 transition-all duration-200"
@@ -182,8 +88,8 @@ export const CandidateAssessmentsPage: React.FC = () => {
 
                       {/* Status Badge */}
                       {isCompleted ? (
-                        <Badge variant={ass.passed ? 'success' : 'warning'}>
-                          {ass.passed ? 'Passed' : 'Completed'}
+                        <Badge variant={partial ? 'neutral' : ass.passed ? 'success' : 'warning'}>
+                          {partial ? 'Partially evaluated' : ass.passed ? 'Passed' : 'Below pass mark'}
                         </Badge>
                       ) : isInProgress ? (
                         <Badge variant="warning">In Progress</Badge>
@@ -213,8 +119,23 @@ export const CandidateAssessmentsPage: React.FC = () => {
                       )}
                     </div>
 
+                    {/* Invitation deadline */}
+                    {!isCompleted && expires && (
+                      <div
+                        className={`p-2.5 rounded-lg border text-xs flex items-center gap-2 ${
+                          expired
+                            ? 'bg-rose-950/30 border-rose-500/30 text-rose-200'
+                            : 'bg-amber-950/30 border-amber-500/30 text-amber-200'
+                        }`}
+                      >
+                        <Clock className="w-3.5 h-3.5" aria-hidden="true" />
+                        {expired ? 'Invitation expired on ' : 'Start before '}
+                        {expires.toLocaleString()}
+                      </div>
+                    )}
+
                     {/* Result preview if completed */}
-                    {isCompleted && ass.score !== null && (
+                    {isCompleted && ass.score !== null && ass.score !== undefined && (
                       <div className="p-2.5 rounded-lg bg-slate-950 border border-slate-800 flex items-center justify-between text-xs">
                         <span className="text-slate-400">Your Score:</span>
                         <span
@@ -224,6 +145,14 @@ export const CandidateAssessmentsPage: React.FC = () => {
                         >
                           {Math.round(ass.score)}% (Threshold: {ass.passing_score}%)
                         </span>
+                      </div>
+                    )}
+
+                    {partial && (
+                      <div className="p-2.5 rounded-lg bg-slate-950 border border-slate-800 text-[11px] text-slate-400 flex items-start gap-2">
+                        <CircleSlash className="w-3.5 h-3.5 mt-0.5 shrink-0" aria-hidden="true" />
+                        Some answers could not be evaluated (code sandbox unavailable). They are excluded from this
+                        score, not counted as wrong.
                       </div>
                     )}
                   </div>
@@ -264,6 +193,7 @@ export const CandidateAssessmentsPage: React.FC = () => {
                         size="sm"
                         onClick={() => navigate(`/candidate/assessments/${ass.id}`)}
                         leftIcon={<Play className="w-3.5 h-3.5" />}
+                        disabled={expired}
                       >
                         Start Technical Assessment
                       </Button>
@@ -271,8 +201,82 @@ export const CandidateAssessmentsPage: React.FC = () => {
                   </div>
                 </Card>
               );
-            })}
+  };
+
+  return (
+    <AppLayout>
+      <div className="space-y-6">
+        {/* Header */}
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h1 className="text-2xl font-bold text-white flex items-center gap-2.5">
+              <Layers className="w-6 h-6 text-indigo-400" />
+              Technical Assessments
+            </h1>
+            <p className="text-sm text-slate-400 mt-1">
+              Assessments you have been invited to, and the results of the ones you finished.
+            </p>
           </div>
+
+          <div className="flex items-center gap-2">
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={() => navigate('/candidate/jobs')}
+              leftIcon={<Briefcase className="w-4 h-4 text-slate-400" />}
+            >
+              Browse Open Jobs
+            </Button>
+          </div>
+        </div>
+
+        {error && (
+          <Alert variant="danger" onClose={() => setError(null)}>
+            {error}
+          </Alert>
+        )}
+
+        {loading ? (
+          <LoadingSpinner label="Loading assessments..." />
+        ) : assessments.length === 0 && !error ? (
+          <EmptyState
+            icon={Layers}
+            title="No assessments yet"
+            description="When a recruiter invites you to an assessment for a job you applied to, it will appear here."
+            action={
+              <Button variant="primary" onClick={() => navigate('/candidate/jobs')}>
+                Explore Jobs
+              </Button>
+            }
+          />
+        ) : (
+          <>
+            <section aria-labelledby="invitations-heading" className="space-y-3">
+              <h2 id="invitations-heading" className="text-lg font-semibold text-white">
+                Invitations ({invitations.length})
+              </h2>
+              {invitations.length === 0 ? (
+                <p className="text-sm text-slate-400">No pending invitations.</p>
+              ) : (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {invitations.map((ass) => renderCard(ass))}
+                </div>
+              )}
+            </section>
+
+            <section aria-labelledby="results-heading" className="space-y-3">
+              <h2 id="results-heading" className="text-lg font-semibold text-white">
+                Results ({results.length})
+              </h2>
+              {results.length === 0 ? (
+                <p className="text-sm text-slate-400">Finished assessments and their scores will appear here.</p>
+              ) : (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {results.map((ass) => renderCard(ass))}
+                </div>
+              )}
+            </section>
+          </>
         )}
       </div>
     </AppLayout>
