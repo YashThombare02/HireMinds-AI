@@ -188,7 +188,8 @@ Notes for agents: `tests/test_auth.py` needs a real MySQL server; without one it
 - Merge to `develop` at least every ~2 hours so work stays integrated. A PR touching only your lane's files and passing all checks can be merged by its author. A PR touching anything else needs the file owner's approval.
 - `develop` → `main` only at sync gates (Section 8), after the whole team has run the end-to-end scenario.
 - **Forbidden for agents:** `git push --force` to shared branches, `git reset --hard` on shared branches, rewriting history that others have pulled, committing `.env`, API keys, tokens or the `venv/` and `node_modules/` folders, deleting branches you did not create.
-- Repository access: the remote is `github.com/Aayush9004/HireMinds-AI`. Make sure all three of you have push rights (or use forks and PRs). Aayush is on the original team but not in today's three.
+- Repository: the shared team repo is `https://github.com/YashThombare02/HireMinds-AI.git`. Vaibhav and Lekhit clone it, so for them `origin` is that repo. Yash adds both as collaborators (repo Settings → Collaborators) before anyone pushes.
+- Yash's local clone still has `origin` pointing at the original repo (`Aayush9004/HireMinds-AI`, where Yash has no write access). Fix it once: `git remote rename origin upstream; git remote rename mine origin`. After that every command in this file that says `origin` means the team repo.
 
 ---
 
