@@ -1,4 +1,4 @@
-"""Contract stubs C1, C5, C6, C7 must exist with the agreed signatures and be safe."""
+"""Contracts C1, C5, C6, C7 must exist with the agreed signatures and be safe."""
 import inspect
 
 import pytest
@@ -25,9 +25,10 @@ def test_pipeline_hook_signatures_are_frozen():
     ]
 
 
-def test_pipeline_hooks_are_safe_noops():
-    assert pipeline_service.on_assessment_evaluated(None, object()) is None
-    assert pipeline_service.on_interview_evaluated(None, object()) is None
+def test_practice_interview_never_touches_the_pipeline():
+    # No application_id: returns before using the database at all.
+    session = type("S", (), {"application_id": None})()
+    assert pipeline_service.on_interview_evaluated(None, session) is None
 
 
 class _FakeQuery:

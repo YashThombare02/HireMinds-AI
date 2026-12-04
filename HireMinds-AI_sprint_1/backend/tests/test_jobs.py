@@ -199,10 +199,15 @@ def test_recruiter_update_and_ownership(setup_job_test_environment):
     assert tamper_res.status_code == 403
 
 
-def test_candidate_apply_and_duplicate_prevention(setup_job_test_environment):
+def test_candidate_apply_and_duplicate_prevention(setup_job_test_environment, monkeypatch):
     """
     Test candidate applying for a job, verifying ownership of selected resume, and duplicate prevention.
     """
+    # This test is about the manual apply/review workflow, so automatic screening is
+    # switched off here; screening and the pipeline are covered in test_pipeline.py.
+    from app.services import pipeline_service
+
+    monkeypatch.setattr(pipeline_service, "screen_application", lambda db, application, *a, **k: application)
     rec1_token = setup_job_test_environment["rec1_token"]
     cand1_token = setup_job_test_environment["cand1_token"]
     cand2_token = setup_job_test_environment["cand2_token"]

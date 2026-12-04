@@ -74,8 +74,12 @@ def test_table_matches_the_playbook():
 
 
 def test_final_and_stopped_statuses_have_no_automatic_exit():
-    sources = {src for src, _ in ps.TRANSITIONS}
-    assert not ({S.NOT_PROGRESSED, S.ACCEPTED, S.REJECTED} & sources)
+    automatic = {src for src, event in ps.TRANSITIONS if ":" not in event}
+    assert not ({S.NOT_PROGRESSED, S.ACCEPTED, S.REJECTED} & automatic)
+
+
+def test_final_statuses_have_no_exit_at_all():
+    assert not ({S.ACCEPTED, S.REJECTED} & {src for src, _ in ps.TRANSITIONS})
 
 
 @pytest.mark.parametrize("edge", sorted(ps.TRANSITIONS, key=lambda e: (e[0].value, e[1])))
@@ -104,15 +108,17 @@ def test_event_not_allowed_from_the_current_status_is_refused_and_changes_nothin
 def test_high_score_shortlists_and_records_everything(world, monkeypatch):
     fake_ats(monkeypatch, 82.5)
     result = ps.screen_application(world.db, world.application)
-    assert result.status == S.SHORTLISTED
+    # Shortlisted, then invited on: no published assessment, so the AI interview is next.
+    assert result.status == S.INTERVIEW_PENDING
     assert result.screening_score == 82.5 and result.pipeline_flag is None
     assert result.screening_details["threshold"] == 60.0 and result.screening_details["passed"] is True
     assert result.screening_details["component_scores"] == {"skills": 82.5}
-    (event,) = events(world.db, world.application)
+    event, invite = events(world.db, world.application)
     assert (event.from_status, event.to_status, event.actor_type) == ("applied", "shortlisted", "system")
+    assert (invite.from_status, invite.to_status) == ("shortlisted", "interview_pending")
     assert "82.5" in event.reason and event.details["match_result_id"] == 7
     assert len(notes(world.db, world.recruiter, ps.NEW_APPLICATION)) == 1
-    assert len(notes(world.db, world.candidate, ps.APPLICATION_SHORTLISTED)) == 1
+    assert len(notes(world.db, world.candidate, ps.INTERVIEW_INVITED)) == 1
 
 
 def test_low_score_is_not_progressed_not_rejected(world, monkeypatch):
@@ -127,7 +133,7 @@ def test_low_score_is_not_progressed_not_rejected(world, monkeypatch):
 
 def test_threshold_is_inclusive_and_per_job(world, monkeypatch):
     fake_ats(monkeypatch, 60.0)
-    assert ps.screen_application(world.db, world.application).status == S.SHORTLISTED
+    assert ps.screen_application(world.db, world.application).status == S.INTERVIEW_PENDING
     world.application.status = S.APPLIED
     world.job.shortlist_threshold = 75.0
     world.db.commit()
@@ -139,8 +145,8 @@ def test_running_twice_does_not_duplicate_events_or_notifications(world, monkeyp
     calls = fake_ats(monkeypatch, 90)
     ps.screen_application(world.db, world.application)
     again = ps.screen_application(world.db, world.application)
-    assert again.status == S.SHORTLISTED
-    assert len(events(world.db, world.application)) == 1
+    assert again.status == S.INTERVIEW_PENDING
+    assert len(events(world.db, world.application)) == 2
     assert len(notes(world.db, world.recruiter)) == 1 and len(notes(world.db, world.candidate)) == 1
     assert len(calls) == 1  # the second run did not even re-score
 
@@ -155,7 +161,7 @@ def test_a_repeat_after_a_crash_between_notify_and_screen_does_not_double_notify
     fake_ats(monkeypatch, 90)
     ps.screen_application(world.db, world.application)
     assert len(notes(world.db, world.recruiter, ps.NEW_APPLICATION)) == 1
-    assert world.application.status == S.SHORTLISTED and world.application.pipeline_flag is None
+    assert world.application.status == S.INTERVIEW_PENDING and world.application.pipeline_flag is None
 
 
 def test_fault_leaves_status_unchanged_and_flags_it(world, monkeypatch):
@@ -207,8 +213,8 @@ def test_real_ats_engine_end_to_end(world, monkeypatch):
     monkeypatch.setattr(ps.settings, "PIPELINE_SCREENING_USE_SEMANTIC", False)
     result = ps.screen_application(world.db, world.application)
     assert result.screening_score is not None
-    assert result.status in {S.SHORTLISTED, S.NOT_PROGRESSED}
-    assert len(events(world.db, world.application)) == 1
+    assert result.status in {S.INTERVIEW_PENDING, S.NOT_PROGRESSED}
+    assert len(events(world.db, world.application)) in {1, 2}
 
 
 # ---- apply endpoint ---------------------------------------------------------------
@@ -233,10 +239,10 @@ def test_apply_endpoint_screens_and_keeps_its_response_shape(api_context, monkey
     body = response.json()
     assert {"id", "job_id", "candidate_id", "resume_id", "status", "job_title", "company_name",
             "candidate_name", "candidate_email", "created_at", "updated_at"} <= set(body)
-    assert body["status"] == "shortlisted"
+    assert body["status"] == "interview_pending"
     assert client.post(f"/api/v1/jobs/{job.id}/apply", json={"resume_id": resume.id}).status_code == 409
     db.expire_all()
-    assert db.query(ApplicationEvent).count() == 1
+    assert db.query(ApplicationEvent).count() == 2
 
 
 def test_apply_endpoint_survives_a_screening_fault(api_context, monkeypatch):
