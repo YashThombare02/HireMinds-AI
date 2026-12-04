@@ -132,6 +132,20 @@ class Settings(BaseSettings):
     CODE_EXECUTION_PIDS_LIMIT: int = 64
     CODE_EXECUTION_MAX_OUTPUT_BYTES: int = 10000
 
+    # ---- lane Y settings ----
+    # Email is optional: with SMTP_HOST empty, notifications stay in-app only.
+    SMTP_HOST: str = ""
+    SMTP_PORT: int = 587
+    SMTP_USER: str = ""
+    SMTP_PASSWORD: str = ""
+    SMTP_FROM: str = ""
+    SMTP_USE_TLS: bool = True
+    # Short on purpose: a slow mail server must not pile up background workers.
+    SMTP_TIMEOUT_SECONDS: float = 10.0
+    # Base URL used to build absolute links inside emails.
+    FRONTEND_BASE_URL: str = "http://localhost:5173"
+    # ---- end lane Y settings ----
+
     @model_validator(mode="after")
     def _validate_ats_weights(self) -> "Settings":
         total = (
