@@ -13,7 +13,6 @@ from app.api.deps import (
     get_current_user,
     require_recruiter,
     require_candidate,
-    check_resource_owner,
 )
 from app.models.user import User, UserRole
 from app.models.resume import Resume
@@ -31,10 +30,18 @@ from app.schemas.job import (
     JobApplicationResponse,
     PaginatedApplicationsResponse,
 )
-from app.services import pipeline_service
+from app.services import applicant_filter_service, pipeline_service
 from app.services.skill_extractor import extract_skills_from_text
 
 router = APIRouter()
+
+
+def _owned_job_or_404(db: Session, job_id: int, user: User) -> Job:
+    """The job, if it belongs to this recruiter (admins may use any). Otherwise 404, never 403."""
+    job = db.query(Job).filter(Job.id == job_id).first()
+    if job is None or (user.role != UserRole.ADMIN and job.recruiter_id != user.id):
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Job listing not found.")
+    return job
 
 
 @router.post(
@@ -65,6 +72,9 @@ def create_job(
         min_experience_years=job_in.min_experience_years,
         required_education=job_in.required_education.strip(),
         is_active=job_in.is_active,
+        pipeline_enabled=job_in.pipeline_enabled,
+        shortlist_threshold=job_in.shortlist_threshold,
+        interview_pass_score=job_in.interview_pass_score,
     )
     db.add(new_job)
     db.commit()
@@ -178,14 +188,7 @@ def update_job(
     current_user: User = Depends(require_recruiter),
     db: Session = Depends(get_db),
 ) -> Job:
-    job = db.query(Job).filter(Job.id == job_id).first()
-    if not job:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail="Job listing not found.",
-        )
-
-    check_resource_owner(resource_owner_id=job.recruiter_id, current_user=current_user)
+    job = _owned_job_or_404(db, job_id, current_user)
 
     update_data = job_update.model_dump(exclude_unset=True)
     for field, value in update_data.items():
@@ -207,14 +210,7 @@ def delete_job(
     current_user: User = Depends(require_recruiter),
     db: Session = Depends(get_db),
 ) -> dict:
-    job = db.query(Job).filter(Job.id == job_id).first()
-    if not job:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail="Job listing not found.",
-        )
-
-    check_resource_owner(resource_owner_id=job.recruiter_id, current_user=current_user)
+    job = _owned_job_or_404(db, job_id, current_user)
 
     db.delete(job)
     db.commit()
@@ -365,47 +361,38 @@ def list_my_applications(
 def list_job_applicants(
     job_id: int,
     status_filter: Optional[ApplicationStatus] = Query(None, description="Filter by status"),
+    must_have: Optional[List[str]] = Query(None, description="Skills the candidate must ALL have (repeat or comma-separate)"),
+    nice_to_have: Optional[List[str]] = Query(None, description="Candidate must have at least ONE; more matches sort first"),
     page: int = Query(1, ge=1),
     page_size: int = Query(10, ge=1, le=50),
     current_user: User = Depends(require_recruiter),
     db: Session = Depends(get_db),
 ) -> PaginatedApplicationsResponse:
-    job = db.query(Job).filter(Job.id == job_id).first()
-    if not job:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail="Job listing not found.",
-        )
-
-    check_resource_owner(resource_owner_id=job.recruiter_id, current_user=current_user)
+    job = _owned_job_or_404(db, job_id, current_user)
 
     query = db.query(JobApplication).filter(JobApplication.job_id == job_id)
     if status_filter:
         query = query.filter(JobApplication.status == status_filter)
+    query = query.order_by(JobApplication.created_at.desc())
 
-    total = query.count()
-    apps = query.order_by(JobApplication.created_at.desc()).offset((page - 1) * page_size).limit(page_size).all()
+    must = applicant_filter_service.clean_terms(must_have)
+    nice = applicant_filter_service.clean_terms(nice_to_have)
+    if must or nice:
+        # Skill matching normalises aliases in Python, so filter first and page the result.
+        pairs = applicant_filter_service.filter_applications(query.all(), must, nice)
+        total = len(pairs)
+        pairs = pairs[(page - 1) * page_size: page * page_size]
+    else:
+        total = query.count()
+        apps = query.offset((page - 1) * page_size).limit(page_size).all()
+        pairs = [(a, None) for a in apps]
     total_pages = math.ceil(total / page_size) if total > 0 else 1
 
     items = []
-    for app in apps:
-        items.append(
-            JobApplicationResponse(
-                id=app.id,
-                job_id=app.job_id,
-                candidate_id=app.candidate_id,
-                resume_id=app.resume_id,
-                cover_letter=app.cover_letter,
-                status=app.status,
-                recruiter_notes=app.recruiter_notes,
-                created_at=app.created_at,
-                updated_at=app.updated_at,
-                job_title=job.title,
-                company_name=job.company_name,
-                candidate_name=app.candidate.full_name if app.candidate else None,
-                candidate_email=app.candidate.email if app.candidate else None,
-            )
-        )
+    for app, skill_match in pairs:
+        response = _application_response(app)
+        response.skill_match = skill_match
+        items.append(response)
 
     return PaginatedApplicationsResponse(
         items=items,
@@ -480,7 +467,30 @@ def _application_response(application: JobApplication) -> JobApplicationResponse
         company_name=application.job.company_name,
         candidate_name=application.candidate.full_name if application.candidate else None,
         candidate_email=application.candidate.email if application.candidate else None,
+        screening_score=application.screening_score,
+        stage_failed=application.stage_failed,
+        pipeline_flag=application.pipeline_flag,
     )
+
+
+@router.get(
+    "/applications/{application_id}/timeline",
+    summary="Application Timeline",
+    description="Every status change, oldest first, from the audit trail. The job's recruiter sees reasons "
+    "and details; the candidate who owns the application sees the stages only. Others get 404.",
+)
+def application_timeline(
+    application_id: int,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> dict:
+    application, recruiter_view = applicant_filter_service.load_application_for_viewer(
+        db, application_id, current_user)
+    return {
+        "application_id": application.id,
+        "status": application.status,
+        "events": applicant_filter_service.build_timeline(db, application, recruiter_view),
+    }
 
 
 @router.post(

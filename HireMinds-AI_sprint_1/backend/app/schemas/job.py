@@ -2,7 +2,7 @@
 Pydantic schemas for Job Listings, Filtering, Applications, and Status Tracking.
 """
 from datetime import datetime
-from typing import List, Optional
+from typing import Any, Dict, List, Optional
 from pydantic import BaseModel, Field, ConfigDict
 from app.models.job import ApplicationStatus
 
@@ -21,6 +21,10 @@ class JobBase(BaseModel):
     min_experience_years: float = Field(0.0, ge=0.0, json_schema_extra={"example": 2.0})
     required_education: str = Field("Bachelor's Degree", max_length=200, json_schema_extra={"example": "B.Tech in Computer Science / IT"})
     is_active: bool = Field(True, description="Whether the job listing is open for applications")
+    # Hiring pipeline settings (additive; the defaults match the model defaults).
+    pipeline_enabled: bool = Field(True, description="Screen, test and interview automatically; false = move candidates by hand")
+    shortlist_threshold: float = Field(60.0, ge=0.0, le=100.0, description="Minimum ATS score (0-100) to shortlist automatically")
+    interview_pass_score: float = Field(60.0, ge=0.0, le=100.0, description="Minimum interview score (0-100) to be recommended")
 
 
 class JobCreate(JobBase):
@@ -40,6 +44,9 @@ class JobUpdate(BaseModel):
     min_experience_years: Optional[float] = Field(None, ge=0.0)
     required_education: Optional[str] = Field(None, max_length=200)
     is_active: Optional[bool] = None
+    pipeline_enabled: Optional[bool] = None
+    shortlist_threshold: Optional[float] = Field(None, ge=0.0, le=100.0)
+    interview_pass_score: Optional[float] = Field(None, ge=0.0, le=100.0)
 
 
 class JobResponse(JobBase):
@@ -106,6 +113,12 @@ class JobApplicationResponse(BaseModel):
     company_name: Optional[str] = None
     candidate_name: Optional[str] = None
     candidate_email: Optional[str] = None
+
+    # Recruiter-only extras; left null on candidate-facing responses.
+    screening_score: Optional[float] = None
+    stage_failed: Optional[str] = None
+    pipeline_flag: Optional[str] = None
+    skill_match: Optional[Dict[str, Any]] = None
 
     model_config = ConfigDict(from_attributes=True)
 

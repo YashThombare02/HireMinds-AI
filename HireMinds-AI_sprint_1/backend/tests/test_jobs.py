@@ -190,13 +190,13 @@ def test_recruiter_update_and_ownership(setup_job_test_environment):
     assert update_res.json()["title"] == "Senior DevOps & Cloud Architect"
     assert update_res.json()["location"] == "100% Remote"
 
-    # 2. Recruiter 2 attempts to update Recruiter 1's job -> 403 Forbidden
+    # 2. Recruiter 2 attempts to update Recruiter 1's job -> 404 (not the owner; existence is not leaked)
     tamper_res = client.put(
         f"{settings.API_V1_STR}/jobs/{job_id}",
         json={"title": "Hacked Title"},
         headers={"Authorization": f"Bearer {rec2_token}"},
     )
-    assert tamper_res.status_code == 403
+    assert tamper_res.status_code == 404
 
 
 def test_candidate_apply_and_duplicate_prevention(setup_job_test_environment, monkeypatch):
@@ -273,12 +273,12 @@ def test_candidate_apply_and_duplicate_prevention(setup_job_test_environment, mo
     assert rec_view_res.status_code == 200
     assert rec_view_res.json()["total"] == 1
 
-    # 6. Recruiter 2 attempts to view applications for Recruiter 1's job -> 403 Forbidden
+    # 6. Recruiter 2 attempts to view applications for Recruiter 1's job -> 404 (not the owner)
     unauth_rec_res = client.get(
         f"{settings.API_V1_STR}/jobs/{job_id}/applications",
         headers={"Authorization": f"Bearer {setup_job_test_environment['rec2_token']}"},
     )
-    assert unauth_rec_res.status_code == 403
+    assert unauth_rec_res.status_code == 404
 
     # 7. Recruiter 1 updates application status to 'shortlisted' -> 200 OK
     status_update_res = client.patch(
