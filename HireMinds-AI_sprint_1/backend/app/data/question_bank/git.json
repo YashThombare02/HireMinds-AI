@@ -1,0 +1,191 @@
+[
+  {
+    "id": "git-001",
+    "skill_tag": "Git",
+    "difficulty": "easy",
+    "prompt": "Which command stages changes for the next commit?",
+    "options": [
+      {
+        "key": "A",
+        "text": "git push"
+      },
+      {
+        "key": "B",
+        "text": "git add"
+      },
+      {
+        "key": "C",
+        "text": "git fetch"
+      },
+      {
+        "key": "D",
+        "text": "git stash"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "git add moves changes to the staging area.",
+    "points": 1
+  },
+  {
+    "id": "git-002",
+    "skill_tag": "Git",
+    "difficulty": "easy",
+    "prompt": "Which command downloads remote changes without merging them?",
+    "options": [
+      {
+        "key": "A",
+        "text": "git pull"
+      },
+      {
+        "key": "B",
+        "text": "git clone"
+      },
+      {
+        "key": "C",
+        "text": "git fetch"
+      },
+      {
+        "key": "D",
+        "text": "git merge"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "git fetch updates remote-tracking branches only.",
+    "points": 1
+  },
+  {
+    "id": "git-003",
+    "skill_tag": "Git",
+    "difficulty": "medium",
+    "prompt": "How does `git rebase` differ from `git merge`?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Rebase deletes the branch"
+      },
+      {
+        "key": "B",
+        "text": "Rebase replays commits onto a new base, rewriting history"
+      },
+      {
+        "key": "C",
+        "text": "Rebase only works on main"
+      },
+      {
+        "key": "D",
+        "text": "There is no difference"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "Rebase produces new commits; merge keeps history and adds a merge commit.",
+    "points": 1
+  },
+  {
+    "id": "git-004",
+    "skill_tag": "Git",
+    "difficulty": "medium",
+    "prompt": "Which command undoes the last commit but keeps its changes staged?",
+    "options": [
+      {
+        "key": "A",
+        "text": "git reset --hard HEAD~1"
+      },
+      {
+        "key": "B",
+        "text": "git revert HEAD"
+      },
+      {
+        "key": "C",
+        "text": "git reset --soft HEAD~1"
+      },
+      {
+        "key": "D",
+        "text": "git checkout HEAD~1"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "--soft moves HEAD back and leaves changes staged.",
+    "points": 1
+  },
+  {
+    "id": "git-005",
+    "skill_tag": "Git",
+    "difficulty": "medium",
+    "prompt": "Which command shows the commit history?",
+    "options": [
+      {
+        "key": "A",
+        "text": "git log"
+      },
+      {
+        "key": "B",
+        "text": "git status"
+      },
+      {
+        "key": "C",
+        "text": "git diff"
+      },
+      {
+        "key": "D",
+        "text": "git show-branch --all-commits"
+      }
+    ],
+    "correct_answer": "A",
+    "explanation": "git log lists commits.",
+    "points": 1
+  },
+  {
+    "id": "git-006",
+    "skill_tag": "Git",
+    "difficulty": "hard",
+    "prompt": "What does `git cherry-pick <sha>` do?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Deletes a commit"
+      },
+      {
+        "key": "B",
+        "text": "Applies one specific commit onto the current branch"
+      },
+      {
+        "key": "C",
+        "text": "Squashes all commits"
+      },
+      {
+        "key": "D",
+        "text": "Pushes a single file"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "It copies the changes of one commit to the current branch.",
+    "points": 1
+  },
+  {
+    "id": "git-007",
+    "skill_tag": "Git",
+    "difficulty": "easy",
+    "prompt": "Which command creates a new branch and switches to it?",
+    "options": [
+      {
+        "key": "A",
+        "text": "git branch -d x"
+      },
+      {
+        "key": "B",
+        "text": "git switch -c x"
+      },
+      {
+        "key": "C",
+        "text": "git merge x"
+      },
+      {
+        "key": "D",
+        "text": "git stash x"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "git switch -c (or git checkout -b) creates and switches.",
+    "points": 1
+  }
+]

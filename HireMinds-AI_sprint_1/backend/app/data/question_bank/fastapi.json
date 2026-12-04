@@ -1,0 +1,191 @@
+[
+  {
+    "id": "fa-001",
+    "skill_tag": "FastAPI",
+    "difficulty": "easy",
+    "prompt": "Which decorator defines a GET endpoint on an `app`?",
+    "options": [
+      {
+        "key": "A",
+        "text": "@app.route('/x')"
+      },
+      {
+        "key": "B",
+        "text": "@app.get('/x')"
+      },
+      {
+        "key": "C",
+        "text": "@get.app('/x')"
+      },
+      {
+        "key": "D",
+        "text": "@endpoint('/x')"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "FastAPI uses @app.get, @app.post and so on.",
+    "points": 1
+  },
+  {
+    "id": "fa-002",
+    "skill_tag": "FastAPI",
+    "difficulty": "easy",
+    "prompt": "What does FastAPI use to validate request bodies?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Marshmallow"
+      },
+      {
+        "key": "B",
+        "text": "Pydantic models"
+      },
+      {
+        "key": "C",
+        "text": "Cerberus"
+      },
+      {
+        "key": "D",
+        "text": "Manual if statements only"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "Request bodies are declared and validated with Pydantic models.",
+    "points": 1
+  },
+  {
+    "id": "fa-003",
+    "skill_tag": "FastAPI",
+    "difficulty": "medium",
+    "prompt": "What is `Depends()` used for?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Database migrations"
+      },
+      {
+        "key": "B",
+        "text": "Dependency injection"
+      },
+      {
+        "key": "C",
+        "text": "Background threads"
+      },
+      {
+        "key": "D",
+        "text": "CORS configuration"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "Depends declares reusable dependencies such as DB sessions and auth.",
+    "points": 1
+  },
+  {
+    "id": "fa-004",
+    "skill_tag": "FastAPI",
+    "difficulty": "medium",
+    "prompt": "Which status code does FastAPI return by default when a request body fails validation?",
+    "options": [
+      {
+        "key": "A",
+        "text": "400"
+      },
+      {
+        "key": "B",
+        "text": "401"
+      },
+      {
+        "key": "C",
+        "text": "422"
+      },
+      {
+        "key": "D",
+        "text": "500"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "Validation errors produce 422 Unprocessable Entity.",
+    "points": 1
+  },
+  {
+    "id": "fa-005",
+    "skill_tag": "FastAPI",
+    "difficulty": "medium",
+    "prompt": "Where are the interactive Swagger docs served by default?",
+    "options": [
+      {
+        "key": "A",
+        "text": "/swagger"
+      },
+      {
+        "key": "B",
+        "text": "/api"
+      },
+      {
+        "key": "C",
+        "text": "/docs"
+      },
+      {
+        "key": "D",
+        "text": "/openapi"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "Swagger UI is at /docs and ReDoc at /redoc.",
+    "points": 1
+  },
+  {
+    "id": "fa-006",
+    "skill_tag": "FastAPI",
+    "difficulty": "hard",
+    "prompt": "What happens if you call a blocking function inside an `async def` endpoint?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Nothing, it is always safe"
+      },
+      {
+        "key": "B",
+        "text": "It blocks the event loop and stalls other requests"
+      },
+      {
+        "key": "C",
+        "text": "FastAPI moves it to a thread automatically"
+      },
+      {
+        "key": "D",
+        "text": "It raises a RuntimeError"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "async def runs on the event loop; blocking work should go in a plain `def` or a threadpool.",
+    "points": 1
+  },
+  {
+    "id": "fa-007",
+    "skill_tag": "FastAPI",
+    "difficulty": "easy",
+    "prompt": "What does `response_model` do on a path operation?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Sets the HTTP method"
+      },
+      {
+        "key": "B",
+        "text": "Validates and filters the returned data"
+      },
+      {
+        "key": "C",
+        "text": "Adds authentication"
+      },
+      {
+        "key": "D",
+        "text": "Caches the response"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "It validates and filters the output to the declared schema.",
+    "points": 1
+  }
+]

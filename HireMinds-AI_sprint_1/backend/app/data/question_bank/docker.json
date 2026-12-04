@@ -1,0 +1,191 @@
+[
+  {
+    "id": "dk-001",
+    "skill_tag": "Docker",
+    "difficulty": "easy",
+    "prompt": "What is the relationship between an image and a container?",
+    "options": [
+      {
+        "key": "A",
+        "text": "They are the same thing"
+      },
+      {
+        "key": "B",
+        "text": "A container is a running instance of an image"
+      },
+      {
+        "key": "C",
+        "text": "An image is a running container"
+      },
+      {
+        "key": "D",
+        "text": "A container is a VM disk"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "Images are read-only templates; containers are runnable instances.",
+    "points": 1
+  },
+  {
+    "id": "dk-002",
+    "skill_tag": "Docker",
+    "difficulty": "easy",
+    "prompt": "Which file describes how to build a Docker image?",
+    "options": [
+      {
+        "key": "A",
+        "text": "docker.yml"
+      },
+      {
+        "key": "B",
+        "text": "Dockerfile"
+      },
+      {
+        "key": "C",
+        "text": "compose.lock"
+      },
+      {
+        "key": "D",
+        "text": "image.json"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "A Dockerfile lists the build steps.",
+    "points": 1
+  },
+  {
+    "id": "dk-003",
+    "skill_tag": "Docker",
+    "difficulty": "medium",
+    "prompt": "What does `-p 8080:80` do in `docker run`?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Maps container port 8080 to host port 80"
+      },
+      {
+        "key": "B",
+        "text": "Maps host port 8080 to container port 80"
+      },
+      {
+        "key": "C",
+        "text": "Opens both ports to the internet"
+      },
+      {
+        "key": "D",
+        "text": "Sets the process priority"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "The format is host:container.",
+    "points": 1
+  },
+  {
+    "id": "dk-004",
+    "skill_tag": "Docker",
+    "difficulty": "medium",
+    "prompt": "How do you keep data after a container is removed?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Store it in the container layer"
+      },
+      {
+        "key": "B",
+        "text": "Use a volume or bind mount"
+      },
+      {
+        "key": "C",
+        "text": "Use more RAM"
+      },
+      {
+        "key": "D",
+        "text": "Use a bigger image"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "Volumes live outside the container's writable layer.",
+    "points": 1
+  },
+  {
+    "id": "dk-005",
+    "skill_tag": "Docker",
+    "difficulty": "medium",
+    "prompt": "What is Docker Compose for?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Compressing images"
+      },
+      {
+        "key": "B",
+        "text": "Defining and running multi-container applications"
+      },
+      {
+        "key": "C",
+        "text": "Scanning for vulnerabilities"
+      },
+      {
+        "key": "D",
+        "text": "Pushing to a registry"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "Compose describes several services in one YAML file.",
+    "points": 1
+  },
+  {
+    "id": "dk-006",
+    "skill_tag": "Docker",
+    "difficulty": "hard",
+    "prompt": "What is the main benefit of a multi-stage build?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Faster CPU"
+      },
+      {
+        "key": "B",
+        "text": "A smaller final image without build tools"
+      },
+      {
+        "key": "C",
+        "text": "Automatic scaling"
+      },
+      {
+        "key": "D",
+        "text": "Encrypted layers"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "Only the artefacts you copy into the last stage remain.",
+    "points": 1
+  },
+  {
+    "id": "dk-007",
+    "skill_tag": "Docker",
+    "difficulty": "easy",
+    "prompt": "Which command lists running containers?",
+    "options": [
+      {
+        "key": "A",
+        "text": "docker images"
+      },
+      {
+        "key": "B",
+        "text": "docker ps"
+      },
+      {
+        "key": "C",
+        "text": "docker build"
+      },
+      {
+        "key": "D",
+        "text": "docker pull"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "docker ps shows running containers (-a includes stopped).",
+    "points": 1
+  }
+]

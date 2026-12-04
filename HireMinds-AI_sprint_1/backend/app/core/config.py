@@ -132,6 +132,29 @@ class Settings(BaseSettings):
     CODE_EXECUTION_PIDS_LIMIT: int = 64
     CODE_EXECUTION_MAX_OUTPUT_BYTES: int = 10000
 
+    # ---- lane L settings ----
+    # When the LLM is unavailable (no key, timeout, API error, unusable JSON after
+    # one retry), build the assessment from the curated question bank instead of
+    # failing. Set to false to get the explicit 5xx errors back.
+    ASSESSMENT_BANK_FALLBACK_ENABLED: bool = True
+    # Output that parses but fails validation twice stays a 422 by default. Turn
+    # this on to fall back to the bank in that case too.
+    ASSESSMENT_FALLBACK_ON_INVALID_OUTPUT: bool = False
+    # How long an invited candidate has to start a published assessment.
+    ASSESSMENT_DEFAULT_INVITE_DEADLINE_HOURS: int = 72
+    # Each candidate sees the questions (and the options inside each MCQ) in an
+    # order that is fixed for their attempt but differs between candidates.
+    ASSESSMENT_SHUFFLE_PER_CANDIDATE: bool = True
+    # Extra seconds after the deadline before the server stops accepting answers,
+    # so a submit that was in flight when the timer ran out is not lost.
+    ASSESSMENT_TIMER_GRACE_SECONDS: int = 15
+    # Legacy behaviour: an assessment that is NOT published can still be started
+    # by any candidate. Published assessments always require the pipeline invite
+    # (application status assessment_pending). Set false to require the invite
+    # for every assessment.
+    ASSESSMENT_LEGACY_OPEN_ACCESS: bool = True
+    # ---- end lane L settings ----
+
     # ---- lane Y settings ----
     # Email is optional: with SMTP_HOST empty, notifications stay in-app only.
     SMTP_HOST: str = ""

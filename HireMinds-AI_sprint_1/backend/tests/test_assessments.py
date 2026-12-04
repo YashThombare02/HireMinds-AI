@@ -1150,7 +1150,10 @@ class TestAssessmentApi:
         assert data["question_count"] == 1
         assert data["questions"][0]["correct_answer"] == "A"
 
-    def test_generate_endpoint_missing_api_key_returns_503(self, api_context):
+    def test_generate_endpoint_missing_api_key_returns_503(self, api_context, monkeypatch):
+        # With the question-bank fallback switched off the explicit 503 remains;
+        # the default (fallback on) is covered in tests/test_assessment_fallback.py.
+        monkeypatch.setattr(assessment_service.settings, "ASSESSMENT_BANK_FALLBACK_ENABLED", False)
         client, _, set_user, entities, _ = self._setup(api_context)
         set_user(entities.recruiter)
         with patch.object(

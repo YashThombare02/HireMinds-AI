@@ -4,6 +4,8 @@ Phase 8 technical assessment endpoints.
 Routes
 ------
 POST /assessments/generate                         recruiter generates an assessment
+POST /assessments/{assessment_id}/publish          recruiter publishes it for shortlisted candidates
+POST /assessments/{assessment_id}/unpublish        recruiter stops sending it
 GET  /assessments                                  recruiter lists own assessments
 GET  /assessments/{assessment_id}                  recruiter views full assessment
 GET  /assessments/{assessment_id}/attempts         recruiter views candidate attempts
@@ -23,20 +25,22 @@ from __future__ import annotations
 import logging
 from typing import List
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Body, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
 from app.api.deps import check_resource_owner, get_current_user, require_candidate, require_recruiter
 from app.core.database import get_db
 from app.models.assessment import Assessment, AssessmentAttempt, AssessmentStatus, AttemptStatus
-from app.models.job import Job, JobApplication
+from app.models.job import ApplicationStatus, Job, JobApplication
 from app.models.resume import Resume
 from app.models.user import User, UserRole
 from app.schemas.assessment import (
     AssessmentAttemptsResponse,
     AssessmentGenerateRequest,
     AssessmentListResponse,
+    AssessmentPublishRequest,
     AssessmentResponse,
+    AttemptProgressResponse,
     AttemptResultResponse,
     AttemptStartResponse,
     AttemptSubmitRequest,
@@ -195,6 +199,45 @@ def generate_assessment(
     return AssessmentResponse(**assessment_service.build_assessment_response(assessment))
 
 
+@router.post(
+    "/{assessment_id}/publish",
+    response_model=AssessmentResponse,
+    summary="Publish an assessment for shortlisted candidates",
+    description=(
+        "Marks this assessment as the one sent to shortlisted candidates of its job. "
+        "Any other assessment of the same job is unpublished."
+    ),
+)
+def publish_assessment(
+    assessment_id: int,
+    request: AssessmentPublishRequest = Body(default_factory=AssessmentPublishRequest),
+    current_user: User = Depends(require_recruiter),
+    db: Session = Depends(get_db),
+) -> AssessmentResponse:
+    assessment = _get_assessment_or_404(db, assessment_id)
+    assessment_service.authorize_assessment_owner(assessment, current_user)
+    assessment = assessment_service.publish_assessment(
+        db, assessment, invite_deadline_hours=request.invite_deadline_hours
+    )
+    return AssessmentResponse(**assessment_service.build_assessment_response(assessment))
+
+
+@router.post(
+    "/{assessment_id}/unpublish",
+    response_model=AssessmentResponse,
+    summary="Stop sending an assessment to newly shortlisted candidates",
+)
+def unpublish_assessment(
+    assessment_id: int,
+    current_user: User = Depends(require_recruiter),
+    db: Session = Depends(get_db),
+) -> AssessmentResponse:
+    assessment = _get_assessment_or_404(db, assessment_id)
+    assessment_service.authorize_assessment_owner(assessment, current_user)
+    assessment = assessment_service.unpublish_assessment(db, assessment)
+    return AssessmentResponse(**assessment_service.build_assessment_response(assessment))
+
+
 @router.get(
     "",
     response_model=AssessmentListResponse,
@@ -247,6 +290,8 @@ def list_candidate_assessments(
         for app in db.query(JobApplication).filter(JobApplication.candidate_id == current_user.id).all()
     }
 
+    # Finish anything whose time ran out while the candidate was away.
+    assessment_service.auto_submit_expired_attempts(db, candidate_id=current_user.id)
     attempts = {
         att.assessment_id: att
         for att in db.query(AssessmentAttempt).filter(AssessmentAttempt.candidate_id == current_user.id).all()
@@ -260,6 +305,15 @@ def list_candidate_assessments(
 
         attempt = attempts.get(ass.id)
         app = applications.get(ass.job_id)
+
+        # A pipeline assessment is only visible to candidates it was sent to (or
+        # who already have an attempt, so they can still read their result).
+        if (
+            assessment_service.is_gated(ass)
+            and attempt is None
+            and not (app is not None and app.status == ApplicationStatus.ASSESSMENT_PENDING)
+        ):
+            continue
 
         passed = (attempt.score >= ass.passing_score) if (attempt and attempt.score is not None) else None
 
@@ -279,6 +333,9 @@ def list_candidate_assessments(
             "attempt_status": (attempt.status.value if hasattr(attempt.status, "value") else str(attempt.status)) if attempt else "not_started",
             "score": attempt.score if attempt else None,
             "passed": passed,
+            # Lane L: pipeline invitation details (additive).
+            "is_published": bool(ass.is_published),
+            "invite_expires_at": assessment_service.invite_expires_at(db, ass, app) if (ass.is_published and attempt is None) else None,
         })
 
     return items
@@ -359,6 +416,7 @@ def get_my_attempt_for_assessment(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="No attempt found for this assessment.",
         )
+    assessment_service.auto_submit_if_expired(db, attempt)
     return assessment_service.build_attempt_result_response(attempt, include_private_details=False)
 
 
@@ -384,6 +442,34 @@ def start_assessment(
     attempt = assessment_service.start_attempt(db, assessment, current_user)
     return AttemptStartResponse(
         **assessment_service.build_attempt_start_response(attempt)
+    )
+
+
+@router.put(
+    "/attempts/{attempt_id}/answers",
+    response_model=AttemptProgressResponse,
+    status_code=status.HTTP_200_OK,
+    summary="Autosave answers without submitting",
+    description=(
+        "Stores the candidate's current answers without grading them. If the time "
+        "runs out, the saved answers are what is submitted automatically. Returns "
+        "only counts and the clock, never anything about correctness."
+    ),
+)
+def save_assessment_progress(
+    attempt_id: int,
+    body: AttemptSubmitRequest,
+    current_user: User = Depends(require_candidate),
+    db: Session = Depends(get_db),
+) -> AttemptProgressResponse:
+    attempt = _get_attempt_or_404(db, attempt_id)
+    assessment_service.authorize_attempt_submit(attempt, current_user)
+    attempt = assessment_service.save_progress(db, attempt, body.answers)
+    return AttemptProgressResponse(
+        attempt_id=attempt.id,
+        saved=len(body.answers),
+        expires_at=assessment_service.attempt_deadline(attempt),
+        seconds_remaining=assessment_service.seconds_remaining(attempt),
     )
 
 
@@ -430,6 +516,8 @@ def get_attempt_result(
     attempt = _get_attempt_or_404(db, attempt_id)
     assessment = attempt.assessment
     assessment_service.authorize_attempt_result(attempt, assessment, current_user)
+    # If the time ran out while nobody was looking, finish the attempt now.
+    assessment_service.auto_submit_if_expired(db, attempt)
     include_private = current_user.role in (UserRole.RECRUITER, UserRole.ADMIN)
     return AttemptResultResponse(
         **assessment_service.build_attempt_result_response(
@@ -459,6 +547,7 @@ def list_assessment_attempts(
 ) -> AssessmentAttemptsResponse:
     assessment = _get_assessment_or_404(db, assessment_id)
     assessment_service.authorize_assessment_owner(assessment, current_user)
+    assessment_service.auto_submit_expired_attempts(db, assessment_id=assessment.id)
     attempts = (
         db.query(AssessmentAttempt)
         .filter(AssessmentAttempt.assessment_id == assessment.id)

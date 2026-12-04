@@ -1,0 +1,876 @@
+[
+  {
+    "id": "py-c01",
+    "skill_tag": "Python",
+    "difficulty": "easy",
+    "language": "python",
+    "prompt": "Return the string reversed.",
+    "function_name": "reverse_string",
+    "starter_code": "def reverse_string(*args):\n    # Write your solution here\n    pass\n",
+    "test_cases": [
+      {
+        "input": [
+          "hello"
+        ],
+        "expected": "olleh",
+        "hidden": false
+      },
+      {
+        "input": [
+          ""
+        ],
+        "expected": "",
+        "hidden": false
+      },
+      {
+        "input": [
+          "a"
+        ],
+        "expected": "a",
+        "hidden": true
+      },
+      {
+        "input": [
+          "ab cd"
+        ],
+        "expected": "dc ba",
+        "hidden": true
+      }
+    ],
+    "reference_solution": "def reverse_string(s):\n    return s[::-1]\n",
+    "explanation": "Reference approach: see the reference solution (never shown to candidates).",
+    "points": 5,
+    "time_limit_ms": 5000,
+    "memory_limit_mb": 256
+  },
+  {
+    "id": "py-c02",
+    "skill_tag": "Python",
+    "difficulty": "easy",
+    "language": "python",
+    "prompt": "Return True if the string is a palindrome, ignoring case and any non-alphanumeric characters.",
+    "function_name": "is_palindrome",
+    "starter_code": "def is_palindrome(*args):\n    # Write your solution here\n    pass\n",
+    "test_cases": [
+      {
+        "input": [
+          "A man, a plan, a canal: Panama"
+        ],
+        "expected": true,
+        "hidden": false
+      },
+      {
+        "input": [
+          "race a car"
+        ],
+        "expected": false,
+        "hidden": false
+      },
+      {
+        "input": [
+          ""
+        ],
+        "expected": true,
+        "hidden": true
+      },
+      {
+        "input": [
+          "No 'x' in Nixon"
+        ],
+        "expected": true,
+        "hidden": true
+      }
+    ],
+    "reference_solution": "def is_palindrome(s):\n    cleaned = [c.lower() for c in s if c.isalnum()]\n    return cleaned == cleaned[::-1]\n",
+    "explanation": "Reference approach: see the reference solution (never shown to candidates).",
+    "points": 5,
+    "time_limit_ms": 5000,
+    "memory_limit_mb": 256
+  },
+  {
+    "id": "py-c03",
+    "skill_tag": "Python",
+    "difficulty": "easy",
+    "language": "python",
+    "prompt": "Return the number of vowels (a, e, i, o, u, case-insensitive) in the string.",
+    "function_name": "count_vowels",
+    "starter_code": "def count_vowels(*args):\n    # Write your solution here\n    pass\n",
+    "test_cases": [
+      {
+        "input": [
+          "Hello World"
+        ],
+        "expected": 3,
+        "hidden": false
+      },
+      {
+        "input": [
+          "xyz"
+        ],
+        "expected": 0,
+        "hidden": false
+      },
+      {
+        "input": [
+          "AEIOU"
+        ],
+        "expected": 5,
+        "hidden": true
+      },
+      {
+        "input": [
+          ""
+        ],
+        "expected": 0,
+        "hidden": true
+      }
+    ],
+    "reference_solution": "def count_vowels(s):\n    return sum(1 for c in s.lower() if c in 'aeiou')\n",
+    "explanation": "Reference approach: see the reference solution (never shown to candidates).",
+    "points": 5,
+    "time_limit_ms": 5000,
+    "memory_limit_mb": 256
+  },
+  {
+    "id": "py-c04",
+    "skill_tag": "Python",
+    "difficulty": "easy",
+    "language": "python",
+    "prompt": "Return a list of strings for 1..n: 'FizzBuzz' for multiples of 15, 'Fizz' for 3, 'Buzz' for 5, otherwise the number as a string.",
+    "function_name": "fizzbuzz",
+    "starter_code": "def fizzbuzz(*args):\n    # Write your solution here\n    pass\n",
+    "test_cases": [
+      {
+        "input": [
+          5
+        ],
+        "expected": [
+          "1",
+          "2",
+          "Fizz",
+          "4",
+          "Buzz"
+        ],
+        "hidden": false
+      },
+      {
+        "input": [
+          15
+        ],
+        "expected": [
+          "1",
+          "2",
+          "Fizz",
+          "4",
+          "Buzz",
+          "Fizz",
+          "7",
+          "8",
+          "Fizz",
+          "Buzz",
+          "11",
+          "Fizz",
+          "13",
+          "14",
+          "FizzBuzz"
+        ],
+        "hidden": true
+      },
+      {
+        "input": [
+          0
+        ],
+        "expected": [],
+        "hidden": true
+      }
+    ],
+    "reference_solution": "def fizzbuzz(n):\n    out = []\n    for i in range(1, n + 1):\n        if i % 15 == 0:\n            out.append('FizzBuzz')\n        elif i % 3 == 0:\n            out.append('Fizz')\n        elif i % 5 == 0:\n            out.append('Buzz')\n        else:\n            out.append(str(i))\n    return out\n",
+    "explanation": "Reference approach: see the reference solution (never shown to candidates).",
+    "points": 5,
+    "time_limit_ms": 5000,
+    "memory_limit_mb": 256
+  },
+  {
+    "id": "py-c05",
+    "skill_tag": "Python",
+    "difficulty": "medium",
+    "language": "python",
+    "prompt": "Return the n-th Fibonacci number where fibonacci(0) = 0 and fibonacci(1) = 1.",
+    "function_name": "fibonacci",
+    "starter_code": "def fibonacci(*args):\n    # Write your solution here\n    pass\n",
+    "test_cases": [
+      {
+        "input": [
+          0
+        ],
+        "expected": 0,
+        "hidden": false
+      },
+      {
+        "input": [
+          1
+        ],
+        "expected": 1,
+        "hidden": false
+      },
+      {
+        "input": [
+          10
+        ],
+        "expected": 55,
+        "hidden": true
+      },
+      {
+        "input": [
+          30
+        ],
+        "expected": 832040,
+        "hidden": true
+      }
+    ],
+    "reference_solution": "def fibonacci(n):\n    a, b = 0, 1\n    for _ in range(n):\n        a, b = b, a + b\n    return a\n",
+    "explanation": "Reference approach: see the reference solution (never shown to candidates).",
+    "points": 5,
+    "time_limit_ms": 5000,
+    "memory_limit_mb": 256
+  },
+  {
+    "id": "py-c06",
+    "skill_tag": "Python",
+    "difficulty": "medium",
+    "language": "python",
+    "prompt": "Count how often each word appears in the text, ignoring case and splitting on whitespace. Return a dict mapping word to count.",
+    "function_name": "word_frequency",
+    "starter_code": "def word_frequency(*args):\n    # Write your solution here\n    pass\n",
+    "test_cases": [
+      {
+        "input": [
+          "the cat the dog"
+        ],
+        "expected": {
+          "the": 2,
+          "cat": 1,
+          "dog": 1
+        },
+        "hidden": false
+      },
+      {
+        "input": [
+          "Hello hello HELLO"
+        ],
+        "expected": {
+          "hello": 3
+        },
+        "hidden": false
+      },
+      {
+        "input": [
+          ""
+        ],
+        "expected": {},
+        "hidden": true
+      }
+    ],
+    "reference_solution": "def word_frequency(text):\n    counts = {}\n    for word in text.lower().split():\n        counts[word] = counts.get(word, 0) + 1\n    return counts\n",
+    "explanation": "Reference approach: see the reference solution (never shown to candidates).",
+    "points": 5,
+    "time_limit_ms": 5000,
+    "memory_limit_mb": 256
+  },
+  {
+    "id": "py-c07",
+    "skill_tag": "Python",
+    "difficulty": "medium",
+    "language": "python",
+    "prompt": "Flatten an arbitrarily nested list of integers into a single flat list, preserving order.",
+    "function_name": "flatten",
+    "starter_code": "def flatten(*args):\n    # Write your solution here\n    pass\n",
+    "test_cases": [
+      {
+        "input": [
+          [
+            1,
+            [
+              2,
+              3
+            ],
+            [
+              [
+                4
+              ]
+            ],
+            5
+          ]
+        ],
+        "expected": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "hidden": false
+      },
+      {
+        "input": [
+          []
+        ],
+        "expected": [],
+        "hidden": false
+      },
+      {
+        "input": [
+          [
+            [
+              [
+                1
+              ]
+            ]
+          ]
+        ],
+        "expected": [
+          1
+        ],
+        "hidden": true
+      },
+      {
+        "input": [
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "expected": [
+          1,
+          2,
+          3
+        ],
+        "hidden": true
+      }
+    ],
+    "reference_solution": "def flatten(nested):\n    out = []\n    for item in nested:\n        if isinstance(item, list):\n            out.extend(flatten(item))\n        else:\n            out.append(item)\n    return out\n",
+    "explanation": "Reference approach: see the reference solution (never shown to candidates).",
+    "points": 5,
+    "time_limit_ms": 5000,
+    "memory_limit_mb": 256
+  },
+  {
+    "id": "dsa-c01",
+    "skill_tag": "DSA",
+    "difficulty": "easy",
+    "language": "python",
+    "prompt": "Given a list of integers and a target, return the two indices [i, j] with i < j whose values sum to the target. Exactly one solution exists.",
+    "function_name": "two_sum",
+    "starter_code": "def two_sum(*args):\n    # Write your solution here\n    pass\n",
+    "test_cases": [
+      {
+        "input": [
+          [
+            2,
+            7,
+            11,
+            15
+          ],
+          9
+        ],
+        "expected": [
+          0,
+          1
+        ],
+        "hidden": false
+      },
+      {
+        "input": [
+          [
+            3,
+            2,
+            4
+          ],
+          6
+        ],
+        "expected": [
+          1,
+          2
+        ],
+        "hidden": false
+      },
+      {
+        "input": [
+          [
+            3,
+            3
+          ],
+          6
+        ],
+        "expected": [
+          0,
+          1
+        ],
+        "hidden": true
+      },
+      {
+        "input": [
+          [
+            -1,
+            -2,
+            -3,
+            -4,
+            -5
+          ],
+          -8
+        ],
+        "expected": [
+          2,
+          4
+        ],
+        "hidden": true
+      }
+    ],
+    "reference_solution": "def two_sum(nums, target):\n    seen = {}\n    for j, value in enumerate(nums):\n        i = seen.get(target - value)\n        if i is not None:\n            return [i, j]\n        seen[value] = j\n    return []\n",
+    "explanation": "Reference approach: see the reference solution (never shown to candidates).",
+    "points": 5,
+    "time_limit_ms": 5000,
+    "memory_limit_mb": 256
+  },
+  {
+    "id": "dsa-c02",
+    "skill_tag": "DSA",
+    "difficulty": "medium",
+    "language": "python",
+    "prompt": "Return the largest sum of any contiguous, non-empty sub-array of the list.",
+    "function_name": "max_subarray",
+    "starter_code": "def max_subarray(*args):\n    # Write your solution here\n    pass\n",
+    "test_cases": [
+      {
+        "input": [
+          [
+            -2,
+            1,
+            -3,
+            4,
+            -1,
+            2,
+            1,
+            -5,
+            4
+          ]
+        ],
+        "expected": 6,
+        "hidden": false
+      },
+      {
+        "input": [
+          [
+            1
+          ]
+        ],
+        "expected": 1,
+        "hidden": false
+      },
+      {
+        "input": [
+          [
+            -3,
+            -1,
+            -2
+          ]
+        ],
+        "expected": -1,
+        "hidden": true
+      },
+      {
+        "input": [
+          [
+            5,
+            4,
+            -1,
+            7,
+            8
+          ]
+        ],
+        "expected": 23,
+        "hidden": true
+      }
+    ],
+    "reference_solution": "def max_subarray(nums):\n    best = current = nums[0]\n    for value in nums[1:]:\n        current = max(value, current + value)\n        best = max(best, current)\n    return best\n",
+    "explanation": "Reference approach: see the reference solution (never shown to candidates).",
+    "points": 5,
+    "time_limit_ms": 5000,
+    "memory_limit_mb": 256
+  },
+  {
+    "id": "dsa-c03",
+    "skill_tag": "DSA",
+    "difficulty": "medium",
+    "language": "python",
+    "prompt": "Return True if the brackets ()[]{} in the string are balanced and correctly nested, otherwise False.",
+    "function_name": "valid_parentheses",
+    "starter_code": "def valid_parentheses(*args):\n    # Write your solution here\n    pass\n",
+    "test_cases": [
+      {
+        "input": [
+          "()[]{}"
+        ],
+        "expected": true,
+        "hidden": false
+      },
+      {
+        "input": [
+          "(]"
+        ],
+        "expected": false,
+        "hidden": false
+      },
+      {
+        "input": [
+          "([{}])"
+        ],
+        "expected": true,
+        "hidden": true
+      },
+      {
+        "input": [
+          "(("
+        ],
+        "expected": false,
+        "hidden": true
+      },
+      {
+        "input": [
+          ""
+        ],
+        "expected": true,
+        "hidden": true
+      }
+    ],
+    "reference_solution": "def valid_parentheses(s):\n    pairs = {')': '(', ']': '[', '}': '{'}\n    stack = []\n    for c in s:\n        if c in '([{':\n            stack.append(c)\n        elif c in pairs:\n            if not stack or stack.pop() != pairs[c]:\n                return False\n    return not stack\n",
+    "explanation": "Reference approach: see the reference solution (never shown to candidates).",
+    "points": 5,
+    "time_limit_ms": 5000,
+    "memory_limit_mb": 256
+  },
+  {
+    "id": "dsa-c04",
+    "skill_tag": "DSA",
+    "difficulty": "easy",
+    "language": "python",
+    "prompt": "Merge two sorted lists of integers into one new sorted list.",
+    "function_name": "merge_sorted",
+    "starter_code": "def merge_sorted(*args):\n    # Write your solution here\n    pass\n",
+    "test_cases": [
+      {
+        "input": [
+          [
+            1,
+            3,
+            5
+          ],
+          [
+            2,
+            4,
+            6
+          ]
+        ],
+        "expected": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "hidden": false
+      },
+      {
+        "input": [
+          [],
+          [
+            1
+          ]
+        ],
+        "expected": [
+          1
+        ],
+        "hidden": false
+      },
+      {
+        "input": [
+          [
+            1,
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "expected": [
+          1,
+          1,
+          1
+        ],
+        "hidden": true
+      },
+      {
+        "input": [
+          [],
+          []
+        ],
+        "expected": [],
+        "hidden": true
+      }
+    ],
+    "reference_solution": "def merge_sorted(a, b):\n    i = j = 0\n    out = []\n    while i < len(a) and j < len(b):\n        if a[i] <= b[j]:\n            out.append(a[i])\n            i += 1\n        else:\n            out.append(b[j])\n            j += 1\n    out.extend(a[i:])\n    out.extend(b[j:])\n    return out\n",
+    "explanation": "Reference approach: see the reference solution (never shown to candidates).",
+    "points": 5,
+    "time_limit_ms": 5000,
+    "memory_limit_mb": 256
+  },
+  {
+    "id": "dsa-c05",
+    "skill_tag": "DSA",
+    "difficulty": "easy",
+    "language": "python",
+    "prompt": "Return the index of target in the sorted list using binary search, or -1 if it is not present.",
+    "function_name": "binary_search",
+    "starter_code": "def binary_search(*args):\n    # Write your solution here\n    pass\n",
+    "test_cases": [
+      {
+        "input": [
+          [
+            1,
+            3,
+            5,
+            7,
+            9
+          ],
+          7
+        ],
+        "expected": 3,
+        "hidden": false
+      },
+      {
+        "input": [
+          [
+            1,
+            3,
+            5,
+            7,
+            9
+          ],
+          4
+        ],
+        "expected": -1,
+        "hidden": false
+      },
+      {
+        "input": [
+          [],
+          1
+        ],
+        "expected": -1,
+        "hidden": true
+      },
+      {
+        "input": [
+          [
+            2
+          ],
+          2
+        ],
+        "expected": 0,
+        "hidden": true
+      }
+    ],
+    "reference_solution": "def binary_search(nums, target):\n    lo, hi = 0, len(nums) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if nums[mid] == target:\n            return mid\n        if nums[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return -1\n",
+    "explanation": "Reference approach: see the reference solution (never shown to candidates).",
+    "points": 5,
+    "time_limit_ms": 5000,
+    "memory_limit_mb": 256
+  },
+  {
+    "id": "dsa-c06",
+    "skill_tag": "DSA",
+    "difficulty": "easy",
+    "language": "python",
+    "prompt": "Remove duplicates from the list while keeping the first occurrence of each value and the original order.",
+    "function_name": "remove_duplicates",
+    "starter_code": "def remove_duplicates(*args):\n    # Write your solution here\n    pass\n",
+    "test_cases": [
+      {
+        "input": [
+          [
+            1,
+            2,
+            1,
+            3,
+            2
+          ]
+        ],
+        "expected": [
+          1,
+          2,
+          3
+        ],
+        "hidden": false
+      },
+      {
+        "input": [
+          []
+        ],
+        "expected": [],
+        "hidden": false
+      },
+      {
+        "input": [
+          [
+            5,
+            5,
+            5
+          ]
+        ],
+        "expected": [
+          5
+        ],
+        "hidden": true
+      },
+      {
+        "input": [
+          [
+            "a",
+            "b",
+            "a"
+          ]
+        ],
+        "expected": [
+          "a",
+          "b"
+        ],
+        "hidden": true
+      }
+    ],
+    "reference_solution": "def remove_duplicates(items):\n    seen = set()\n    out = []\n    for item in items:\n        if item not in seen:\n            seen.add(item)\n            out.append(item)\n    return out\n",
+    "explanation": "Reference approach: see the reference solution (never shown to candidates).",
+    "points": 5,
+    "time_limit_ms": 5000,
+    "memory_limit_mb": 256
+  },
+  {
+    "id": "dsa-c07",
+    "skill_tag": "DSA",
+    "difficulty": "medium",
+    "language": "python",
+    "prompt": "Rotate the list to the right by k steps and return the new list. k may be larger than the length.",
+    "function_name": "rotate_list",
+    "starter_code": "def rotate_list(*args):\n    # Write your solution here\n    pass\n",
+    "test_cases": [
+      {
+        "input": [
+          [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          2
+        ],
+        "expected": [
+          4,
+          5,
+          1,
+          2,
+          3
+        ],
+        "hidden": false
+      },
+      {
+        "input": [
+          [
+            1,
+            2
+          ],
+          3
+        ],
+        "expected": [
+          2,
+          1
+        ],
+        "hidden": false
+      },
+      {
+        "input": [
+          [],
+          5
+        ],
+        "expected": [],
+        "hidden": true
+      },
+      {
+        "input": [
+          [
+            1,
+            2,
+            3
+          ],
+          0
+        ],
+        "expected": [
+          1,
+          2,
+          3
+        ],
+        "hidden": true
+      }
+    ],
+    "reference_solution": "def rotate_list(nums, k):\n    if not nums:\n        return []\n    k %= len(nums)\n    return nums[-k:] + nums[:-k] if k else list(nums)\n",
+    "explanation": "Reference approach: see the reference solution (never shown to candidates).",
+    "points": 5,
+    "time_limit_ms": 5000,
+    "memory_limit_mb": 256
+  },
+  {
+    "id": "dsa-c08",
+    "skill_tag": "DSA",
+    "difficulty": "medium",
+    "language": "python",
+    "prompt": "Run-length encode the string: consecutive equal characters become the character followed by the run length, e.g. 'aaabcc' -> 'a3b1c2'.",
+    "function_name": "run_length_encode",
+    "starter_code": "def run_length_encode(*args):\n    # Write your solution here\n    pass\n",
+    "test_cases": [
+      {
+        "input": [
+          "aaabcc"
+        ],
+        "expected": "a3b1c2",
+        "hidden": false
+      },
+      {
+        "input": [
+          ""
+        ],
+        "expected": "",
+        "hidden": false
+      },
+      {
+        "input": [
+          "a"
+        ],
+        "expected": "a1",
+        "hidden": true
+      },
+      {
+        "input": [
+          "zzzzzzzzzzzz"
+        ],
+        "expected": "z12",
+        "hidden": true
+      }
+    ],
+    "reference_solution": "def run_length_encode(s):\n    if not s:\n        return ''\n    out = []\n    count = 1\n    for prev, cur in zip(s, s[1:]):\n        if cur == prev:\n            count += 1\n        else:\n            out.append(f'{prev}{count}')\n            count = 1\n    out.append(f'{s[-1]}{count}')\n    return ''.join(out)\n",
+    "explanation": "Reference approach: see the reference solution (never shown to candidates).",
+    "points": 5,
+    "time_limit_ms": 5000,
+    "memory_limit_mb": 256
+  }
+]

@@ -1,0 +1,191 @@
+[
+  {
+    "id": "js-001",
+    "skill_tag": "JavaScript",
+    "difficulty": "easy",
+    "prompt": "What does `typeof null` return in JavaScript?",
+    "options": [
+      {
+        "key": "A",
+        "text": "\"null\""
+      },
+      {
+        "key": "B",
+        "text": "\"object\""
+      },
+      {
+        "key": "C",
+        "text": "\"undefined\""
+      },
+      {
+        "key": "D",
+        "text": "\"number\""
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "This is a long-standing quirk: typeof null is \"object\".",
+    "points": 1
+  },
+  {
+    "id": "js-002",
+    "skill_tag": "JavaScript",
+    "difficulty": "easy",
+    "prompt": "What is the value of `0.1 + 0.2 === 0.3`?",
+    "options": [
+      {
+        "key": "A",
+        "text": "true"
+      },
+      {
+        "key": "B",
+        "text": "false"
+      },
+      {
+        "key": "C",
+        "text": "undefined"
+      },
+      {
+        "key": "D",
+        "text": "It throws a TypeError"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "Floating-point rounding makes 0.1 + 0.2 equal 0.30000000000000004.",
+    "points": 1
+  },
+  {
+    "id": "js-003",
+    "skill_tag": "JavaScript",
+    "difficulty": "medium",
+    "prompt": "What does `[] + []` evaluate to?",
+    "options": [
+      {
+        "key": "A",
+        "text": "0"
+      },
+      {
+        "key": "B",
+        "text": "[]"
+      },
+      {
+        "key": "C",
+        "text": "\"\" (an empty string)"
+      },
+      {
+        "key": "D",
+        "text": "undefined"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "Both arrays convert to empty strings, and their concatenation is an empty string.",
+    "points": 1
+  },
+  {
+    "id": "js-004",
+    "skill_tag": "JavaScript",
+    "difficulty": "medium",
+    "prompt": "Which statement about `let` is true?",
+    "options": [
+      {
+        "key": "A",
+        "text": "It is function scoped"
+      },
+      {
+        "key": "B",
+        "text": "It is hoisted and initialised to undefined"
+      },
+      {
+        "key": "C",
+        "text": "It is block scoped"
+      },
+      {
+        "key": "D",
+        "text": "It can be redeclared in the same scope"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "`let` is block scoped and cannot be redeclared in the same scope.",
+    "points": 1
+  },
+  {
+    "id": "js-005",
+    "skill_tag": "JavaScript",
+    "difficulty": "medium",
+    "prompt": "When does `Promise.all` reject?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Only when all promises reject"
+      },
+      {
+        "key": "B",
+        "text": "As soon as any promise rejects"
+      },
+      {
+        "key": "C",
+        "text": "Never, it always resolves"
+      },
+      {
+        "key": "D",
+        "text": "After every promise settles"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "Promise.all fails fast on the first rejection.",
+    "points": 1
+  },
+  {
+    "id": "js-006",
+    "skill_tag": "JavaScript",
+    "difficulty": "hard",
+    "prompt": "What is the log order of: log(1); setTimeout(()=>log(2),0); Promise.resolve().then(()=>log(3)); log(4);",
+    "options": [
+      {
+        "key": "A",
+        "text": "1 2 3 4"
+      },
+      {
+        "key": "B",
+        "text": "1 4 2 3"
+      },
+      {
+        "key": "C",
+        "text": "1 3 4 2"
+      },
+      {
+        "key": "D",
+        "text": "1 4 3 2"
+      }
+    ],
+    "correct_answer": "D",
+    "explanation": "Sync code first (1, 4), then microtasks (3), then macrotasks (2).",
+    "points": 1
+  },
+  {
+    "id": "js-007",
+    "skill_tag": "JavaScript",
+    "difficulty": "easy",
+    "prompt": "What is the difference between `==` and `===`?",
+    "options": [
+      {
+        "key": "A",
+        "text": "There is none"
+      },
+      {
+        "key": "B",
+        "text": "`===` compares without type coercion"
+      },
+      {
+        "key": "C",
+        "text": "`==` is faster"
+      },
+      {
+        "key": "D",
+        "text": "`===` only works on numbers"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "`===` is strict equality and does not coerce types.",
+    "points": 1
+  }
+]

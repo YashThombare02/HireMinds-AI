@@ -105,12 +105,27 @@ class AssessmentResponse(BaseModel):
     passing_score: float
     generation_model: Optional[str] = None
     generation_prompt_version: Optional[str] = None
+    # Lane L: pipeline publishing. Additive, with defaults for old clients.
+    is_published: bool = False
+    published_at: Optional[datetime] = None
+    invite_deadline_hours: Optional[int] = None
     question_count: int
     questions: List[AssessmentQuestionAdmin]
     created_at: datetime
     updated_at: datetime
 
     model_config = ConfigDict(from_attributes=True)
+
+
+class AssessmentPublishRequest(BaseModel):
+    """Publish an assessment so shortlisted candidates receive it."""
+
+    invite_deadline_hours: Optional[int] = Field(
+        None,
+        ge=1,
+        le=24 * 30,
+        description="Hours a candidate has to start after being invited; defaults to the platform setting.",
+    )
 
 
 class AttemptStartResponse(BaseModel):
@@ -123,6 +138,10 @@ class AttemptStartResponse(BaseModel):
     passing_score: float = 60.0
     status: AttemptStatus
     started_at: datetime
+    # Lane L: the server owns the clock. Clients show seconds_remaining but the
+    # server rejects answers after expires_at (plus a short grace period).
+    expires_at: Optional[datetime] = None
+    seconds_remaining: Optional[int] = None
     questions: List[AssessmentQuestionPublic]
     instructions: str
 
@@ -147,6 +166,15 @@ class AttemptSubmitRequest(BaseModel):
     """Candidate submission for an assessment attempt."""
 
     answers: List[AnswerSubmit] = Field(default_factory=list)
+
+
+class AttemptProgressResponse(BaseModel):
+    """Result of an autosave: nothing is graded and nothing about answers is returned."""
+
+    attempt_id: int
+    saved: int
+    expires_at: Optional[datetime] = None
+    seconds_remaining: Optional[int] = None
 
 
 class AnswerResult(BaseModel):

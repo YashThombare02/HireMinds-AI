@@ -1,0 +1,191 @@
+[
+  {
+    "id": "sql-001",
+    "skill_tag": "SQL",
+    "difficulty": "easy",
+    "prompt": "Which clause filters groups after aggregation?",
+    "options": [
+      {
+        "key": "A",
+        "text": "WHERE"
+      },
+      {
+        "key": "B",
+        "text": "HAVING"
+      },
+      {
+        "key": "C",
+        "text": "GROUP BY"
+      },
+      {
+        "key": "D",
+        "text": "ORDER BY"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "HAVING filters aggregated groups; WHERE filters rows before grouping.",
+    "points": 1
+  },
+  {
+    "id": "sql-002",
+    "skill_tag": "SQL",
+    "difficulty": "easy",
+    "prompt": "Which JOIN returns all rows from the left table and the matching rows from the right?",
+    "options": [
+      {
+        "key": "A",
+        "text": "INNER JOIN"
+      },
+      {
+        "key": "B",
+        "text": "RIGHT JOIN"
+      },
+      {
+        "key": "C",
+        "text": "CROSS JOIN"
+      },
+      {
+        "key": "D",
+        "text": "LEFT JOIN"
+      }
+    ],
+    "correct_answer": "D",
+    "explanation": "LEFT JOIN keeps every left row, with NULLs where there is no match.",
+    "points": 1
+  },
+  {
+    "id": "sql-003",
+    "skill_tag": "SQL",
+    "difficulty": "medium",
+    "prompt": "How does `COUNT(column)` differ from `COUNT(*)`?",
+    "options": [
+      {
+        "key": "A",
+        "text": "It is identical"
+      },
+      {
+        "key": "B",
+        "text": "COUNT(column) ignores NULL values"
+      },
+      {
+        "key": "C",
+        "text": "COUNT(*) ignores NULLs"
+      },
+      {
+        "key": "D",
+        "text": "COUNT(column) counts duplicates once"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "COUNT(column) skips NULLs; COUNT(*) counts every row.",
+    "points": 1
+  },
+  {
+    "id": "sql-004",
+    "skill_tag": "SQL",
+    "difficulty": "medium",
+    "prompt": "Which expression correctly finds rows where `email` is missing?",
+    "options": [
+      {
+        "key": "A",
+        "text": "email = NULL"
+      },
+      {
+        "key": "B",
+        "text": "email == NULL"
+      },
+      {
+        "key": "C",
+        "text": "email IS NULL"
+      },
+      {
+        "key": "D",
+        "text": "email EQUALS NULL"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "Comparisons with NULL are never true; use IS NULL.",
+    "points": 1
+  },
+  {
+    "id": "sql-005",
+    "skill_tag": "SQL",
+    "difficulty": "medium",
+    "prompt": "What is the main trade-off of adding an index?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Faster reads, slower writes and more storage"
+      },
+      {
+        "key": "B",
+        "text": "Faster writes, slower reads"
+      },
+      {
+        "key": "C",
+        "text": "No trade-off"
+      },
+      {
+        "key": "D",
+        "text": "It removes the need for a primary key"
+      }
+    ],
+    "correct_answer": "A",
+    "explanation": "Indexes speed up lookups but must be maintained on every write.",
+    "points": 1
+  },
+  {
+    "id": "sql-006",
+    "skill_tag": "SQL",
+    "difficulty": "hard",
+    "prompt": "What is `ROW_NUMBER() OVER (PARTITION BY dept ORDER BY salary DESC)` typically used for?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Deleting duplicates by name"
+      },
+      {
+        "key": "B",
+        "text": "Ranking rows within each department, e.g. top-N per group"
+      },
+      {
+        "key": "C",
+        "text": "Joining two tables"
+      },
+      {
+        "key": "D",
+        "text": "Creating a temporary table"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "Window functions rank within partitions without collapsing rows.",
+    "points": 1
+  },
+  {
+    "id": "sql-007",
+    "skill_tag": "SQL",
+    "difficulty": "easy",
+    "prompt": "Which statement removes a table and its definition entirely?",
+    "options": [
+      {
+        "key": "A",
+        "text": "DELETE FROM t"
+      },
+      {
+        "key": "B",
+        "text": "TRUNCATE t"
+      },
+      {
+        "key": "C",
+        "text": "DROP TABLE t"
+      },
+      {
+        "key": "D",
+        "text": "ALTER TABLE t"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "DROP TABLE removes the table itself; DELETE and TRUNCATE keep the table.",
+    "points": 1
+  }
+]

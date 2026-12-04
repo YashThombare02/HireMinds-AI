@@ -1,0 +1,191 @@
+[
+  {
+    "id": "ds-001",
+    "skill_tag": "DSA",
+    "difficulty": "easy",
+    "prompt": "What is the time complexity of binary search on a sorted array?",
+    "options": [
+      {
+        "key": "A",
+        "text": "O(n)"
+      },
+      {
+        "key": "B",
+        "text": "O(n log n)"
+      },
+      {
+        "key": "C",
+        "text": "O(1)"
+      },
+      {
+        "key": "D",
+        "text": "O(log n)"
+      }
+    ],
+    "correct_answer": "D",
+    "explanation": "The search space halves each step.",
+    "points": 1
+  },
+  {
+    "id": "ds-002",
+    "skill_tag": "DSA",
+    "difficulty": "easy",
+    "prompt": "Which data structure is LIFO?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Queue"
+      },
+      {
+        "key": "B",
+        "text": "Stack"
+      },
+      {
+        "key": "C",
+        "text": "Heap"
+      },
+      {
+        "key": "D",
+        "text": "Linked list"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "A stack pops the most recently pushed item first.",
+    "points": 1
+  },
+  {
+    "id": "ds-003",
+    "skill_tag": "DSA",
+    "difficulty": "medium",
+    "prompt": "What is the average-case lookup time of a hash table?",
+    "options": [
+      {
+        "key": "A",
+        "text": "O(1)"
+      },
+      {
+        "key": "B",
+        "text": "O(log n)"
+      },
+      {
+        "key": "C",
+        "text": "O(n)"
+      },
+      {
+        "key": "D",
+        "text": "O(n log n)"
+      }
+    ],
+    "correct_answer": "A",
+    "explanation": "Hashing gives constant-time lookups on average.",
+    "points": 1
+  },
+  {
+    "id": "ds-004",
+    "skill_tag": "DSA",
+    "difficulty": "medium",
+    "prompt": "Which traversal of a binary search tree visits keys in sorted order?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Pre-order"
+      },
+      {
+        "key": "B",
+        "text": "Post-order"
+      },
+      {
+        "key": "C",
+        "text": "In-order"
+      },
+      {
+        "key": "D",
+        "text": "Level-order"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "In-order visits left, node, right, which is sorted for a BST.",
+    "points": 1
+  },
+  {
+    "id": "ds-005",
+    "skill_tag": "DSA",
+    "difficulty": "medium",
+    "prompt": "Which data structure does breadth-first search use?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Stack"
+      },
+      {
+        "key": "B",
+        "text": "Queue"
+      },
+      {
+        "key": "C",
+        "text": "Heap"
+      },
+      {
+        "key": "D",
+        "text": "Trie"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "BFS explores level by level with a queue.",
+    "points": 1
+  },
+  {
+    "id": "ds-006",
+    "skill_tag": "DSA",
+    "difficulty": "hard",
+    "prompt": "What is the worst-case time complexity of quicksort with a poor pivot choice?",
+    "options": [
+      {
+        "key": "A",
+        "text": "O(n log n)"
+      },
+      {
+        "key": "B",
+        "text": "O(n)"
+      },
+      {
+        "key": "C",
+        "text": "O(n^2)"
+      },
+      {
+        "key": "D",
+        "text": "O(log n)"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "Repeatedly unbalanced partitions degrade it to O(n^2).",
+    "points": 1
+  },
+  {
+    "id": "ds-007",
+    "skill_tag": "DSA",
+    "difficulty": "easy",
+    "prompt": "Which sorting algorithm guarantees O(n log n) in the worst case?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Bubble sort"
+      },
+      {
+        "key": "B",
+        "text": "Quicksort"
+      },
+      {
+        "key": "C",
+        "text": "Insertion sort"
+      },
+      {
+        "key": "D",
+        "text": "Merge sort"
+      }
+    ],
+    "correct_answer": "D",
+    "explanation": "Merge sort always splits evenly and merges in linear time.",
+    "points": 1
+  }
+]

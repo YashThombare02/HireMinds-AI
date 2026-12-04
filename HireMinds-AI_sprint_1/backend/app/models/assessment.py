@@ -24,6 +24,7 @@ from sqlalchemy import (
     JSON,
     Enum,
     UniqueConstraint,
+    false,
     func,
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
@@ -86,6 +87,15 @@ class Assessment(Base):
     )
     duration_minutes: Mapped[int] = mapped_column(Integer, default=60, nullable=False)
     passing_score: Mapped[float] = mapped_column(Float, default=60.0, nullable=False)
+
+    # Pipeline publishing (Lane L). Only a published assessment is sent to
+    # shortlisted candidates; at most one assessment per job is published.
+    is_published: Mapped[bool] = mapped_column(
+        Boolean, default=False, server_default=false(), nullable=False, index=True
+    )
+    published_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
+    # Hours an invited candidate has to start the assessment; null means no deadline.
+    invite_deadline_hours: Mapped[Optional[int]] = mapped_column(Integer, nullable=True)
 
     # Provenance of the generated content. Never expose API keys or raw prompts.
     generation_model: Mapped[Optional[str]] = mapped_column(String(100), nullable=True)
