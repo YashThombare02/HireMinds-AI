@@ -149,8 +149,9 @@ def test_flag_off_uses_the_legacy_extractor(monkeypatch):
     assert "Python" in skill_extractor.extract_skills_from_text("I write Python.")
 
 
-def test_flag_default_is_off():
-    assert settings.NEW_SKILL_EXTRACTOR_ENABLED is False
+def test_flag_default_is_on_since_the_benchmark_flip():
+    # Flipped after docs/ACCURACY_REPORT.md showed F1 0.849 vs 0.731 for the legacy extractor.
+    assert settings.NEW_SKILL_EXTRACTOR_ENABLED is True
 
 
 def test_flag_on_uses_the_new_extractor(monkeypatch):
