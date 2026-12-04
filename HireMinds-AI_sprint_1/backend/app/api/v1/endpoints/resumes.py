@@ -7,7 +7,7 @@ import os
 import uuid
 from typing import List
 from typing import Optional
-from fastapi import APIRouter, Depends, HTTPException, Query, UploadFile, File, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Response, UploadFile, File, status
 from sqlalchemy.orm import Session
 
 from app.core.config import settings
@@ -16,7 +16,7 @@ from app.api.deps import get_current_user, require_candidate, check_resource_own
 from app.models.user import User, UserRole
 from app.models.resume import Resume
 from app.models.job import Job
-from app.schemas.resume_insight import RecommendedJobsResponse, ResumeSuggestionsResponse
+from app.schemas.resume_insight import RecommendedJob, SuggestionItem
 from app.services import job_recommendation_service, resume_suggestion_service
 from app.schemas.resume import ResumeResponse, ResumeDetailResponse, ResumeCorrectionRequest
 from app.services.pdf_parser import extract_text_from_resume, PDFParsingError
@@ -152,43 +152,49 @@ def _own_resume_or_404(db: Session, resume_id: int, user: User) -> Resume:
 
 @router.get(
     "/{resume_id}/suggestions",
-    response_model=ResumeSuggestionsResponse,
+    response_model=List[SuggestionItem],
     summary="Resume Improvement Suggestions",
     description="Rule-based advice for this resume; pass job_id for suggestions specific to a job. Cached per "
     "resume and recomputed when the resume changes.",
 )
 def get_resume_suggestions(
     resume_id: int,
+    response: Response,
     job_id: Optional[int] = Query(None, description="Tailor the suggestions to this job"),
     refresh: bool = Query(False, description="Ignore the cache and recompute"),
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
-) -> dict:
+) -> list:
     resume = _own_resume_or_404(db, resume_id, current_user)
     job = None
     if job_id is not None:
         job = db.query(Job).filter(Job.id == job_id, Job.is_active.is_(True)).first()
         if job is None:
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Job not found.")
-    return resume_suggestion_service.get_suggestions(db, resume, job=job, refresh=refresh)
+    result = resume_suggestion_service.get_suggestions(db, resume, job=job, refresh=refresh)
+    response.headers["X-Cache"] = "HIT" if result["cached"] else "MISS"
+    return result["suggestions"]
 
 
 @router.get(
     "/{resume_id}/recommended-jobs",
-    response_model=RecommendedJobsResponse,
+    response_model=List[RecommendedJob],
     summary="Jobs Recommended For This Resume",
     description="Active jobs ranked by fit with this resume. Cached; refreshed when the resume or the set of "
     "active jobs changes.",
 )
 def get_recommended_jobs(
     resume_id: int,
+    response: Response,
     limit: int = Query(10, ge=1, le=50),
     refresh: bool = Query(False, description="Ignore the cache and recompute"),
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
-) -> dict:
+) -> list:
     resume = _own_resume_or_404(db, resume_id, current_user)
-    return job_recommendation_service.get_recommendations(db, resume, limit=limit, refresh=refresh)
+    result = job_recommendation_service.get_recommendations(db, resume, limit=limit, refresh=refresh)
+    response.headers["X-Cache"] = "HIT" if result["cached"] else "MISS"
+    return result["jobs"]
 
 
 @router.get(

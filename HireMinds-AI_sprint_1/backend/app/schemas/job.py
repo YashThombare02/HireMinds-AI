@@ -73,6 +73,22 @@ class JobApplicationStatusUpdate(BaseModel):
     recruiter_notes: Optional[str] = Field(None, description="Private evaluation remarks from recruiter")
 
 
+class ApplicationOverrideRequest(BaseModel):
+    """Recruiter moves an application to a later stage. The reason is mandatory and audited."""
+    to_status: ApplicationStatus = Field(..., description="A later pipeline stage")
+    reason: str = Field(..., min_length=5, max_length=1000, description="Why the automatic result is being overridden")
+
+
+class ApplicationDecisionRequest(BaseModel):
+    """Recruiter accepts or rejects."""
+    decision: ApplicationStatus = Field(..., description="'accepted' or 'rejected'")
+    reason: Optional[str] = Field(None, max_length=1000)
+
+
+class RescreenRequest(BaseModel):
+    reason: Optional[str] = Field(None, max_length=1000)
+
+
 class JobApplicationResponse(BaseModel):
     """Response schema for candidate and recruiter application tracking."""
     id: int

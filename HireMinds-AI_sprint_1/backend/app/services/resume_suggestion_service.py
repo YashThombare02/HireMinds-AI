@@ -48,7 +48,11 @@ def job_fingerprint(job) -> str:
 
 
 def _suggestion(sid: str, category: str, severity: str, title: str, detail: str, **extra) -> Dict[str, Any]:
-    return {"id": sid, "category": category, "severity": severity, "title": title, "detail": detail, **extra}
+    # Contract C9 requires ``evidence``: the resume lines that triggered the advice when there are
+    # some, otherwise the measured facts (counts, dates, the skill concerned).
+    evidence = extra.get("examples") or (dict(extra) if extra else None)
+    return {"id": sid, "category": category, "severity": severity, "title": title, "detail": detail,
+            "evidence": evidence, **extra}
 
 
 def _parsed(resume) -> Dict[str, Any]:

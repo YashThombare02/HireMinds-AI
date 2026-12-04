@@ -4,7 +4,7 @@ Supports recruiter job CRUD, candidate browsing/filtering, applications, and sta
 """
 import math
 from typing import Optional, List
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query, status
 from sqlalchemy.orm import Session
 from sqlalchemy import or_, func
 
@@ -25,9 +25,13 @@ from app.schemas.job import (
     PaginatedJobsResponse,
     JobApplicationCreate,
     JobApplicationStatusUpdate,
+    ApplicationOverrideRequest,
+    ApplicationDecisionRequest,
+    RescreenRequest,
     JobApplicationResponse,
     PaginatedApplicationsResponse,
 )
+from app.services import pipeline_service
 from app.services.skill_extractor import extract_skills_from_text
 
 router = APIRouter()
@@ -231,6 +235,7 @@ def delete_job(
 def apply_for_job(
     job_id: int,
     app_in: JobApplicationCreate,
+    background_tasks: BackgroundTasks,
     current_user: User = Depends(require_candidate),
     db: Session = Depends(get_db),
 ) -> JobApplicationResponse:
@@ -277,6 +282,10 @@ def apply_for_job(
     db.add(application)
     db.commit()
     db.refresh(application)
+
+    # Screen immediately (shortlist or not progressed). Never raises: a fault leaves
+    # the application as "applied" with a pipeline flag for the recruiter.
+    application = pipeline_service.screen_application(db, application, background_tasks)
 
     return JobApplicationResponse(
         id=application.id,
@@ -417,24 +426,26 @@ def list_job_applicants(
 def update_application_status(
     application_id: int,
     status_in: JobApplicationStatusUpdate,
+    background_tasks: BackgroundTasks,
     current_user: User = Depends(require_recruiter),
     db: Session = Depends(get_db),
 ) -> JobApplicationResponse:
-    application = db.query(JobApplication).filter(JobApplication.id == application_id).first()
-    if not application:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail="Job application not found.",
-        )
-
-    # Check that current recruiter owns the job for which the application was submitted
-    check_resource_owner(resource_owner_id=application.job.recruiter_id, current_user=current_user)
-
-    application.status = status_in.status
+    # Every status change goes through the pipeline service (audited, ownership-scoped).
+    target = status_in.status
+    if target in pipeline_service.FINAL:
+        application = pipeline_service.recruiter_decide(
+            db, application_id, current_user, target, status_in.recruiter_notes, background_tasks)
+    elif target in pipeline_service.LEGACY_MANUAL:
+        application = pipeline_service.recruiter_set_manual_status(db, application_id, current_user, target)
+    elif target == ApplicationStatus.NOT_PROGRESSED:
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                            detail="'not_progressed' is set by the pipeline, not by hand. Reject instead.")
+    else:
+        application = pipeline_service.recruiter_override(
+            db, application_id, current_user, target, status_in.recruiter_notes, background_tasks)
     if status_in.recruiter_notes is not None:
         application.recruiter_notes = status_in.recruiter_notes
-
-    db.commit()
+        db.commit()
     db.refresh(application)
 
     return JobApplicationResponse(
@@ -452,3 +463,91 @@ def update_application_status(
         candidate_name=application.candidate.full_name if application.candidate else None,
         candidate_email=application.candidate.email if application.candidate else None,
     )
+
+
+def _application_response(application: JobApplication) -> JobApplicationResponse:
+    return JobApplicationResponse(
+        id=application.id,
+        job_id=application.job_id,
+        candidate_id=application.candidate_id,
+        resume_id=application.resume_id,
+        cover_letter=application.cover_letter,
+        status=application.status,
+        recruiter_notes=application.recruiter_notes,
+        created_at=application.created_at,
+        updated_at=application.updated_at,
+        job_title=application.job.title,
+        company_name=application.job.company_name,
+        candidate_name=application.candidate.full_name if application.candidate else None,
+        candidate_email=application.candidate.email if application.candidate else None,
+    )
+
+
+@router.post(
+    "/applications/{application_id}/override",
+    response_model=JobApplicationResponse,
+    summary="Override the Pipeline",
+    description="Recruiter moves an application to a later stage (for example out of not_progressed). "
+    "A reason is mandatory and is stored in the audit trail.",
+)
+def override_application(
+    application_id: int,
+    body: ApplicationOverrideRequest,
+    background_tasks: BackgroundTasks,
+    current_user: User = Depends(require_recruiter),
+    db: Session = Depends(get_db),
+) -> JobApplicationResponse:
+    application = pipeline_service.recruiter_override(
+        db, application_id, current_user, body.to_status, body.reason, background_tasks)
+    db.refresh(application)
+    return _application_response(application)
+
+
+@router.post(
+    "/applications/{application_id}/decision",
+    response_model=JobApplicationResponse,
+    summary="Accept or Reject an Application",
+)
+def decide_application(
+    application_id: int,
+    body: ApplicationDecisionRequest,
+    background_tasks: BackgroundTasks,
+    current_user: User = Depends(require_recruiter),
+    db: Session = Depends(get_db),
+) -> JobApplicationResponse:
+    application = pipeline_service.recruiter_decide(
+        db, application_id, current_user, body.decision, body.reason, background_tasks)
+    db.refresh(application)
+    return _application_response(application)
+
+
+@router.get(
+    "/applications/{application_id}/rescreen-preview",
+    summary="Preview Re-screening",
+    description="Re-scores the resume against the job as it is now and reports whether the status would "
+    "change. Changes nothing.",
+)
+def rescreen_preview(
+    application_id: int,
+    current_user: User = Depends(require_recruiter),
+    db: Session = Depends(get_db),
+) -> dict:
+    return pipeline_service.rescreen_preview(db, application_id, current_user)
+
+
+@router.post(
+    "/applications/{application_id}/rescreen",
+    response_model=JobApplicationResponse,
+    summary="Confirm Re-screening",
+)
+def rescreen_application(
+    application_id: int,
+    body: RescreenRequest,
+    background_tasks: BackgroundTasks,
+    current_user: User = Depends(require_recruiter),
+    db: Session = Depends(get_db),
+) -> JobApplicationResponse:
+    application = pipeline_service.rescreen_confirm(
+        db, application_id, current_user, body.reason, background_tasks)
+    db.refresh(application)
+    return _application_response(application)

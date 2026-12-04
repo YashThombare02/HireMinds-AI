@@ -223,16 +223,21 @@ def _api_world(api_context):
     return client, db, set_user, recruiter, candidate, other, resume, job
 
 
-def test_owner_gets_suggestions_and_recommendations(api_context):
+def test_owner_gets_suggestions_and_recommendations_in_the_contract_shape(api_context):
     client, db, set_user, _, candidate, _, resume, job = _api_world(api_context)
     set_user(candidate)
     s = client.get(f"/api/v1/resumes/{resume.id}/suggestions")
-    assert s.status_code == 200 and s.json()["scope"] == "general" and s.json()["cached"] is False
-    assert client.get(f"/api/v1/resumes/{resume.id}/suggestions").json()["cached"] is True
+    assert s.status_code == 200 and isinstance(s.json(), list) and s.headers["X-Cache"] == "MISS"
+    assert all({"id", "category", "severity", "title", "detail", "evidence"} <= set(x) for x in s.json())
+    assert client.get(f"/api/v1/resumes/{resume.id}/suggestions").headers["X-Cache"] == "HIT"
     sj = client.get(f"/api/v1/resumes/{resume.id}/suggestions", params={"job_id": job.id})
-    assert sj.status_code == 200 and sj.json()["job_id"] == job.id
+    assert sj.status_code == 200 and isinstance(sj.json(), list)
     r = client.get(f"/api/v1/resumes/{resume.id}/recommended-jobs", params={"limit": 5})
-    assert r.status_code == 200 and r.json()["jobs"][0]["job_id"] == job.id
+    assert r.status_code == 200
+    first = r.json()[0]
+    assert {"job_id", "title", "company_name", "match_percent", "matched_skills", "missing_skills",
+            "reason"} <= set(first)
+    assert first["job_id"] == job.id and isinstance(first["match_percent"], int) and first["reason"]
 
 
 def test_other_users_get_404_not_403_or_data(api_context):

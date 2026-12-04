@@ -167,6 +167,9 @@ class Settings(BaseSettings):
     SMTP_TIMEOUT_SECONDS: float = 10.0
     # Base URL used to build absolute links inside emails.
     FRONTEND_BASE_URL: str = "http://localhost:5173"
+    # Screening runs inside the apply request. Semantic scoring loads the MiniLM
+    # model on first use; turn off to screen with the lexical signals only.
+    PIPELINE_SCREENING_USE_SEMANTIC: bool = True
     # ---- end lane Y settings ----
 
     # ---- lane V settings ----

@@ -10,6 +10,7 @@ class SuggestionItem(BaseModel):
     severity: str
     title: str
     detail: str
+    evidence: Optional[Any] = None
     model_config = ConfigDict(extra="allow")  # evidence fields vary by rule (examples, skill, months...)
 
 
@@ -36,6 +37,8 @@ class RecommendedJob(BaseModel):
     company_name: str
     location: Optional[str] = None
     job_type: Optional[str] = None
+    match_percent: int
+    reason: str = ""
     match_score: float
     matched_skills: List[str]
     missing_skills: List[str]
