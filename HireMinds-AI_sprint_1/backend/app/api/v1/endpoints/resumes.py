@@ -95,6 +95,13 @@ async def upload_resume(
 
             parsed_resume = parse_v3(raw_text)
             parser_version = V3_VERSION
+            try:
+                from app.resume_ai import readiness
+
+                layout = readiness.inspect_pdf(contents) if file.filename.lower().endswith(".pdf") else None
+                parsed_resume["readiness"] = readiness.assess(raw_text, parsed_resume, layout)
+            except Exception:  # noqa: BLE001 - the readiness report is an extra; never fail an upload for it
+                logger.exception("Readiness assessment failed; storing the parse without it")
             legacy = legacy_fields(parsed_resume)
             extracted_skills = legacy["extracted_skills"]
             extracted_education = legacy["extracted_education"]

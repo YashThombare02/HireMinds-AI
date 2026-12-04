@@ -81,6 +81,7 @@ _FAMILY_OF: Dict[str, List[int]] = {}
 for _i, _fam in enumerate(FAMILIES):
     for _name in _fam:
         _FAMILY_OF.setdefault(_name, []).append(_i)
+TITLE_HEADLINE_BONUS = True
 FAMILY_CREDIT = 0.45
 # A skill that only appears in a skills list, with no job or project using it, is the cheapest claim to make.
 LISTED_CREDIT = 0.7
@@ -272,7 +273,7 @@ def _entry_relevance(entry: Dict[str, Any], job_skills: set, job_title: str) -> 
     return (overlap >= 1 or (sim is not None and sim >= 0.34)), sim
 
 
-def score_experience(parsed: Dict[str, Any], job, weight: float, reqs: Dict[str, Any], dq: str, today_ranges) -> Dict[str, Any]:
+def score_experience(parsed: Dict[str, Any], job, weight: float, reqs: Dict[str, Any], dq: str, today_ranges, headline: str = "") -> Dict[str, Any]:
     needed = float(getattr(job, "min_experience_years", 0) or 0)
     entries = parsed.get("experience", [])
     claimed = parsed.get("claimed_experience_years")
@@ -321,6 +322,10 @@ def score_experience(parsed: Dict[str, Any], job, weight: float, reqs: Dict[str,
         weights = [1.0, 0.8, 0.6] + [0.4] * 10
         pairs = list(zip(weights, [s for _, s in sims]))
         title_part = max(w * s for w, s in pairs)
+    if TITLE_HEADLINE_BONUS and job_title and headline:
+        # The exact job title in the headline or summary is what recruiters' literal title searches hit.
+        if re.search(r"(?<![a-z0-9])" + re.escape(job_title.lower()) + r"(?![a-z0-9])", headline.lower()):
+            title_part = max(title_part or 0.0, 0.6)
     if title_part is not None:
         score = 0.8 * years_score + 0.2 * min(1.0, title_part / 0.6) * 100.0
         rationale = (f"{years_eff:.1f} relevant-equivalent years of {total / 12:.1f} total against a {needed:g}-year requirement "
@@ -571,7 +576,8 @@ def score(parsed: Dict[str, Any], job, *, resume_text: str = "", encoder: Option
     text_norm = re.sub(r"\s+", " ", clean_for_skills(resume_text or "").lower())
     sentences = _sentences(resume_text)
     skills_c = score_skills(parsed, job, w["skills"], reqs, text_norm, sentences, dq)
-    exp_c = score_experience(parsed, job, w["experience"], reqs, dq, None)
+    headline = " ".join(filter(None, [(resume_text or "")[:300], parsed.get("summary") or ""]))
+    exp_c = score_experience(parsed, job, w["experience"], reqs, dq, None, headline)
     tech_job = sum(1 for _, c in reqs["required"] if (load_taxonomy().skills.get(c) and load_taxonomy().skills[c].category not in ("Professional Skills",))) >= 2
     edu_c = score_education(parsed, job, w["education"], dq, exp_c.get("details", {}).get("relevant_years", 0.0), tech_job)
     proj_c = score_projects(parsed, job, w["projects"], reqs, dq)
