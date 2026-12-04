@@ -150,7 +150,9 @@ def test_resume_upload_and_extraction_success(setup_users):
 
     # Verify experience
     exp = data["extracted_experience"]
-    assert exp["estimated_years"] == 2.0
+    # "2022 - Present" is dated work, which the extractor counts up to today, so this grows each year;
+    # the "2+ years" claim in the summary is only a floor. The old exact-2.0 expectation was true only in 2024.
+    assert exp["estimated_years"] >= 2.0
 
 
 def test_invalid_file_extension_rejection(setup_users):
@@ -158,7 +160,7 @@ def test_invalid_file_extension_rejection(setup_users):
     Test that uploading non-PDF files is rejected with HTTP 400.
     """
     token1 = setup_users["token1"]
-    files = {"file": ("resume.docx", io.BytesIO(b"dummy word doc content"), "application/vnd.openxmlformats")}
+    files = {"file": ("resume.txt", io.BytesIO(b"plain text resume"), "text/plain")}
     headers = {"Authorization": f"Bearer {token1}"}
 
     response = client.post(f"{settings.API_V1_STR}/resumes/upload", files=files, headers=headers)
@@ -298,3 +300,32 @@ def test_resume_deletion(setup_users):
     # Ensure resume no longer exists -> 404
     get_res = client.get(f"{settings.API_V1_STR}/resumes/{resume_id}", headers=headers)
     assert get_res.status_code == 404
+
+
+def test_upload_with_v3_pipeline_stores_v3_parse_and_readiness(setup_users, monkeypatch):
+    """RESUME_AI_V3_ENABLED: the upload uses the resume_ai parser and stores its readiness report."""
+    monkeypatch.setattr(settings, "RESUME_AI_V3_ENABLED", True)
+    text = """
+    Jane Roe
+    Email: jane@example.com | Phone: +91 9876543210
+
+    SKILLS
+    Python, FastAPI, PostgreSQL, Docker
+
+    EXPERIENCE
+    Backend Developer, Acme Technologies (Mar 2022 - Present)
+    - Built REST APIs with FastAPI and PostgreSQL.
+
+    EDUCATION
+    B.Tech in Computer Science, Northvale Institute of Technology, 2016 - 2020
+    """
+    files = {"file": ("jane.pdf", io.BytesIO(create_sample_pdf(text)), "application/pdf")}
+    headers = {"Authorization": f"Bearer {setup_users['token1']}"}
+    response = client.post(f"{settings.API_V1_STR}/resumes/upload", files=files, headers=headers)
+    assert response.status_code == 201
+    data = response.json()
+    assert data["parser_version"] == "3.0"
+    assert "Python" in data["extracted_skills"]
+    parsed = data["parsed_resume"]
+    assert parsed["experience"][0]["company"] == "Acme Technologies"
+    assert parsed["readiness"]["layout_checked"] is True and 0 <= parsed["readiness"]["score"] <= 100

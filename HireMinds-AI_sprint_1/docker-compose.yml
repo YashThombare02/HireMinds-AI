@@ -45,6 +45,7 @@ services:
       GROQ_MODEL: ${GROQ_MODEL:-openai/gpt-oss-120b}
       SMTP_HOST: ${SMTP_HOST:-}
       SMTP_FROM: ${SMTP_FROM:-}
+      RESUME_AI_V3_ENABLED: ${RESUME_AI_V3_ENABLED:-false}
       ASSESSMENT_AUTO_SUBMIT_INTERVAL_SECONDS: ${ASSESSMENT_AUTO_SUBMIT_INTERVAL_SECONDS:-60}
     volumes:
       - uploads:/app/uploads
