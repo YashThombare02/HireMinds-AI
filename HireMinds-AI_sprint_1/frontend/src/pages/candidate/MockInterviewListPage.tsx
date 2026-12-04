@@ -57,7 +57,12 @@ export const MockInterviewListPage: React.FC = () => {
         jobService.getJobs(),
         resumeService.getMyResumes().catch(() => []),
       ]);
-      setSessions(sessionsData.items || []);
+      // Official interviews (tied to an application) are not practice; keep them out of this list.
+      setSessions(
+        (sessionsData.items || []).filter(
+          (s) => (s as InterviewSession & { application_id?: number | null }).application_id == null
+        )
+      );
       setJobs(jobsData);
       setResumes(resumesData);
 
@@ -122,9 +127,10 @@ export const MockInterviewListPage: React.FC = () => {
             <h1 className="text-2xl font-bold text-white flex items-center gap-2.5">
               <Sparkles className="w-6 h-6 text-indigo-400" />
               AI Mock Interview Studio
+              <Badge variant="cyan" size="sm">Practice</Badge>
             </h1>
             <p className="text-sm text-slate-400 mt-1">
-              Practice one-at-a-time interactive interview questions with dynamic follow-ups, rubric scoring, and personalized study feedback.
+              Practice one-at-a-time interactive interview questions with dynamic follow-ups, rubric scoring, and personalized study feedback. Practice sessions are for your own preparation only: they are not linked to any job application and never affect your applications or hiring decisions.
             </p>
           </div>
 

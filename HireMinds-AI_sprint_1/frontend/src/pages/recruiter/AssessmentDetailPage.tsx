@@ -8,7 +8,8 @@ import { Alert } from '../../components/ui/Alert';
 import { LoadingSpinner } from '../../components/ui/LoadingSpinner';
 import { EmptyState } from '../../components/ui/EmptyState';
 import { assessmentService } from '../../services/assessmentService';
-import { Assessment, AssessmentAttempt, AssessmentQuestion } from '../../types';
+import type { AssessmentAdmin, AttemptSummary } from '../../types/assessment';
+import type { AssessmentQuestion } from '../../types';
 import { getErrorMessage } from '../../services/api';
 import {
   Layers,
@@ -27,11 +28,14 @@ export const AssessmentDetailPage: React.FC = () => {
   const { assessmentId } = useParams<{ assessmentId: string }>();
   const navigate = useNavigate();
 
-  const [assessment, setAssessment] = useState<Assessment | null>(null);
-  const [attempts, setAttempts] = useState<AssessmentAttempt[]>([]);
+  const [assessment, setAssessment] = useState<AssessmentAdmin | null>(null);
+  const [attempts, setAttempts] = useState<AttemptSummary[]>([]);
   const [activeTab, setActiveTab] = useState<'questions' | 'attempts'>('questions');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [inviteHours, setInviteHours] = useState<string>('');
+  const [publishing, setPublishing] = useState(false);
+  const [info, setInfo] = useState<string | null>(null);
 
   useEffect(() => {
     if (!assessmentId) return;
@@ -52,11 +56,38 @@ export const AssessmentDetailPage: React.FC = () => {
         })),
       ]);
       setAssessment(assessmentData);
-      setAttempts((attemptsData as any).items || (attemptsData as any).attempts || []);
+      setAttempts(attemptsData.items);
     } catch (err) {
       setError(getErrorMessage(err));
     } finally {
       setLoading(false);
+    }
+  };
+
+  const togglePublish = async (publish: boolean) => {
+    if (!assessment) return;
+    const hours = inviteHours.trim() === '' ? undefined : Number(inviteHours);
+    if (publish && hours !== undefined && (!Number.isInteger(hours) || hours < 1 || hours > 720)) {
+      setError('Invite deadline must be a whole number of hours between 1 and 720.');
+      return;
+    }
+    setPublishing(true);
+    setError(null);
+    setInfo(null);
+    try {
+      const updated = publish
+        ? await assessmentService.publishAssessment(assessment.id, hours)
+        : await assessmentService.unpublishAssessment(assessment.id);
+      setAssessment(updated);
+      setInfo(
+        publish
+          ? 'Published. Shortlisted candidates of this job receive it; any other assessment of the job was unpublished.'
+          : 'Unpublished. Newly shortlisted candidates will not receive it.'
+      );
+    } catch (err) {
+      setError(getErrorMessage(err));
+    } finally {
+      setPublishing(false);
     }
   };
 
@@ -108,6 +139,9 @@ export const AssessmentDetailPage: React.FC = () => {
                 <Badge variant={assessment.status === 'active' ? 'success' : 'neutral'}>
                   {assessment.status}
                 </Badge>
+                <Badge variant={assessment.is_published ? 'success' : 'warning'}>
+                  {assessment.is_published ? 'Published' : 'Draft'}
+                </Badge>
               </div>
               <div className="flex flex-wrap items-center gap-4 text-xs text-slate-400 mt-1">
                 <span>Assessment #{assessment.id}</span>
@@ -158,6 +192,66 @@ export const AssessmentDetailPage: React.FC = () => {
             {error}
           </Alert>
         )}
+
+        {info && (
+          <Alert variant="success" onClose={() => setInfo(null)}>
+            {info}
+          </Alert>
+        )}
+
+        <Card>
+          <CardHeader
+            title="Publishing"
+            subtitle={
+              assessment.is_published
+                ? `Published${assessment.published_at ? ` on ${new Date(assessment.published_at).toLocaleString()}` : ''}${
+                    assessment.invite_deadline_hours ? ` - candidates have ${assessment.invite_deadline_hours} h to start` : ''
+                  }`
+                : 'Draft: review the questions below, then publish to send it to shortlisted candidates of this job.'
+            }
+          />
+          <div className="flex flex-wrap items-end gap-3">
+            {!assessment.is_published ? (
+              <>
+                <div>
+                  <label htmlFor="invite-hours" className="block text-xs font-medium text-slate-300 mb-1.5">
+                    Invite deadline (hours, optional)
+                  </label>
+                  <input
+                    id="invite-hours"
+                    type="number"
+                    min={1}
+                    max={720}
+                    value={inviteHours}
+                    onChange={(e) => setInviteHours(e.target.value)}
+                    placeholder="Platform default"
+                    disabled={publishing}
+                    className="w-44 bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-indigo-500"
+                  />
+                </div>
+                <Button
+                  variant="primary"
+                  size="sm"
+                  onClick={() => void togglePublish(true)}
+                  isLoading={publishing}
+                  disabled={publishing || questions.length === 0}
+                >
+                  Publish assessment
+                </Button>
+              </>
+            ) : (
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={() => void togglePublish(false)}
+                isLoading={publishing}
+                disabled={publishing}
+              >
+                Unpublish
+              </Button>
+            )}
+          </div>
+        </Card>
 
         {/* TAB 1: Questions & Solution Keys */}
         {activeTab === 'questions' && (
@@ -274,14 +368,14 @@ export const AssessmentDetailPage: React.FC = () => {
                       <th className="py-3 px-3">Candidate ID</th>
                       <th className="py-3 px-3">Status</th>
                       <th className="py-3 px-3">Overall Score</th>
-                      <th className="py-3 px-3">MCQ / Coding</th>
+                      <th className="py-3 px-3">Evaluation</th>
                       <th className="py-3 px-3">Outcome</th>
                       <th className="py-3 px-3">Started At</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-800/60">
-                    {attempts.map((att: any) => {
-                      const attId = att.attempt_id ?? att.id;
+                    {attempts.map((att) => {
+                      const attId = att.attempt_id;
                       const score = att.score !== undefined && att.score !== null ? Math.round(att.score) : null;
                       const isPassed =
                         score !== null && score >= (assessment.passing_score || 60);
@@ -294,7 +388,7 @@ export const AssessmentDetailPage: React.FC = () => {
                           </td>
                           <td className="py-3 px-3 capitalize">
                             <Badge variant={att.status === 'evaluated' ? 'primary' : 'neutral'}>
-                              {att.status.replace('_', ' ')}
+                              {att.status.replace(/_/g, ' ')}
                             </Badge>
                           </td>
                           <td className="py-3 px-3">
@@ -303,10 +397,8 @@ export const AssessmentDetailPage: React.FC = () => {
                             </span>
                           </td>
                           <td className="py-3 px-3 text-slate-400">
-                            MCQ: {att.mcq_score !== undefined ? `${Math.round(att.mcq_score)}%` : '—'} •{' '}
-                            Coding:{' '}
-                            {att.coding_score !== undefined
-                              ? `${Math.round(att.coding_score)}%`
+                            {att.status === 'partially_evaluated'
+                              ? 'Partially evaluated (coding not scored)'
                               : '—'}
                           </td>
                           <td className="py-3 px-3">

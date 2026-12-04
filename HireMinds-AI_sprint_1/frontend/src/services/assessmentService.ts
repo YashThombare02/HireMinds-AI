@@ -1,109 +1,119 @@
 import { api } from './api';
-import { Assessment, AssessmentAttempt } from '../types';
+import type {
+  AssessmentAdmin,
+  AssessmentAttemptsResult,
+  AssessmentGenerateParams,
+  AssessmentListResult,
+  AttemptAnswerInput,
+  AttemptProgress,
+  AttemptResult,
+  AttemptStart,
+  AttemptSummary,
+  CandidateAssessmentItem,
+} from '../types/assessment';
+
+// The server stores coding answers in `answer_text`; the UI calls it `code`.
+const toWire = (answers: AttemptAnswerInput[]) => ({
+  answers: answers.map((a) => ({
+    question_id: a.question_id,
+    selected_option: a.selected_option,
+    answer_text: a.code,
+  })),
+});
 
 export const assessmentService = {
   // Recruiter: generate assessment
-  async generateAssessment(params: {
-    job_id: number;
-    resume_id?: number;
-    mcq_count: number;
-    coding_count: number;
-    title?: string;
-    duration_minutes: number;
-    passing_score: number;
-    difficulty?: string;
-    additional_instructions?: string;
-  }): Promise<Assessment> {
-    const res = await api.post<Assessment>('/assessments/generate', params);
+  async generateAssessment(params: AssessmentGenerateParams): Promise<AssessmentAdmin> {
+    const res = await api.post<AssessmentAdmin>('/assessments/generate', params);
     return res.data;
   },
 
   // Recruiter: list assessments
-  async getMyAssessments(): Promise<{ items: Assessment[]; total: number }> {
-    const res = await api.get<any>('/assessments');
-    if (res.data && Array.isArray(res.data.items)) {
-      return res.data;
-    }
+  async getMyAssessments(): Promise<AssessmentListResult> {
+    const res = await api.get<AssessmentListResult | AssessmentAdmin[]>('/assessments');
     if (Array.isArray(res.data)) {
       return { items: res.data, total: res.data.length };
+    }
+    if (res.data && Array.isArray(res.data.items)) {
+      return res.data;
     }
     return { items: [], total: 0 };
   },
 
   // Recruiter: get full assessment with answers
-  async getAssessment(assessmentId: number): Promise<Assessment> {
-    const res = await api.get<Assessment>(`/assessments/${assessmentId}`);
+  async getAssessment(assessmentId: number): Promise<AssessmentAdmin> {
+    const res = await api.get<AssessmentAdmin>(`/assessments/${assessmentId}`);
+    return res.data;
+  },
+
+  // Recruiter: publish so shortlisted candidates are invited
+  async publishAssessment(assessmentId: number, inviteDeadlineHours?: number): Promise<AssessmentAdmin> {
+    const res = await api.post<AssessmentAdmin>(
+      `/assessments/${assessmentId}/publish`,
+      inviteDeadlineHours ? { invite_deadline_hours: inviteDeadlineHours } : {}
+    );
+    return res.data;
+  },
+
+  async unpublishAssessment(assessmentId: number): Promise<AssessmentAdmin> {
+    const res = await api.post<AssessmentAdmin>(`/assessments/${assessmentId}/unpublish`);
     return res.data;
   },
 
   // Recruiter: get assessment candidate attempts
-  async getAssessmentAttempts(assessmentId: number): Promise<{
-    assessment_id: number;
-    total: number;
-    items: AssessmentAttempt[];
-  }> {
-    const res = await api.get<any>(`/assessments/${assessmentId}/attempts`);
+  async getAssessmentAttempts(assessmentId: number): Promise<AssessmentAttemptsResult> {
+    const res = await api.get<Partial<AssessmentAttemptsResult> & { attempts?: AttemptSummary[] }>(
+      `/assessments/${assessmentId}/attempts`
+    );
+    const items = res.data?.items ?? res.data?.attempts ?? [];
     return {
       assessment_id: res.data?.assessment_id ?? assessmentId,
-      total: res.data?.total ?? res.data?.total_attempts ?? (res.data?.items?.length || 0),
-      items: res.data?.items ?? res.data?.attempts ?? (Array.isArray(res.data) ? res.data : []),
+      total: res.data?.total ?? items.length,
+      items,
     };
   },
 
-  // Candidate: start or resume attempt
-  async startAttempt(assessmentId: number): Promise<{
-    attempt_id: number;
-    assessment_id: number;
-    title: string;
-    duration_minutes: number;
-    passing_score?: number;
-    status: string;
-    started_at: string;
-    questions: any[];
-    instructions?: string;
-    assessment?: Assessment;
-  }> {
-    const res = await api.post(`/assessments/${assessmentId}/start`);
+  // Candidate: start or resume attempt (the server returns the same attempt and the live clock)
+  async startAttempt(assessmentId: number): Promise<AttemptStart> {
+    const res = await api.post<AttemptStart>(`/assessments/${assessmentId}/start`);
+    return res.data;
+  },
+
+  // Candidate: autosave without grading
+  async saveProgress(attemptId: number, answers: AttemptAnswerInput[]): Promise<AttemptProgress> {
+    const res = await api.put<AttemptProgress>(`/assessments/attempts/${attemptId}/answers`, toWire(answers));
     return res.data;
   },
 
   // Candidate: submit answers
-  async submitAttempt(
-    attemptId: number,
-    answers: Array<{
-      question_id: number;
-      selected_option?: string;
-      code?: string;
-    }>
-  ): Promise<AssessmentAttempt> {
-    const res = await api.post<AssessmentAttempt>(`/assessments/attempts/${attemptId}/submit`, {
-      answers,
-    });
+  async submitAttempt(attemptId: number, answers: AttemptAnswerInput[]): Promise<AttemptResult> {
+    const res = await api.post<AttemptResult>(`/assessments/attempts/${attemptId}/submit`, toWire(answers));
     return res.data;
   },
 
   // Candidate & Recruiter: view attempt result
-  async getAttemptResult(attemptId: number): Promise<AssessmentAttempt> {
-    const res = await api.get<AssessmentAttempt>(`/assessments/attempts/${attemptId}/result`);
+  async getAttemptResult(attemptId: number): Promise<AttemptResult> {
+    const res = await api.get<AttemptResult>(`/assessments/attempts/${attemptId}/result`);
     return res.data;
   },
 
-  // Candidate: list all available assessments for jobs
-  async getCandidateAssessments(): Promise<any[]> {
-    const res = await api.get<any[]>('/assessments/candidate/my-assessments');
+  // Candidate: invitations, in-progress and finished assessments
+  async getCandidateAssessments(): Promise<CandidateAssessmentItem[]> {
+    const res = await api.get<CandidateAssessmentItem[]>('/assessments/candidate/my-assessments');
     return Array.isArray(res.data) ? res.data : [];
   },
 
-  // Candidate/Recruiter: get active assessment for a specific job
+  // Candidate/Recruiter: get active assessment for a specific job.
+  // The shape is built ad hoc server-side (assessment summary plus optional attempt).
   async getAssessmentForJob(jobId: number): Promise<any> {
     const res = await api.get<any>(`/assessments/job/${jobId}`);
     return res.data;
   },
 
-  // Candidate: get attempt and results for an assessment
-  async getMyAttemptForAssessment(assessmentId: number): Promise<AssessmentAttempt | null> {
+  // Candidate: the finished attempt's result for an assessment, or null if there is none
+  async getMyAttemptForAssessment(assessmentId: number): Promise<AttemptResult | null> {
     try {
-      const res = await api.get<AssessmentAttempt>(`/assessments/${assessmentId}/my-attempt`);
+      const res = await api.get<AttemptResult>(`/assessments/${assessmentId}/my-attempt`);
       return res.data;
     } catch {
       return null;

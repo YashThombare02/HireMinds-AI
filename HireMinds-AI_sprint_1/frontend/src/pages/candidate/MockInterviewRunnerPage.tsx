@@ -434,6 +434,7 @@ export const MockInterviewRunnerPage: React.FC = () => {
             <h1 className="text-base font-bold text-white flex items-center gap-2">
               <Sparkles className="w-5 h-5 text-indigo-400" />
               {session.title || 'Interactive AI Mock Interview'}
+              <Badge variant="cyan" size="sm">Practice</Badge>
             </h1>
             <div className="flex items-center gap-3 text-xs text-slate-400 mt-1">
               <span>
