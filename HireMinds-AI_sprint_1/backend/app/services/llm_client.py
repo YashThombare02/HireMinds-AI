@@ -107,7 +107,12 @@ def get_llm_client(
 
         return DeepSeekClient(**kwargs)
 
+    if selected == "groq":
+        from app.services.groq_client import GroqClient
+
+        return GroqClient(**kwargs)
+
     raise LLMConfigurationError(
         f"Unsupported LLM_PROVIDER='{selected}'. "
-        "Supported providers are 'gemini' and 'deepseek'."
+        "Supported providers are 'gemini', 'deepseek' and 'groq'."
     )
