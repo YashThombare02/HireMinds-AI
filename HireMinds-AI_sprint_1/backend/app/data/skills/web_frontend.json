@@ -1,0 +1,584 @@
+[
+  {
+    "name": "React",
+    "category": "Web Frontend",
+    "aliases": [
+      "react",
+      "react.js",
+      "reactjs",
+      "react js",
+      "react hooks",
+      "react 18"
+    ],
+    "related": [
+      "Redux",
+      "Next.js"
+    ]
+  },
+  {
+    "name": "Next.js",
+    "category": "Web Frontend",
+    "aliases": [
+      "next.js",
+      "nextjs",
+      "next",
+      "next js",
+      "next.js 13",
+      "app router"
+    ],
+    "ambiguous_aliases": [
+      "next"
+    ]
+  },
+  {
+    "name": "Vue.js",
+    "category": "Web Frontend",
+    "aliases": [
+      "vue",
+      "vue.js",
+      "vuejs",
+      "vue 3",
+      "vue js",
+      "vue 2"
+    ],
+    "ambiguous_aliases": [
+      "vue"
+    ]
+  },
+  {
+    "name": "Angular",
+    "category": "Web Frontend",
+    "aliases": [
+      "angular",
+      "angular.js",
+      "angularjs",
+      "angular 2+",
+      "angular 14",
+      "angular cli"
+    ]
+  },
+  {
+    "name": "Tailwind CSS",
+    "category": "Web Frontend",
+    "aliases": [
+      "tailwind",
+      "tailwindcss",
+      "tailwind css"
+    ]
+  },
+  {
+    "name": "Bootstrap",
+    "category": "Web Frontend",
+    "aliases": [
+      "bootstrap",
+      "bootstrap5",
+      "bootstrap 5",
+      "bootstrap 4",
+      "twitter bootstrap"
+    ]
+  },
+  {
+    "name": "Redux",
+    "category": "Web Frontend",
+    "aliases": [
+      "redux",
+      "redux toolkit",
+      "redux-saga",
+      "redux thunk",
+      "rtk"
+    ]
+  },
+  {
+    "name": "HTML",
+    "category": "Web Frontend",
+    "aliases": [
+      "html",
+      "html5",
+      "semantic html",
+      "html/css"
+    ]
+  },
+  {
+    "name": "CSS",
+    "category": "Web Frontend",
+    "aliases": [
+      "css",
+      "css3",
+      "css grid",
+      "flexbox",
+      "css animations"
+    ]
+  },
+  {
+    "name": "Svelte",
+    "category": "Web Frontend",
+    "aliases": [
+      "svelte",
+      "sveltejs"
+    ]
+  },
+  {
+    "name": "SvelteKit",
+    "category": "Web Frontend",
+    "aliases": [
+      "sveltekit",
+      "svelte kit"
+    ]
+  },
+  {
+    "name": "Nuxt.js",
+    "category": "Web Frontend",
+    "aliases": [
+      "nuxt",
+      "nuxt.js",
+      "nuxtjs",
+      "nuxt 3"
+    ]
+  },
+  {
+    "name": "Remix",
+    "category": "Web Frontend",
+    "aliases": [
+      "remix",
+      "remix run",
+      "react router"
+    ],
+    "ambiguous_aliases": [
+      "remix"
+    ]
+  },
+  {
+    "name": "Gatsby",
+    "category": "Web Frontend",
+    "aliases": [
+      "gatsby",
+      "gatsby.js",
+      "gatsbyjs"
+    ]
+  },
+  {
+    "name": "Astro",
+    "category": "Web Frontend",
+    "aliases": [
+      "astro",
+      "astro.js",
+      "astro framework"
+    ],
+    "ambiguous_aliases": [
+      "astro"
+    ]
+  },
+  {
+    "name": "jQuery",
+    "category": "Web Frontend",
+    "aliases": [
+      "jquery",
+      "jquery ui"
+    ]
+  },
+  {
+    "name": "Sass",
+    "category": "Web Frontend",
+    "aliases": [
+      "sass",
+      "scss",
+      "sass/scss"
+    ]
+  },
+  {
+    "name": "Less",
+    "category": "Web Frontend",
+    "aliases": [
+      "less",
+      "less css",
+      "lesscss"
+    ],
+    "ambiguous_aliases": [
+      "less"
+    ]
+  },
+  {
+    "name": "Material UI",
+    "category": "Web Frontend",
+    "aliases": [
+      "material ui",
+      "mui",
+      "material-ui",
+      "material design",
+      "angular material"
+    ]
+  },
+  {
+    "name": "Ant Design",
+    "category": "Web Frontend",
+    "aliases": [
+      "ant design",
+      "antd"
+    ]
+  },
+  {
+    "name": "Chakra UI",
+    "category": "Web Frontend",
+    "aliases": [
+      "chakra ui",
+      "chakra"
+    ]
+  },
+  {
+    "name": "shadcn/ui",
+    "category": "Web Frontend",
+    "aliases": [
+      "shadcn",
+      "shadcn/ui",
+      "shadcn ui",
+      "radix ui"
+    ]
+  },
+  {
+    "name": "Styled Components",
+    "category": "Web Frontend",
+    "aliases": [
+      "styled components",
+      "styled-components",
+      "emotion",
+      "css-in-js",
+      "css in js"
+    ],
+    "ambiguous_aliases": [
+      "emotion"
+    ]
+  },
+  {
+    "name": "Webpack",
+    "category": "Web Frontend",
+    "aliases": [
+      "webpack",
+      "webpack 5"
+    ]
+  },
+  {
+    "name": "Vite",
+    "category": "Web Frontend",
+    "aliases": [
+      "vite",
+      "vitejs",
+      "vite.js"
+    ]
+  },
+  {
+    "name": "Rollup",
+    "category": "Web Frontend",
+    "aliases": [
+      "rollup",
+      "rollup.js",
+      "esbuild",
+      "parcel"
+    ],
+    "ambiguous_aliases": [
+      "rollup"
+    ]
+  },
+  {
+    "name": "Babel",
+    "category": "Web Frontend",
+    "aliases": [
+      "babel",
+      "babeljs",
+      "babel.js",
+      "transpilation"
+    ],
+    "ambiguous_aliases": [
+      "babel"
+    ]
+  },
+  {
+    "name": "ESLint",
+    "category": "Web Frontend",
+    "aliases": [
+      "eslint",
+      "tslint",
+      "stylelint"
+    ]
+  },
+  {
+    "name": "Prettier",
+    "category": "Web Frontend",
+    "aliases": [
+      "prettier",
+      "prettier.js"
+    ],
+    "ambiguous_aliases": [
+      "prettier"
+    ]
+  },
+  {
+    "name": "Storybook",
+    "category": "Web Frontend",
+    "aliases": [
+      "storybook",
+      "storybook.js",
+      "component library",
+      "design system"
+    ]
+  },
+  {
+    "name": "React Query",
+    "category": "Web Frontend",
+    "aliases": [
+      "react query",
+      "tanstack query",
+      "react-query",
+      "swr"
+    ],
+    "ambiguous_aliases": [
+      "swr"
+    ]
+  },
+  {
+    "name": "Zustand",
+    "category": "Web Frontend",
+    "aliases": [
+      "zustand",
+      "recoil",
+      "jotai"
+    ]
+  },
+  {
+    "name": "MobX",
+    "category": "Web Frontend",
+    "aliases": [
+      "mobx",
+      "mobx-state-tree"
+    ]
+  },
+  {
+    "name": "RxJS",
+    "category": "Web Frontend",
+    "aliases": [
+      "rxjs",
+      "reactive extensions",
+      "observables"
+    ]
+  },
+  {
+    "name": "NgRx",
+    "category": "Web Frontend",
+    "aliases": [
+      "ngrx",
+      "ngxs",
+      "ng-rx"
+    ]
+  },
+  {
+    "name": "Pinia",
+    "category": "Web Frontend",
+    "aliases": [
+      "pinia",
+      "vuex"
+    ]
+  },
+  {
+    "name": "Framer Motion",
+    "category": "Web Frontend",
+    "aliases": [
+      "framer motion",
+      "gsap",
+      "web animations",
+      "lottie"
+    ]
+  },
+  {
+    "name": "Three.js",
+    "category": "Web Frontend",
+    "aliases": [
+      "three.js",
+      "threejs",
+      "three js",
+      "webgl",
+      "react three fiber"
+    ]
+  },
+  {
+    "name": "D3.js",
+    "category": "Web Frontend",
+    "aliases": [
+      "d3",
+      "d3.js",
+      "d3js"
+    ]
+  },
+  {
+    "name": "Chart.js",
+    "category": "Web Frontend",
+    "aliases": [
+      "chart.js",
+      "chartjs",
+      "recharts",
+      "highcharts",
+      "apache echarts",
+      "echarts"
+    ]
+  },
+  {
+    "name": "Progressive Web Apps",
+    "category": "Web Frontend",
+    "aliases": [
+      "progressive web apps",
+      "pwa",
+      "pwas",
+      "service workers",
+      "service worker"
+    ]
+  },
+  {
+    "name": "Responsive Design",
+    "category": "Web Frontend",
+    "aliases": [
+      "responsive design",
+      "responsive web design",
+      "mobile-first design",
+      "media queries",
+      "cross-browser compatibility"
+    ]
+  },
+  {
+    "name": "Web Accessibility",
+    "category": "Web Frontend",
+    "aliases": [
+      "web accessibility",
+      "wcag",
+      "a11y",
+      "aria",
+      "ada compliance",
+      "accessibility"
+    ]
+  },
+  {
+    "name": "Alpine.js",
+    "category": "Web Frontend",
+    "aliases": [
+      "alpine.js",
+      "alpinejs",
+      "alpine js"
+    ]
+  },
+  {
+    "name": "HTMX",
+    "category": "Web Frontend",
+    "aliases": [
+      "htmx",
+      "hyperscript"
+    ]
+  },
+  {
+    "name": "Ember.js",
+    "category": "Web Frontend",
+    "aliases": [
+      "ember",
+      "ember.js",
+      "emberjs",
+      "backbone.js",
+      "backbone"
+    ],
+    "ambiguous_aliases": [
+      "ember"
+    ]
+  },
+  {
+    "name": "Preact",
+    "category": "Web Frontend",
+    "aliases": [
+      "preact",
+      "solid.js",
+      "solidjs",
+      "qwik"
+    ]
+  },
+  {
+    "name": "Web Components",
+    "category": "Web Frontend",
+    "aliases": [
+      "web components",
+      "custom elements",
+      "shadow dom",
+      "lit element",
+      "lit-html"
+    ]
+  },
+  {
+    "name": "Server-Side Rendering",
+    "category": "Web Frontend",
+    "aliases": [
+      "server-side rendering",
+      "ssr",
+      "server side rendering",
+      "static site generation",
+      "ssg",
+      "isr"
+    ]
+  },
+  {
+    "name": "Single Page Applications",
+    "category": "Web Frontend",
+    "aliases": [
+      "single page applications",
+      "single page application",
+      "spa",
+      "spas",
+      "client-side routing"
+    ],
+    "ambiguous_aliases": [
+      "spa"
+    ]
+  },
+  {
+    "name": "Web Performance Optimization",
+    "category": "Web Frontend",
+    "aliases": [
+      "web performance",
+      "core web vitals",
+      "lighthouse",
+      "lazy loading",
+      "code splitting",
+      "page speed optimization"
+    ]
+  },
+  {
+    "name": "DOM Manipulation",
+    "category": "Web Frontend",
+    "aliases": [
+      "dom manipulation",
+      "dom",
+      "browser apis",
+      "javascript dom",
+      "ajax"
+    ],
+    "ambiguous_aliases": [
+      "dom"
+    ]
+  },
+  {
+    "name": "Browser Extensions",
+    "category": "Web Frontend",
+    "aliases": [
+      "browser extensions",
+      "chrome extensions",
+      "web extensions",
+      "manifest v3"
+    ]
+  },
+  {
+    "name": "Electron",
+    "category": "Web Frontend",
+    "aliases": [
+      "electron",
+      "electron.js",
+      "electronjs",
+      "tauri",
+      "desktop apps"
+    ],
+    "ambiguous_aliases": [
+      "electron"
+    ]
+  }
+]

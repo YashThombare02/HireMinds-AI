@@ -1,0 +1,1314 @@
+[
+  {
+    "name": "Machine Learning",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "machine learning",
+      "ml",
+      "ml models",
+      "applied machine learning",
+      "ml algorithms",
+      "statistical learning"
+    ],
+    "ambiguous_aliases": [
+      "ml"
+    ]
+  },
+  {
+    "name": "Deep Learning",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "deep learning",
+      "dl",
+      "neural networks",
+      "neural network",
+      "deep neural networks",
+      "dnn",
+      "ann"
+    ],
+    "ambiguous_aliases": [
+      "dl",
+      "ann"
+    ]
+  },
+  {
+    "name": "Natural Language Processing (NLP)",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "nlp",
+      "natural language processing",
+      "text mining",
+      "computational linguistics",
+      "nlu",
+      "natural language understanding"
+    ]
+  },
+  {
+    "name": "Computer Vision",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "computer vision",
+      "cv",
+      "opencv",
+      "image processing",
+      "cv2",
+      "image analysis",
+      "machine vision"
+    ],
+    "ambiguous_aliases": [
+      "cv"
+    ]
+  },
+  {
+    "name": "Large Language Models (LLMs)",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "llm",
+      "llms",
+      "large language models",
+      "prompt engineering",
+      "large language model",
+      "foundation models",
+      "chatgpt",
+      "gpt",
+      "gpt-4",
+      "claude api",
+      "gemini api",
+      "llama",
+      "mistral"
+    ],
+    "ambiguous_aliases": [
+      "llama",
+      "mistral"
+    ]
+  },
+  {
+    "name": "PyTorch",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "pytorch",
+      "torch",
+      "pytorch lightning",
+      "torchvision",
+      "torchaudio"
+    ],
+    "ambiguous_aliases": [
+      "torch"
+    ]
+  },
+  {
+    "name": "TensorFlow",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "tensorflow",
+      "tf",
+      "tensorflow lite",
+      "tflite",
+      "tensorflow.js",
+      "tf serving",
+      "tensorboard"
+    ],
+    "ambiguous_aliases": [
+      "tf"
+    ]
+  },
+  {
+    "name": "Scikit-Learn",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "scikit-learn",
+      "sklearn",
+      "scikit learn",
+      "scikit"
+    ]
+  },
+  {
+    "name": "spaCy",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "spacy",
+      "spacy nlp"
+    ]
+  },
+  {
+    "name": "Pandas",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "pandas",
+      "pandas dataframes",
+      "dataframes",
+      "dataframe"
+    ]
+  },
+  {
+    "name": "NumPy",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "numpy",
+      "numerical python",
+      "ndarray"
+    ]
+  },
+  {
+    "name": "Keras",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "keras",
+      "tf.keras",
+      "jax",
+      "flax"
+    ]
+  },
+  {
+    "name": "XGBoost",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "xgboost",
+      "lightgbm",
+      "catboost",
+      "gradient boosting",
+      "gradient boosted trees",
+      "gbm",
+      "adaboost"
+    ],
+    "ambiguous_aliases": [
+      "gbm"
+    ]
+  },
+  {
+    "name": "SciPy",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "scipy",
+      "statsmodels",
+      "sympy"
+    ]
+  },
+  {
+    "name": "Matplotlib",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "matplotlib",
+      "seaborn",
+      "plotly",
+      "bokeh",
+      "altair",
+      "pyplot",
+      "streamlit",
+      "dash plotly"
+    ]
+  },
+  {
+    "name": "Hugging Face Transformers",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "hugging face transformers",
+      "hugging face",
+      "huggingface",
+      "hf transformers",
+      "transformers library",
+      "huggingface hub",
+      "peft"
+    ]
+  },
+  {
+    "name": "LangChain",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "langchain",
+      "lang chain",
+      "langgraph",
+      "langsmith",
+      "langserve",
+      "llamaindex",
+      "llama index",
+      "haystack",
+      "semantic kernel",
+      "dspy"
+    ]
+  },
+  {
+    "name": "OpenAI API",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "openai api",
+      "openai",
+      "openai sdk",
+      "azure openai",
+      "chat completions",
+      "function calling",
+      "assistants api",
+      "anthropic api",
+      "vertex ai gemini"
+    ]
+  },
+  {
+    "name": "Retrieval-Augmented Generation (RAG)",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "rag",
+      "retrieval-augmented generation",
+      "retrieval augmented generation",
+      "rag pipelines",
+      "rag systems",
+      "hybrid search",
+      "reranking",
+      "chunking strategies"
+    ],
+    "ambiguous_aliases": [
+      "rag"
+    ]
+  },
+  {
+    "name": "Fine-Tuning",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "fine-tuning",
+      "fine tuning",
+      "finetuning",
+      "lora",
+      "qlora",
+      "instruction tuning",
+      "rlhf",
+      "model fine-tuning",
+      "parameter-efficient fine-tuning",
+      "supervised fine-tuning",
+      "sft"
+    ],
+    "ambiguous_aliases": [
+      "lora"
+    ]
+  },
+  {
+    "name": "Generative AI",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "generative ai",
+      "gen ai",
+      "genai",
+      "generative models",
+      "text generation",
+      "stable diffusion",
+      "midjourney",
+      "image generation",
+      "text-to-image"
+    ]
+  },
+  {
+    "name": "AI Agents",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "ai agents",
+      "agentic ai",
+      "agentic workflows",
+      "autonomous agents",
+      "multi-agent systems",
+      "tool use",
+      "mcp",
+      "model context protocol",
+      "crewai",
+      "autogen"
+    ],
+    "ambiguous_aliases": [
+      "mcp"
+    ]
+  },
+  {
+    "name": "Reinforcement Learning",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "reinforcement learning",
+      "rl",
+      "q-learning",
+      "deep reinforcement learning",
+      "policy gradient",
+      "openai gym",
+      "gymnasium",
+      "ppo",
+      "dqn"
+    ],
+    "ambiguous_aliases": [
+      "rl"
+    ]
+  },
+  {
+    "name": "Supervised Learning",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "supervised learning",
+      "classification",
+      "classification models",
+      "predictive modeling",
+      "predictive models",
+      "logistic regression",
+      "random forest",
+      "random forests",
+      "decision trees",
+      "svm",
+      "support vector machines",
+      "naive bayes",
+      "knn",
+      "k-nearest neighbors"
+    ]
+  },
+  {
+    "name": "Regression Analysis",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "regression analysis",
+      "linear regression",
+      "regression models",
+      "regression",
+      "multiple regression",
+      "ridge regression",
+      "lasso regression",
+      "ols"
+    ],
+    "ambiguous_aliases": [
+      "ols"
+    ]
+  },
+  {
+    "name": "Unsupervised Learning",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "unsupervised learning",
+      "clustering",
+      "k-means",
+      "kmeans",
+      "hierarchical clustering",
+      "dbscan",
+      "dimensionality reduction",
+      "pca",
+      "principal component analysis",
+      "t-sne",
+      "umap",
+      "gaussian mixture models",
+      "self-supervised learning"
+    ]
+  },
+  {
+    "name": "Time Series Forecasting",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "time series forecasting",
+      "time series analysis",
+      "time series",
+      "forecasting",
+      "arima",
+      "sarima",
+      "prophet",
+      "demand forecasting",
+      "sales forecasting",
+      "forecasting models",
+      "exponential smoothing"
+    ],
+    "ambiguous_aliases": [
+      "prophet"
+    ]
+  },
+  {
+    "name": "Recommender Systems",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "recommender systems",
+      "recommendation systems",
+      "recommendation engine",
+      "recommendation engines",
+      "collaborative filtering",
+      "content-based filtering",
+      "matrix factorization",
+      "personalization models"
+    ]
+  },
+  {
+    "name": "Anomaly Detection",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "anomaly detection",
+      "outlier detection",
+      "fraud detection",
+      "isolation forest",
+      "novelty detection",
+      "change point detection"
+    ]
+  },
+  {
+    "name": "Feature Engineering",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "feature engineering",
+      "feature selection",
+      "feature extraction",
+      "feature scaling",
+      "feature store",
+      "feast",
+      "one-hot encoding",
+      "target encoding"
+    ]
+  },
+  {
+    "name": "MLOps",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "mlops",
+      "ml ops",
+      "model deployment",
+      "model serving",
+      "ml pipelines",
+      "machine learning operations",
+      "ml deployment",
+      "model monitoring",
+      "model registry",
+      "bentoml",
+      "seldon",
+      "kserve",
+      "triton inference server",
+      "torchserve"
+    ]
+  },
+  {
+    "name": "MLflow",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "mlflow",
+      "kubeflow",
+      "weights & biases",
+      "weights and biases",
+      "wandb",
+      "w&b",
+      "dvc",
+      "data version control",
+      "neptune.ai",
+      "comet ml",
+      "clearml",
+      "metaflow",
+      "experiment tracking"
+    ]
+  },
+  {
+    "name": "Apache Spark",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "apache spark",
+      "spark",
+      "spark sql",
+      "spark streaming",
+      "spark mllib",
+      "structured streaming"
+    ],
+    "ambiguous_aliases": [
+      "spark"
+    ]
+  },
+  {
+    "name": "PySpark",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "pyspark",
+      "py spark",
+      "spark dataframes",
+      "sparkr",
+      "scala spark"
+    ]
+  },
+  {
+    "name": "Hadoop",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "hadoop",
+      "apache hadoop",
+      "hdfs",
+      "mapreduce",
+      "map reduce",
+      "yarn",
+      "hive",
+      "apache hive",
+      "pig",
+      "apache pig",
+      "sqoop",
+      "oozie",
+      "impala",
+      "cloudera"
+    ],
+    "ambiguous_aliases": [
+      "yarn",
+      "hive",
+      "pig"
+    ]
+  },
+  {
+    "name": "Apache Flink",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "apache flink",
+      "flink",
+      "apache beam",
+      "beam",
+      "apache storm",
+      "storm",
+      "samza",
+      "stream processing",
+      "real-time data processing",
+      "ksql",
+      "ksqldb"
+    ],
+    "ambiguous_aliases": [
+      "beam",
+      "storm"
+    ]
+  },
+  {
+    "name": "Dask",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "dask",
+      "ray",
+      "ray serve",
+      "modin",
+      "vaex",
+      "rapids",
+      "cudf",
+      "distributed computing"
+    ],
+    "ambiguous_aliases": [
+      "ray",
+      "dask"
+    ]
+  },
+  {
+    "name": "Polars",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "polars",
+      "duckdb",
+      "pyarrow",
+      "apache arrow",
+      "parquet",
+      "apache parquet",
+      "avro",
+      "orc"
+    ],
+    "ambiguous_aliases": [
+      "orc"
+    ]
+  },
+  {
+    "name": "Jupyter Notebook",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "jupyter notebook",
+      "jupyter",
+      "jupyterlab",
+      "jupyter notebooks",
+      "ipython",
+      "google colab",
+      "colab",
+      "kaggle",
+      "kaggle notebooks",
+      "databricks notebooks",
+      "deepnote"
+    ]
+  },
+  {
+    "name": "NLTK",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "nltk",
+      "gensim",
+      "textblob",
+      "stanford nlp",
+      "corenlp",
+      "flair",
+      "stanza",
+      "fasttext",
+      "word2vec",
+      "glove"
+    ]
+  },
+  {
+    "name": "BERT",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "bert",
+      "roberta",
+      "distilbert",
+      "albert",
+      "xlnet",
+      "deberta",
+      "electra",
+      "t5",
+      "bart",
+      "sentence-bert",
+      "sbert",
+      "sentence transformers"
+    ],
+    "ambiguous_aliases": [
+      "bert",
+      "albert",
+      "bart"
+    ]
+  },
+  {
+    "name": "Transformer Models",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "transformer models",
+      "transformer architecture",
+      "transformers",
+      "attention mechanism",
+      "self-attention",
+      "attention is all you need",
+      "encoder-decoder",
+      "seq2seq",
+      "vision transformers",
+      "vit"
+    ],
+    "ambiguous_aliases": [
+      "transformers",
+      "vit"
+    ]
+  },
+  {
+    "name": "Convolutional Neural Networks",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "convolutional neural networks",
+      "cnn",
+      "cnns",
+      "convnets",
+      "resnet",
+      "vgg",
+      "efficientnet",
+      "mobilenet",
+      "inception",
+      "transfer learning",
+      "imagenet"
+    ],
+    "ambiguous_aliases": [
+      "cnn"
+    ]
+  },
+  {
+    "name": "Recurrent Neural Networks",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "recurrent neural networks",
+      "rnn",
+      "rnns",
+      "lstm",
+      "gru",
+      "bilstm",
+      "sequence models",
+      "sequence modeling",
+      "temporal convolutional networks"
+    ]
+  },
+  {
+    "name": "Generative Adversarial Networks",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "generative adversarial networks",
+      "gan",
+      "gans",
+      "cyclegan",
+      "stylegan",
+      "variational autoencoders",
+      "vae",
+      "autoencoders",
+      "autoencoder"
+    ],
+    "ambiguous_aliases": [
+      "gan"
+    ]
+  },
+  {
+    "name": "Diffusion Models",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "diffusion models",
+      "ddpm",
+      "latent diffusion",
+      "controlnet",
+      "comfyui",
+      "dreambooth",
+      "dall-e",
+      "dalle"
+    ]
+  },
+  {
+    "name": "Speech Recognition",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "speech recognition",
+      "automatic speech recognition",
+      "asr",
+      "speech-to-text",
+      "text-to-speech",
+      "tts",
+      "whisper",
+      "kaldi",
+      "speech processing",
+      "voice assistants",
+      "alexa skills",
+      "dialogflow"
+    ],
+    "ambiguous_aliases": [
+      "whisper",
+      "asr",
+      "tts"
+    ]
+  },
+  {
+    "name": "Optical Character Recognition",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "optical character recognition",
+      "ocr",
+      "tesseract",
+      "easyocr",
+      "document ai",
+      "document understanding",
+      "layoutlm",
+      "textract",
+      "aws textract",
+      "document parsing",
+      "pdf parsing",
+      "pdf extraction"
+    ]
+  },
+  {
+    "name": "Object Detection",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "object detection",
+      "yolo",
+      "yolov5",
+      "yolov8",
+      "faster r-cnn",
+      "ssd",
+      "detectron2",
+      "mmdetection",
+      "object tracking",
+      "face recognition",
+      "face detection",
+      "pose estimation",
+      "mediapipe"
+    ],
+    "ambiguous_aliases": [
+      "ssd"
+    ]
+  },
+  {
+    "name": "Image Segmentation",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "image segmentation",
+      "semantic segmentation",
+      "instance segmentation",
+      "u-net",
+      "unet",
+      "mask r-cnn",
+      "segment anything",
+      "sam model",
+      "image classification",
+      "image recognition"
+    ]
+  },
+  {
+    "name": "Named Entity Recognition",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "named entity recognition",
+      "ner",
+      "entity extraction",
+      "information extraction",
+      "relation extraction",
+      "keyphrase extraction",
+      "pos tagging",
+      "part-of-speech tagging",
+      "dependency parsing",
+      "text parsing",
+      "resume parsing"
+    ],
+    "ambiguous_aliases": [
+      "ner"
+    ]
+  },
+  {
+    "name": "Sentiment Analysis",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "sentiment analysis",
+      "opinion mining",
+      "emotion detection",
+      "social media analytics",
+      "text analytics",
+      "text analysis"
+    ]
+  },
+  {
+    "name": "Text Classification",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "text classification",
+      "document classification",
+      "intent classification",
+      "intent detection",
+      "spam detection",
+      "tf-idf",
+      "tfidf",
+      "bag of words",
+      "bow",
+      "n-grams",
+      "text preprocessing",
+      "tokenization",
+      "stemming",
+      "lemmatization"
+    ],
+    "ambiguous_aliases": [
+      "bow"
+    ]
+  },
+  {
+    "name": "Topic Modeling",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "topic modeling",
+      "lda",
+      "latent dirichlet allocation",
+      "bertopic",
+      "nmf",
+      "latent semantic analysis",
+      "lsa",
+      "text clustering"
+    ],
+    "ambiguous_aliases": [
+      "lda",
+      "lsa"
+    ]
+  },
+  {
+    "name": "Word Embeddings",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "word embeddings",
+      "embeddings",
+      "text embeddings",
+      "vector embeddings",
+      "embedding models",
+      "doc2vec",
+      "sentence embeddings",
+      "openai embeddings",
+      "contrastive learning"
+    ]
+  },
+  {
+    "name": "Semantic Search",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "semantic search",
+      "neural search",
+      "information retrieval",
+      "dense retrieval",
+      "bm25",
+      "learning to rank",
+      "search ranking",
+      "search relevance",
+      "query understanding",
+      "question answering",
+      "chatbots",
+      "conversational ai",
+      "rasa",
+      "chatbot development"
+    ]
+  },
+  {
+    "name": "Knowledge Graphs",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "knowledge graphs",
+      "knowledge graph",
+      "ontologies",
+      "ontology",
+      "semantic web",
+      "owl",
+      "linked data",
+      "graph neural networks",
+      "gnn",
+      "graph embeddings",
+      "networkx",
+      "pytorch geometric",
+      "graph analytics"
+    ],
+    "ambiguous_aliases": [
+      "owl"
+    ]
+  },
+  {
+    "name": "ONNX",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "onnx",
+      "onnx runtime",
+      "tensorrt",
+      "openvino",
+      "coreml",
+      "core ml",
+      "model quantization",
+      "quantization",
+      "model pruning",
+      "knowledge distillation",
+      "model compression",
+      "edge ai",
+      "tinyml",
+      "model optimization"
+    ]
+  },
+  {
+    "name": "Model Evaluation",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "model evaluation",
+      "cross-validation",
+      "cross validation",
+      "confusion matrix",
+      "roc auc",
+      "precision and recall",
+      "f1 score",
+      "bias-variance tradeoff",
+      "overfitting",
+      "model validation",
+      "evaluation metrics",
+      "performance metrics",
+      "bleu",
+      "rouge",
+      "perplexity",
+      "llm evaluation",
+      "ragas"
+    ]
+  },
+  {
+    "name": "Hyperparameter Tuning",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "hyperparameter tuning",
+      "hyperparameter optimization",
+      "hyperparameters",
+      "grid search",
+      "random search",
+      "optuna",
+      "hyperopt",
+      "bayesian optimization",
+      "ray tune",
+      "keras tuner",
+      "automl",
+      "auto-sklearn",
+      "h2o",
+      "h2o.ai",
+      "autogluon",
+      "tpot"
+    ]
+  },
+  {
+    "name": "Data Preprocessing",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "data preprocessing",
+      "data cleaning",
+      "data cleansing",
+      "data wrangling",
+      "data munging",
+      "data preparation",
+      "missing value imputation",
+      "imputation",
+      "data normalization",
+      "data transformation",
+      "data labeling",
+      "annotation",
+      "data annotation",
+      "label studio",
+      "labelbox"
+    ]
+  },
+  {
+    "name": "Data Mining",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "data mining",
+      "weka",
+      "rapidminer",
+      "knime",
+      "association rules",
+      "apriori",
+      "market basket analysis",
+      "pattern mining",
+      "web scraping",
+      "scrapy",
+      "beautifulsoup",
+      "bs4",
+      "selenium scraping",
+      "web crawling",
+      "data scraping",
+      "puppeteer scraping"
+    ]
+  },
+  {
+    "name": "Big Data",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "big data",
+      "bigdata",
+      "big data analytics",
+      "big data technologies",
+      "data lakehouse",
+      "lakehouse",
+      "delta lake",
+      "apache iceberg",
+      "iceberg",
+      "apache hudi",
+      "hudi",
+      "data mesh"
+    ]
+  },
+  {
+    "name": "Data Engineering",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "data engineering",
+      "data engineer",
+      "data platform",
+      "data infrastructure",
+      "batch processing",
+      "data ingestion",
+      "data processing",
+      "data integration",
+      "lambda architecture",
+      "kappa architecture",
+      "medallion architecture"
+    ]
+  },
+  {
+    "name": "Databricks",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "databricks",
+      "databricks sql",
+      "unity catalog",
+      "delta live tables",
+      "databricks workflows",
+      "azure databricks workspace",
+      "mosaicml",
+      "databricks mlflow"
+    ]
+  },
+  {
+    "name": "Explainable AI",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "explainable ai",
+      "xai",
+      "model interpretability",
+      "interpretable ml",
+      "shap",
+      "lime",
+      "feature importance",
+      "partial dependence plots",
+      "responsible ai",
+      "ai ethics",
+      "fairness in ml",
+      "ai fairness",
+      "bias mitigation",
+      "ai safety",
+      "ai governance"
+    ],
+    "ambiguous_aliases": [
+      "lime"
+    ]
+  },
+  {
+    "name": "Amazon SageMaker",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "sagemaker",
+      "amazon sagemaker",
+      "aws sagemaker",
+      "aws bedrock",
+      "amazon bedrock",
+      "bedrock",
+      "aws rekognition",
+      "rekognition",
+      "aws comprehend",
+      "comprehend",
+      "aws ai services"
+    ]
+  },
+  {
+    "name": "Azure Machine Learning",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "azure machine learning",
+      "azure ml",
+      "azure ml studio",
+      "azure cognitive services",
+      "azure ai",
+      "azure ai foundry",
+      "azure ai studio",
+      "cognitive services",
+      "azure bot service",
+      "azure ai search",
+      "azure cognitive search"
+    ]
+  },
+  {
+    "name": "Vertex AI",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "vertex ai",
+      "google vertex ai",
+      "vertex ai pipelines",
+      "google ai platform",
+      "automl vision",
+      "google automl",
+      "bigquery ml",
+      "bqml",
+      "gemini",
+      "google gemini",
+      "palm",
+      "bard",
+      "tpu",
+      "tpus",
+      "gpu computing",
+      "cuda",
+      "nvidia cuda",
+      "cudnn",
+      "gpu programming"
+    ],
+    "ambiguous_aliases": [
+      "gemini",
+      "bard",
+      "palm"
+    ]
+  },
+  {
+    "name": "Statistical Modeling",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "statistical modeling",
+      "statistical modelling",
+      "bayesian statistics",
+      "bayesian inference",
+      "bayesian methods",
+      "bayesian modeling",
+      "pymc",
+      "pymc3",
+      "stan",
+      "probabilistic programming",
+      "markov chain monte carlo",
+      "mcmc",
+      "monte carlo simulation",
+      "monte carlo",
+      "hidden markov models",
+      "hmm",
+      "survival analysis",
+      "causal inference",
+      "multivariate analysis",
+      "markov models"
+    ],
+    "ambiguous_aliases": [
+      "stan",
+      "hmm"
+    ]
+  },
+  {
+    "name": "Mathematics for ML",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "linear algebra",
+      "calculus",
+      "probability theory",
+      "probability",
+      "optimization algorithms",
+      "gradient descent",
+      "stochastic gradient descent",
+      "sgd",
+      "backpropagation",
+      "convex optimization",
+      "numerical methods",
+      "discrete mathematics",
+      "information theory",
+      "matrix operations",
+      "tensor operations"
+    ],
+    "ambiguous_aliases": [
+      "sgd"
+    ]
+  },
+  {
+    "name": "Data Science",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "data science",
+      "data scientist",
+      "applied data science",
+      "ai/ml",
+      "ai and ml",
+      "artificial intelligence",
+      "ai",
+      "data-driven modeling",
+      "predictive analytics models",
+      "applied ai"
+    ],
+    "ambiguous_aliases": [
+      "ai"
+    ]
+  },
+  {
+    "name": "Prompt Orchestration & Guardrails",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "guardrails",
+      "llm guardrails",
+      "nemo guardrails",
+      "prompt templates",
+      "prompt chaining",
+      "chain-of-thought",
+      "chain of thought",
+      "few-shot learning",
+      "few-shot prompting",
+      "zero-shot learning",
+      "in-context learning",
+      "llm orchestration",
+      "llmops",
+      "prompt injection defense",
+      "structured outputs",
+      "llm observability"
+    ]
+  },
+  {
+    "name": "Robotics & Autonomous Systems",
+    "category": "Data, ML & AI",
+    "aliases": [
+      "robotics",
+      "ros",
+      "ros2",
+      "robot operating system",
+      "slam",
+      "autonomous vehicles",
+      "self-driving",
+      "lidar",
+      "sensor fusion",
+      "path planning",
+      "motion planning",
+      "control systems",
+      "pid control",
+      "embedded ai",
+      "gazebo"
+    ],
+    "ambiguous_aliases": [
+      "ros",
+      "slam",
+      "gazebo"
+    ]
+  }
+]

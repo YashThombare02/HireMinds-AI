@@ -1,0 +1,1383 @@
+[
+  {
+    "name": "Git",
+    "category": "Tools & Platforms",
+    "aliases": [
+      "git",
+      "github",
+      "gitlab",
+      "version control",
+      "git version control",
+      "git flow",
+      "git branching",
+      "git commands",
+      "git rebase",
+      "pull requests",
+      "github enterprise",
+      "git workflow",
+      "source control",
+      "version control systems"
+    ]
+  },
+  {
+    "name": "Bitbucket",
+    "category": "Tools & Platforms",
+    "aliases": [
+      "bitbucket",
+      "bitbucket pipelines",
+      "sourcetree",
+      "gerrit",
+      "gitea",
+      "azure repos git",
+      "perforce",
+      "p4",
+      "perforce helix",
+      "clearcase",
+      "git lfs"
+    ],
+    "ambiguous_aliases": [
+      "p4"
+    ]
+  },
+  {
+    "name": "Subversion",
+    "category": "Tools & Platforms",
+    "aliases": [
+      "svn",
+      "subversion",
+      "apache subversion",
+      "tortoisesvn",
+      "cvs",
+      "mercurial",
+      "hg",
+      "bazaar",
+      "fossil scm"
+    ],
+    "ambiguous_aliases": [
+      "hg",
+      "cvs"
+    ]
+  },
+  {
+    "name": "Jira",
+    "category": "Tools & Platforms",
+    "aliases": [
+      "jira",
+      "atlassian jira",
+      "jira software",
+      "jira service management",
+      "jira administration",
+      "jql",
+      "jira dashboards",
+      "jira workflows",
+      "jira align",
+      "jira cloud"
+    ]
+  },
+  {
+    "name": "Confluence",
+    "category": "Tools & Platforms",
+    "aliases": [
+      "confluence",
+      "atlassian confluence",
+      "atlassian",
+      "atlassian suite",
+      "wiki documentation",
+      "wikis",
+      "bitbucket server",
+      "opsgenie atlassian"
+    ]
+  },
+  {
+    "name": "Trello",
+    "category": "Tools & Platforms",
+    "aliases": [
+      "trello",
+      "monday",
+      "wrike",
+      "basecamp",
+      "smartsheet",
+      "teamwork.com",
+      "basecamp project management",
+      "pivotal tracker",
+      "youtrack",
+      "redmine",
+      "azure boards",
+      "shortcut"
+    ],
+    "ambiguous_aliases": [
+      "monday",
+      "shortcut"
+    ]
+  },
+  {
+    "name": "Linear",
+    "category": "Tools & Platforms",
+    "aliases": [
+      "linear app",
+      "linear.app",
+      "linear issue tracker",
+      "issue tracking",
+      "issue tracker",
+      "ticketing systems",
+      "ticketing tools",
+      "backlog management tools",
+      "github projects",
+      "github issues",
+      "gitlab issues",
+      "phabricator",
+      "plane.so"
+    ]
+  },
+  {
+    "name": "Slack",
+    "category": "Tools & Platforms",
+    "aliases": [
+      "slack",
+      "slack api",
+      "slack bots",
+      "slack integrations",
+      "slack apps",
+      "bolt framework",
+      "discord bots",
+      "mattermost",
+      "rocket.chat",
+      "telegram bots",
+      "telegram api",
+      "whatsapp business api",
+      "twilio whatsapp"
+    ]
+  },
+  {
+    "name": "Microsoft Teams",
+    "category": "Tools & Platforms",
+    "aliases": [
+      "microsoft teams",
+      "ms teams",
+      "teams",
+      "teams apps",
+      "google meet",
+      "webex",
+      "cisco webex",
+      "skype",
+      "video conferencing",
+      "gotomeeting",
+      "microsoft teams apps",
+      "teams bots"
+    ],
+    "ambiguous_aliases": [
+      "teams"
+    ]
+  },
+  {
+    "name": "Visual Studio Code",
+    "category": "Tools & Platforms",
+    "aliases": [
+      "visual studio code",
+      "vs code",
+      "vscode",
+      "vs code extensions",
+      "vscode extensions",
+      "vs code debugging",
+      "code editor",
+      "sublime text",
+      "atom editor",
+      "notepad++",
+      "textmate",
+      "cursor ide",
+      "windsurf",
+      "github copilot",
+      "copilot",
+      "tabnine",
+      "codeium",
+      "ai coding assistants",
+      "claude code"
+    ],
+    "ambiguous_aliases": [
+      "copilot"
+    ]
+  },
+  {
+    "name": "IntelliJ IDEA",
+    "category": "Tools & Platforms",
+    "aliases": [
+      "intellij idea",
+      "intellij",
+      "jetbrains",
+      "jetbrains ides",
+      "webstorm",
+      "phpstorm",
+      "goland",
+      "clion",
+      "rider",
+      "rubymine",
+      "datagrip",
+      "appcode",
+      "resharper",
+      "jetbrains fleet"
+    ],
+    "ambiguous_aliases": [
+      "rider"
+    ]
+  },
+  {
+    "name": "PyCharm",
+    "category": "Tools & Platforms",
+    "aliases": [
+      "pycharm",
+      "pycharm professional",
+      "spyder",
+      "spyder ide",
+      "thonny",
+      "idle python",
+      "anaconda",
+      "anaconda navigator",
+      "miniconda",
+      "conda",
+      "conda environments",
+      "virtualenv",
+      "venv",
+      "pipenv",
+      "poetry",
+      "pip",
+      "pip install",
+      "pyenv",
+      "uv python",
+      "pdm",
+      "tox"
+    ],
+    "ambiguous_aliases": [
+      "pip",
+      "poetry",
+      "conda",
+      "venv",
+      "uv python"
+    ]
+  },
+  {
+    "name": "Eclipse",
+    "category": "Tools & Platforms",
+    "aliases": [
+      "eclipse",
+      "eclipse ide",
+      "netbeans",
+      "spring tool suite",
+      "sts",
+      "myeclipse",
+      "bluej",
+      "jdeveloper",
+      "oracle sql developer",
+      "sql developer",
+      "toad",
+      "dbeaver",
+      "dbvisualizer",
+      "heidisql",
+      "tableplus",
+      "navicat",
+      "mysql workbench tool",
+      "azure data studio"
+    ],
+    "ambiguous_aliases": [
+      "eclipse",
+      "sts"
+    ]
+  },
+  {
+    "name": "Visual Studio",
+    "category": "Tools & Platforms",
+    "aliases": [
+      "visual studio",
+      "visual studio ide",
+      "visual studio 2022",
+      "ms visual studio",
+      "msbuild",
+      "nuget",
+      "visual studio enterprise",
+      "mono develop",
+      "devenv",
+      "vs 2019",
+      "vs 2022",
+      "xcode alternatives"
+    ]
+  },
+  {
+    "name": "Vim",
+    "category": "Tools & Platforms",
+    "aliases": [
+      "vim",
+      "neovim",
+      "nvim",
+      "emacs",
+      "nano",
+      "vi editor",
+      "tmux",
+      "screen multiplexer",
+      "terminal multiplexer",
+      "command line",
+      "command line tools",
+      "cli tools",
+      "terminal",
+      "zsh shell",
+      "oh my zsh",
+      "dotfiles",
+      "ssh",
+      "scp",
+      "rsync",
+      "cron",
+      "cron jobs",
+      "crontab"
+    ],
+    "ambiguous_aliases": [
+      "vim",
+      "screen multiplexer",
+      "terminal",
+      "nano",
+      "cron"
+    ]
+  },
+  {
+    "name": "Maven",
+    "category": "Tools & Platforms",
+    "aliases": [
+      "maven",
+      "apache maven",
+      "pom.xml",
+      "gradle",
+      "gradle build",
+      "ant",
+      "apache ant",
+      "sbt",
+      "bazel",
+      "buck",
+      "ivy",
+      "build tools",
+      "build automation",
+      "cmake",
+      "make",
+      "makefile",
+      "makefiles",
+      "ninja",
+      "meson",
+      "autotools",
+      "conan",
+      "vcpkg"
+    ],
+    "ambiguous_aliases": [
+      "ant",
+      "make",
+      "ninja",
+      "buck",
+      "meson",
+      "ivy"
+    ]
+  },
+  {
+    "name": "npm",
+    "category": "Tools & Platforms",
+    "aliases": [
+      "npm",
+      "npm scripts",
+      "yarn package manager",
+      "yarn berry",
+      "pnpm",
+      "package.json",
+      "npx",
+      "node package manager",
+      "package managers",
+      "lerna",
+      "nx",
+      "nx monorepo",
+      "turborepo",
+      "monorepo",
+      "monorepos",
+      "rush",
+      "changesets",
+      "semantic versioning",
+      "semver",
+      "composer",
+      "bundler",
+      "gems",
+      "rubygems",
+      "cargo",
+      "crates.io",
+      "go modules",
+      "pypi",
+      "homebrew",
+      "apt",
+      "chocolatey",
+      "winget"
+    ],
+    "ambiguous_aliases": [
+      "gems",
+      "cargo",
+      "apt",
+      "bundler",
+      "composer",
+      "nx",
+      "rush"
+    ]
+  },
+  {
+    "name": "Figma",
+    "category": "Tools & Platforms",
+    "aliases": [
+      "figma",
+      "figma design",
+      "figma prototyping",
+      "figma components",
+      "figjam",
+      "auto layout figma",
+      "figma plugins",
+      "dev mode figma",
+      "framer",
+      "webflow",
+      "wix",
+      "squarespace",
+      "bubble.io",
+      "bubble",
+      "no-code platforms",
+      "no-code",
+      "low-code",
+      "low-code platforms",
+      "retool",
+      "appsmith",
+      "glide apps"
+    ],
+    "ambiguous_aliases": [
+      "bubble",
+      "framer"
+    ]
+  },
+  {
+    "name": "Adobe XD",
+    "category": "Tools & Platforms",
+    "aliases": [
+      "adobe xd",
+      "xd",
+      "sketch",
+      "sketch app",
+      "invision",
+      "invision studio",
+      "axure",
+      "axure rp",
+      "balsamiq",
+      "marvel app",
+      "principle app",
+      "protopie",
+      "zeplin",
+      "uxpin",
+      "justinmind",
+      "mockflow",
+      "pencil project"
+    ],
+    "ambiguous_aliases": [
+      "xd",
+      "sketch"
+    ]
+  },
+  {
+    "name": "Adobe Photoshop",
+    "category": "Tools & Platforms",
+    "aliases": [
+      "adobe photoshop",
+      "photoshop",
+      "adobe illustrator",
+      "illustrator",
+      "adobe indesign",
+      "indesign",
+      "adobe creative suite",
+      "adobe creative cloud",
+      "adobe cc",
+      "lightroom",
+      "adobe premiere",
+      "premiere pro",
+      "after effects",
+      "adobe after effects",
+      "coreldraw",
+      "gimp",
+      "inkscape",
+      "affinity designer",
+      "affinity photo",
+      "cinema 4d",
+      "maya",
+      "3ds max",
+      "davinci resolve",
+      "final cut pro",
+      "adobe acrobat"
+    ]
+  },
+  {
+    "name": "Miro",
+    "category": "Tools & Platforms",
+    "aliases": [
+      "miro",
+      "miro board",
+      "mural",
+      "lucidchart",
+      "lucidspark",
+      "draw.io",
+      "diagrams.net",
+      "whimsical",
+      "excalidraw",
+      "visio",
+      "microsoft visio",
+      "creately",
+      "mermaid",
+      "mermaid diagrams",
+      "plantuml",
+      "uml tools",
+      "diagramming tools",
+      "figjam whiteboard",
+      "jamboard",
+      "whiteboarding"
+    ],
+    "ambiguous_aliases": [
+      "mural",
+      "mermaid"
+    ]
+  },
+  {
+    "name": "SAP",
+    "category": "Tools & Platforms",
+    "aliases": [
+      "sap",
+      "sap erp",
+      "s/4hana",
+      "sap s/4hana",
+      "sap s4hana",
+      "s4hana",
+      "sap ecc",
+      "sap r/3",
+      "sap fico",
+      "sap mm",
+      "sap sd",
+      "sap pp",
+      "sap hcm",
+      "sap basis",
+      "sap bw",
+      "sap bi",
+      "sap bods",
+      "sap fiori",
+      "sap ui5",
+      "sapui5",
+      "sap btp",
+      "sap cloud platform",
+      "sap successfactors",
+      "successfactors",
+      "sap ariba",
+      "sap concur",
+      "sap integration suite",
+      "sap pi/po",
+      "sap cpi",
+      "sap netweaver"
+    ]
+  },
+  {
+    "name": "Salesforce",
+    "category": "Tools & Platforms",
+    "aliases": [
+      "salesforce",
+      "salesforce crm",
+      "sfdc",
+      "salesforce administration",
+      "salesforce admin",
+      "salesforce developer",
+      "lightning web components",
+      "lwc",
+      "aura components",
+      "visualforce",
+      "soql",
+      "sosl",
+      "salesforce flows",
+      "salesforce lightning",
+      "salesforce cpq",
+      "salesforce marketing cloud",
+      "pardot",
+      "salesforce service cloud",
+      "sales cloud",
+      "service cloud",
+      "force.com",
+      "salesforce dx",
+      "salesforce integration",
+      "mulesoft",
+      "mulesoft anypoint",
+      "heroku connect"
+    ]
+  },
+  {
+    "name": "ServiceNow",
+    "category": "Tools & Platforms",
+    "aliases": [
+      "servicenow",
+      "service now",
+      "servicenow itsm",
+      "servicenow administration",
+      "servicenow development",
+      "servicenow cmdb",
+      "cmdb",
+      "servicenow itom",
+      "servicenow hrsd",
+      "servicenow workflows",
+      "gliderecord",
+      "glide script",
+      "servicenow scripting",
+      "servicenow flow designer",
+      "bmc remedy",
+      "remedy itsm",
+      "freshservice",
+      "manageengine",
+      "zendesk guide",
+      "itsm",
+      "it service management",
+      "itil",
+      "itil v4",
+      "service desk",
+      "help desk",
+      "helpdesk"
+    ],
+    "ambiguous_aliases": [
+      "itil"
+    ]
+  },
+  {
+    "name": "Microsoft Dynamics 365",
+    "category": "Tools & Platforms",
+    "aliases": [
+      "microsoft dynamics 365",
+      "dynamics 365",
+      "d365",
+      "dynamics crm",
+      "microsoft dynamics crm",
+      "dynamics ax",
+      "dynamics nav",
+      "business central",
+      "dynamics 365 business central",
+      "dynamics 365 finance",
+      "dynamics gp",
+      "power platform",
+      "microsoft power platform",
+      "dataverse",
+      "microsoft dataverse",
+      "oracle fusion",
+      "oracle fusion cloud",
+      "oracle e-business suite",
+      "oracle ebs",
+      "oracle erp",
+      "oracle netsuite",
+      "netsuite",
+      "peoplesoft",
+      "jd edwards",
+      "infor",
+      "epicor",
+      "sage erp",
+      "sage 300",
+      "odoo",
+      "erpnext",
+      "erp systems",
+      "erp implementation",
+      "erp"
+    ],
+    "ambiguous_aliases": [
+      "infor"
+    ]
+  },
+  {
+    "name": "Workday",
+    "category": "Tools & Platforms",
+    "aliases": [
+      "workday",
+      "workday hcm",
+      "workday financials",
+      "workday integrations",
+      "workday studio",
+      "workday adaptive planning",
+      "adp",
+      "adp workforce",
+      "ukg",
+      "kronos",
+      "paycom",
+      "paychex",
+      "bamboohr",
+      "greenhouse ats",
+      "lever ats",
+      "applicant tracking systems",
+      "ats",
+      "hris",
+      "hr information systems",
+      "hr systems",
+      "oracle hcm",
+      "oracle hcm cloud",
+      "taleo",
+      "icims",
+      "peoplesoft hcm"
+    ],
+    "ambiguous_aliases": [
+      "ats",
+      "adp"
+    ]
+  },
+  {
+    "name": "HubSpot",
+    "category": "Tools & Platforms",
+    "aliases": [
+      "hubspot",
+      "hubspot crm",
+      "hubspot marketing hub",
+      "hubspot cms",
+      "hubspot sales hub",
+      "hubspot api",
+      "zoho",
+      "zoho creator",
+      "zoho books",
+      "freshsales",
+      "freshworks",
+      "freshdesk",
+      "crm systems",
+      "crm software",
+      "crm",
+      "customer relationship management",
+      "marketo",
+      "adobe marketo",
+      "mailchimp",
+      "klaviyo",
+      "sendgrid",
+      "activecampaign",
+      "braze",
+      "iterable",
+      "adobe experience manager",
+      "aem",
+      "sitecore",
+      "contentstack"
+    ],
+    "ambiguous_aliases": [
+      "aem",
+      "braze"
+    ]
+  },
+  {
+    "name": "Zendesk",
+    "category": "Tools & Platforms",
+    "aliases": [
+      "zendesk",
+      "zendesk support",
+      "zendesk admin",
+      "intercom",
+      "intercom messenger",
+      "drift",
+      "livechat",
+      "tawk.to",
+      "helpscout",
+      "help scout",
+      "gorgias",
+      "kustomer",
+      "customer support software",
+      "support tools",
+      "customer support tools",
+      "customer support platforms",
+      "front app"
+    ],
+    "ambiguous_aliases": [
+      "drift"
+    ]
+  },
+  {
+    "name": "SharePoint",
+    "category": "Tools & Platforms",
+    "aliases": [
+      "sharepoint",
+      "microsoft sharepoint",
+      "sharepoint online",
+      "sharepoint development",
+      "spfx",
+      "sharepoint framework",
+      "onedrive",
+      "microsoft onedrive",
+      "microsoft 365",
+      "office 365",
+      "o365",
+      "m365",
+      "microsoft 365 administration",
+      "exchange online",
+      "exchange server",
+      "microsoft exchange",
+      "outlook",
+      "microsoft outlook",
+      "ms project",
+      "microsoft project",
+      "microsoft planner",
+      "microsoft lists",
+      "microsoft loop"
+    ]
+  },
+  {
+    "name": "Power Automate",
+    "category": "Tools & Platforms",
+    "aliases": [
+      "power automate",
+      "microsoft flow",
+      "power apps",
+      "powerapps",
+      "microsoft power apps",
+      "power virtual agents",
+      "copilot studio",
+      "ui path",
+      "uipath",
+      "blue prism",
+      "automation anywhere",
+      "rpa",
+      "robotic process automation",
+      "rpa development",
+      "workfusion",
+      "robocorp",
+      "n8n",
+      "make.com",
+      "integromat",
+      "workflow automation",
+      "business process automation",
+      "bpm",
+      "bpmn",
+      "camunda",
+      "appian",
+      "pega",
+      "pegasystems",
+      "outsystems",
+      "mendix",
+      "servicenow app engine"
+    ],
+    "ambiguous_aliases": [
+      "bpm"
+    ]
+  },
+  {
+    "name": "Zapier",
+    "category": "Tools & Platforms",
+    "aliases": [
+      "zapier",
+      "zapier automation",
+      "ifttt",
+      "tray.io",
+      "workato",
+      "boomi",
+      "dell boomi",
+      "informatica cloud",
+      "celigo",
+      "jitterbit",
+      "integration platforms",
+      "ipaas",
+      "enterprise integration",
+      "esb",
+      "enterprise service bus",
+      "tibco",
+      "webmethods",
+      "ibm mq",
+      "ibm integration bus",
+      "apache camel",
+      "camel",
+      "spring integration",
+      "mule esb",
+      "mule 4",
+      "wso2",
+      "kong",
+      "kong gateway",
+      "apigee",
+      "tyk",
+      "apache apisix"
+    ],
+    "ambiguous_aliases": [
+      "camel",
+      "kong"
+    ]
+  },
+  {
+    "name": "Microsoft Office",
+    "category": "Tools & Platforms",
+    "aliases": [
+      "microsoft office",
+      "ms office",
+      "office suite",
+      "microsoft word",
+      "ms word",
+      "word processing",
+      "microsoft powerpoint",
+      "powerpoint",
+      "ms powerpoint",
+      "ppt",
+      "microsoft access",
+      "ms access",
+      "microsoft outlook suite",
+      "microsoft onenote",
+      "onenote",
+      "google workspace",
+      "g suite",
+      "gsuite",
+      "google docs",
+      "google slides",
+      "google drive",
+      "google forms",
+      "google calendar",
+      "gmail",
+      "libreoffice",
+      "openoffice",
+      "apple iwork",
+      "pages numbers keynote",
+      "keynote",
+      "office tools",
+      "ms office suite"
+    ],
+    "ambiguous_aliases": [
+      "pages numbers keynote"
+    ]
+  },
+  {
+    "name": "Stripe",
+    "category": "Tools & Platforms",
+    "aliases": [
+      "stripe",
+      "stripe api",
+      "stripe payments",
+      "stripe connect",
+      "paypal",
+      "paypal api",
+      "braintree",
+      "adyen",
+      "razorpay",
+      "payu",
+      "paytm",
+      "square api",
+      "plaid",
+      "payment gateways",
+      "payment gateway integration",
+      "payment integration",
+      "payment processing",
+      "upi",
+      "checkout.com",
+      "klarna",
+      "paddle",
+      "lemon squeezy",
+      "stripe billing",
+      "subscription billing",
+      "recurring billing",
+      "chargebee",
+      "recurly"
+    ],
+    "ambiguous_aliases": [
+      "square api"
+    ]
+  },
+  {
+    "name": "Twilio",
+    "category": "Tools & Platforms",
+    "aliases": [
+      "twilio",
+      "twilio api",
+      "twilio sms",
+      "twilio voice",
+      "vonage",
+      "nexmo",
+      "messagebird",
+      "plivo",
+      "sinch",
+      "bandwidth",
+      "agora",
+      "webrtc",
+      "agora sdk",
+      "livekit",
+      "twilio flex",
+      "amazon ses",
+      "aws ses",
+      "mailgun",
+      "postmark",
+      "sparkpost",
+      "amazon connect",
+      "genesys",
+      "genesys cloud",
+      "five9",
+      "avaya",
+      "asterisk",
+      "freeswitch",
+      "voip",
+      "sip",
+      "sip trunking",
+      "contact center software",
+      "contact center",
+      "ivr"
+    ],
+    "ambiguous_aliases": [
+      "bandwidth",
+      "sip",
+      "asterisk"
+    ]
+  },
+  {
+    "name": "Shopify",
+    "category": "Tools & Platforms",
+    "aliases": [
+      "shopify",
+      "shopify development",
+      "shopify liquid",
+      "liquid templating",
+      "shopify apps",
+      "shopify plus",
+      "shopify storefront api",
+      "hydrogen shopify",
+      "headless commerce",
+      "woocommerce platform",
+      "e-commerce platforms",
+      "ecommerce platforms",
+      "ecommerce development",
+      "e-commerce development",
+      "salesforce commerce cloud",
+      "sfcc",
+      "demandware",
+      "commercetools",
+      "vtex",
+      "medusa.js",
+      "saleor",
+      "spree commerce",
+      "squarespace commerce",
+      "amazon seller central",
+      "amazon fba",
+      "etsy api",
+      "ebay api"
+    ],
+    "ambiguous_aliases": [
+      "liquid templating"
+    ]
+  },
+  {
+    "name": "Google Analytics Admin & Tag Manager",
+    "category": "Tools & Platforms",
+    "aliases": [
+      "google tag manager",
+      "gtm",
+      "tag management",
+      "google search console",
+      "search console",
+      "google ads",
+      "google adwords",
+      "adwords",
+      "facebook ads",
+      "meta ads",
+      "meta business suite",
+      "linkedin ads",
+      "tiktok ads",
+      "ads manager",
+      "semrush",
+      "ahrefs",
+      "moz",
+      "screaming frog",
+      "google keyword planner",
+      "hotjar",
+      "fullstory",
+      "microsoft clarity",
+      "optimizely",
+      "vwo",
+      "launchdarkly",
+      "feature flags",
+      "feature toggles",
+      "growthbook",
+      "unleash",
+      "split.io"
+    ],
+    "ambiguous_aliases": [
+      "gtm",
+      "moz"
+    ]
+  },
+  {
+    "name": "Geospatial Tools",
+    "category": "Tools & Platforms",
+    "aliases": [
+      "gis",
+      "geographic information systems",
+      "geospatial analysis",
+      "geospatial",
+      "arcgis",
+      "esri arcgis",
+      "arcgis pro",
+      "qgis",
+      "postgis",
+      "geopandas",
+      "gdal",
+      "mapbox",
+      "leaflet",
+      "leaflet.js",
+      "openlayers",
+      "google maps api",
+      "google maps",
+      "here maps",
+      "openstreetmap",
+      "osm",
+      "cesium",
+      "cesiumjs",
+      "remote sensing",
+      "geoserver",
+      "carto",
+      "shapely",
+      "folium"
+    ],
+    "ambiguous_aliases": [
+      "gis",
+      "osm"
+    ]
+  },
+  {
+    "name": "Embedded Systems & IoT Platforms",
+    "category": "Tools & Platforms",
+    "aliases": [
+      "embedded systems",
+      "embedded programming",
+      "embedded software",
+      "firmware",
+      "firmware development",
+      "arduino",
+      "raspberry pi",
+      "esp32",
+      "esp8266",
+      "stm32",
+      "microcontrollers",
+      "microcontroller programming",
+      "arm cortex",
+      "arm cortex-m",
+      "freertos",
+      "rtos",
+      "real-time operating systems",
+      "zephyr rtos",
+      "embedded linux",
+      "yocto",
+      "yocto project",
+      "buildroot",
+      "u-boot",
+      "device drivers",
+      "linux kernel modules",
+      "bsp development",
+      "iot",
+      "internet of things",
+      "iot development",
+      "mqtt",
+      "coap",
+      "lorawan",
+      "zigbee",
+      "modbus",
+      "can bus",
+      "i2c",
+      "spi",
+      "uart",
+      "plc",
+      "plc programming",
+      "scada",
+      "ladder logic",
+      "fpga",
+      "fpga development",
+      "labview",
+      "pcb design",
+      "altium",
+      "altium designer",
+      "kicad",
+      "eagle pcb",
+      "aws iot",
+      "aws iot core",
+      "azure iot hub",
+      "thingsboard",
+      "node-red",
+      "home assistant",
+      "autosar",
+      "misra c"
+    ],
+    "ambiguous_aliases": [
+      "spi",
+      "yocto",
+      "can bus",
+      "uart",
+      "plc",
+      "rtos"
+    ]
+  },
+  {
+    "name": "Mainframe & Legacy Systems",
+    "category": "Tools & Platforms",
+    "aliases": [
+      "mainframe",
+      "ibm mainframe",
+      "z/os",
+      "jcl",
+      "cics",
+      "ims db",
+      "tso/ispf",
+      "vsam",
+      "as/400",
+      "ibm i",
+      "rpg programming",
+      "rpg",
+      "mainframe modernization",
+      "legacy systems",
+      "legacy code",
+      "legacy migration",
+      "legacy applications",
+      "legacy system maintenance",
+      "fortran legacy",
+      "sas mainframe",
+      "easytrieve",
+      "natural adabas",
+      "adabas"
+    ],
+    "ambiguous_aliases": [
+      "rpg"
+    ]
+  },
+  {
+    "name": "Software Documentation Tools",
+    "category": "Tools & Platforms",
+    "aliases": [
+      "sphinx",
+      "sphinx docs",
+      "mkdocs",
+      "docusaurus",
+      "gitbook",
+      "readthedocs",
+      "read the docs",
+      "javadoc",
+      "doxygen",
+      "typedoc",
+      "jsdoc",
+      "docstrings",
+      "swagger codegen",
+      "stoplight",
+      "readme.io",
+      "slate docs",
+      "asciidoc",
+      "markdown",
+      "restructuredtext",
+      "rst",
+      "latex",
+      "overleaf",
+      "docs as code",
+      "docs-as-code"
+    ],
+    "ambiguous_aliases": [
+      "rst"
+    ]
+  },
+  {
+    "name": "Notion",
+    "category": "Tools & Platforms",
+    "aliases": [
+      "notion workspace",
+      "notion databases",
+      "notion api"
+    ],
+    "ambiguous_aliases": [
+      "notion"
+    ]
+  },
+  {
+    "name": "Asana",
+    "category": "Tools & Platforms",
+    "aliases": [
+      "asana project management",
+      "asana boards"
+    ],
+    "ambiguous_aliases": [
+      "asana"
+    ]
+  },
+  {
+    "name": "Airtable",
+    "category": "Tools & Platforms",
+    "aliases": [
+      "airtable bases",
+      "airtable automations"
+    ]
+  },
+  {
+    "name": "ClickUp",
+    "category": "Tools & Platforms",
+    "aliases": [
+      "click up",
+      "clickup workspace"
+    ]
+  },
+  {
+    "name": "Monday.com",
+    "category": "Tools & Platforms",
+    "aliases": [
+      "monday.com boards",
+      "monday work management",
+      "monday dev"
+    ]
+  },
+  {
+    "name": "Canva",
+    "category": "Tools & Platforms",
+    "aliases": [
+      "canva design",
+      "canva pro"
+    ]
+  },
+  {
+    "name": "Blender",
+    "category": "Tools & Platforms",
+    "aliases": [
+      "blender 3d",
+      "blender modeling"
+    ],
+    "ambiguous_aliases": [
+      "blender"
+    ]
+  },
+  {
+    "name": "AutoCAD",
+    "category": "Tools & Platforms",
+    "aliases": [
+      "autocad",
+      "auto cad",
+      "autodesk autocad",
+      "solidworks",
+      "catia",
+      "fusion 360",
+      "revit",
+      "cad software",
+      "cad design"
+    ]
+  },
+  {
+    "name": "Zoho CRM",
+    "category": "Tools & Platforms",
+    "aliases": [
+      "zoho crm admin",
+      "zoho one",
+      "zoho desk"
+    ]
+  },
+  {
+    "name": "Pipedrive",
+    "category": "Tools & Platforms",
+    "aliases": [
+      "pipedrive crm",
+      "freshsales crm"
+    ]
+  },
+  {
+    "name": "Discord",
+    "category": "Tools & Platforms",
+    "aliases": [
+      "discord server management",
+      "discord.js"
+    ],
+    "ambiguous_aliases": [
+      "discord"
+    ]
+  },
+  {
+    "name": "Zoom",
+    "category": "Tools & Platforms",
+    "aliases": [
+      "zoom meetings",
+      "zoom api",
+      "zoom webinars"
+    ],
+    "ambiguous_aliases": [
+      "zoom"
+    ]
+  }
+]

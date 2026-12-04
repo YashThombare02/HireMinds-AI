@@ -1,0 +1,590 @@
+[
+  {
+    "name": "Node.js",
+    "category": "Web Backend",
+    "aliases": [
+      "node.js",
+      "nodejs",
+      "node js",
+      "node"
+    ],
+    "ambiguous_aliases": [
+      "node"
+    ]
+  },
+  {
+    "name": "Express.js",
+    "category": "Web Backend",
+    "aliases": [
+      "express",
+      "express.js",
+      "expressjs",
+      "express js"
+    ],
+    "ambiguous_aliases": [
+      "express"
+    ]
+  },
+  {
+    "name": "FastAPI",
+    "category": "Web Backend",
+    "aliases": [
+      "fastapi",
+      "fast api"
+    ]
+  },
+  {
+    "name": "Django",
+    "category": "Web Backend",
+    "aliases": [
+      "django",
+      "django rest framework",
+      "drf",
+      "django orm"
+    ]
+  },
+  {
+    "name": "Flask",
+    "category": "Web Backend",
+    "aliases": [
+      "flask",
+      "flask-restful",
+      "flask api"
+    ]
+  },
+  {
+    "name": "Spring Boot",
+    "category": "Web Backend",
+    "aliases": [
+      "spring boot",
+      "springboot",
+      "spring framework",
+      "spring",
+      "spring mvc",
+      "spring data",
+      "spring data jpa"
+    ],
+    "ambiguous_aliases": [
+      "spring"
+    ]
+  },
+  {
+    "name": "ASP.NET",
+    "category": "Web Backend",
+    "aliases": [
+      "asp.net",
+      "asp.net core",
+      ".net core",
+      "dotnet",
+      ".net",
+      ".net framework",
+      "asp.net mvc",
+      "asp.net web api",
+      ".net 6",
+      ".net 8"
+    ]
+  },
+  {
+    "name": "NestJS",
+    "category": "Web Backend",
+    "aliases": [
+      "nestjs",
+      "nest.js",
+      "nest js"
+    ]
+  },
+  {
+    "name": "Laravel",
+    "category": "Web Backend",
+    "aliases": [
+      "laravel",
+      "laravel eloquent",
+      "eloquent orm"
+    ]
+  },
+  {
+    "name": "Ruby on Rails",
+    "category": "Web Backend",
+    "aliases": [
+      "ruby on rails",
+      "rails",
+      "ror",
+      "rails api",
+      "active record"
+    ],
+    "ambiguous_aliases": [
+      "rails"
+    ]
+  },
+  {
+    "name": "Symfony",
+    "category": "Web Backend",
+    "aliases": [
+      "symfony",
+      "codeigniter",
+      "cakephp",
+      "yii"
+    ]
+  },
+  {
+    "name": "Koa",
+    "category": "Web Backend",
+    "aliases": [
+      "koa",
+      "koa.js",
+      "koajs"
+    ],
+    "ambiguous_aliases": [
+      "koa"
+    ]
+  },
+  {
+    "name": "Fastify",
+    "category": "Web Backend",
+    "aliases": [
+      "fastify",
+      "hapi",
+      "hapi.js"
+    ]
+  },
+  {
+    "name": "Gin",
+    "category": "Web Backend",
+    "aliases": [
+      "gin",
+      "gin-gonic",
+      "gin framework",
+      "go fiber",
+      "go echo",
+      "gorilla mux"
+    ],
+    "ambiguous_aliases": [
+      "gin"
+    ]
+  },
+  {
+    "name": "Phoenix",
+    "category": "Web Backend",
+    "aliases": [
+      "phoenix",
+      "phoenix framework",
+      "phoenix liveview"
+    ],
+    "ambiguous_aliases": [
+      "phoenix"
+    ]
+  },
+  {
+    "name": "Hibernate",
+    "category": "Web Backend",
+    "aliases": [
+      "hibernate",
+      "jpa",
+      "java persistence api",
+      "mybatis"
+    ]
+  },
+  {
+    "name": "Micronaut",
+    "category": "Web Backend",
+    "aliases": [
+      "micronaut",
+      "vert.x",
+      "vertx",
+      "dropwizard"
+    ]
+  },
+  {
+    "name": "Quarkus",
+    "category": "Web Backend",
+    "aliases": [
+      "quarkus",
+      "helidon"
+    ]
+  },
+  {
+    "name": "Play Framework",
+    "category": "Web Backend",
+    "aliases": [
+      "play framework",
+      "playframework",
+      "akka",
+      "akka http",
+      "http4s",
+      "ktor"
+    ]
+  },
+  {
+    "name": "Tornado",
+    "category": "Web Backend",
+    "aliases": [
+      "tornado",
+      "aiohttp",
+      "sanic",
+      "bottle"
+    ],
+    "ambiguous_aliases": [
+      "tornado",
+      "sanic",
+      "bottle"
+    ]
+  },
+  {
+    "name": "Celery",
+    "category": "Web Backend",
+    "aliases": [
+      "celery",
+      "celery beat",
+      "rq",
+      "sidekiq",
+      "bullmq"
+    ],
+    "ambiguous_aliases": [
+      "rq"
+    ]
+  },
+  {
+    "name": "Gunicorn",
+    "category": "Web Backend",
+    "aliases": [
+      "gunicorn",
+      "uwsgi",
+      "wsgi",
+      "asgi",
+      "pm2"
+    ]
+  },
+  {
+    "name": "Uvicorn",
+    "category": "Web Backend",
+    "aliases": [
+      "uvicorn",
+      "hypercorn",
+      "daphne"
+    ]
+  },
+  {
+    "name": "SQLAlchemy",
+    "category": "Web Backend",
+    "aliases": [
+      "sqlalchemy",
+      "alembic",
+      "sqlmodel",
+      "peewee"
+    ]
+  },
+  {
+    "name": "Prisma",
+    "category": "Web Backend",
+    "aliases": [
+      "prisma",
+      "prisma orm",
+      "drizzle",
+      "drizzle orm",
+      "knex",
+      "knex.js"
+    ]
+  },
+  {
+    "name": "TypeORM",
+    "category": "Web Backend",
+    "aliases": [
+      "typeorm",
+      "mikro-orm",
+      "objection.js"
+    ]
+  },
+  {
+    "name": "Sequelize",
+    "category": "Web Backend",
+    "aliases": [
+      "sequelize",
+      "sequelize orm"
+    ]
+  },
+  {
+    "name": "Mongoose",
+    "category": "Web Backend",
+    "aliases": [
+      "mongoose",
+      "mongoose odm",
+      "mongoose.js"
+    ]
+  },
+  {
+    "name": "Entity Framework",
+    "category": "Web Backend",
+    "aliases": [
+      "entity framework",
+      "ef core",
+      "entity framework core",
+      "linq",
+      "dapper"
+    ]
+  },
+  {
+    "name": "Deno",
+    "category": "Web Backend",
+    "aliases": [
+      "deno",
+      "deno deploy"
+    ]
+  },
+  {
+    "name": "Bun",
+    "category": "Web Backend",
+    "aliases": [
+      "bun",
+      "bun.js",
+      "bunjs"
+    ],
+    "ambiguous_aliases": [
+      "bun"
+    ]
+  },
+  {
+    "name": "gRPC",
+    "category": "Web Backend",
+    "aliases": [
+      "grpc",
+      "protobuf",
+      "protocol buffers",
+      "thrift"
+    ]
+  },
+  {
+    "name": "WebSockets",
+    "category": "Web Backend",
+    "aliases": [
+      "websockets",
+      "websocket",
+      "web sockets",
+      "server-sent events",
+      "sse"
+    ],
+    "ambiguous_aliases": [
+      "sse"
+    ]
+  },
+  {
+    "name": "Socket.IO",
+    "category": "Web Backend",
+    "aliases": [
+      "socket.io",
+      "socketio",
+      "socket io",
+      "signalr"
+    ]
+  },
+  {
+    "name": "RabbitMQ",
+    "category": "Web Backend",
+    "aliases": [
+      "rabbitmq",
+      "rabbit mq",
+      "amqp",
+      "activemq",
+      "zeromq",
+      "nats"
+    ],
+    "ambiguous_aliases": [
+      "nats"
+    ]
+  },
+  {
+    "name": "Apache Kafka",
+    "category": "Web Backend",
+    "aliases": [
+      "kafka",
+      "apache kafka",
+      "kafka streams",
+      "confluent kafka",
+      "kafka connect",
+      "event streaming"
+    ]
+  },
+  {
+    "name": "OpenAPI",
+    "category": "Web Backend",
+    "aliases": [
+      "openapi",
+      "swagger",
+      "openapi specification",
+      "swagger ui",
+      "api documentation",
+      "api specification"
+    ]
+  },
+  {
+    "name": "Pydantic",
+    "category": "Web Backend",
+    "aliases": [
+      "pydantic",
+      "marshmallow",
+      "data validation"
+    ]
+  },
+  {
+    "name": "Strapi",
+    "category": "Web Backend",
+    "aliases": [
+      "strapi",
+      "headless cms",
+      "contentful",
+      "sanity.io",
+      "directus",
+      "ghost cms"
+    ]
+  },
+  {
+    "name": "WordPress",
+    "category": "Web Backend",
+    "aliases": [
+      "wordpress",
+      "wordpress development",
+      "woocommerce",
+      "elementor",
+      "wp plugins",
+      "wordpress themes"
+    ]
+  },
+  {
+    "name": "Drupal",
+    "category": "Web Backend",
+    "aliases": [
+      "drupal",
+      "joomla"
+    ]
+  },
+  {
+    "name": "Magento",
+    "category": "Web Backend",
+    "aliases": [
+      "magento",
+      "adobe commerce",
+      "prestashop",
+      "opencart",
+      "bigcommerce"
+    ]
+  },
+  {
+    "name": "Spring Cloud",
+    "category": "Web Backend",
+    "aliases": [
+      "spring cloud",
+      "netflix eureka",
+      "eureka",
+      "resilience4j",
+      "hystrix",
+      "spring cloud gateway"
+    ]
+  },
+  {
+    "name": "Jakarta EE",
+    "category": "Web Backend",
+    "aliases": [
+      "jakarta ee",
+      "java ee",
+      "jee",
+      "servlets",
+      "jsp",
+      "ejb",
+      "jax-rs",
+      "jersey"
+    ]
+  },
+  {
+    "name": "Starlette",
+    "category": "Web Backend",
+    "aliases": [
+      "starlette",
+      "litestar",
+      "falcon",
+      "pyramid framework"
+    ],
+    "ambiguous_aliases": [
+      "falcon"
+    ]
+  },
+  {
+    "name": "Jinja2",
+    "category": "Web Backend",
+    "aliases": [
+      "jinja2",
+      "jinja",
+      "thymeleaf",
+      "handlebars",
+      "mustache",
+      "ejs",
+      "pug",
+      "freemarker"
+    ],
+    "ambiguous_aliases": [
+      "pug"
+    ]
+  },
+  {
+    "name": "Backend Development",
+    "category": "Web Backend",
+    "aliases": [
+      "backend development",
+      "back-end development",
+      "backend",
+      "back end",
+      "server-side development",
+      "server side programming",
+      "backend engineering"
+    ]
+  },
+  {
+    "name": "Full-Stack Development",
+    "category": "Web Backend",
+    "aliases": [
+      "full-stack development",
+      "full stack development",
+      "full stack",
+      "fullstack",
+      "full-stack",
+      "mern",
+      "mean stack",
+      "mern stack",
+      "lamp stack"
+    ]
+  },
+  {
+    "name": "Webhooks",
+    "category": "Web Backend",
+    "aliases": [
+      "webhooks",
+      "webhook",
+      "webhook integration",
+      "third-party api integration",
+      "api integration"
+    ]
+  },
+  {
+    "name": "Message Queues",
+    "category": "Web Backend",
+    "aliases": [
+      "message queues",
+      "message queue",
+      "message broker",
+      "amazon sqs",
+      "sqs",
+      "google pub/sub",
+      "pub/sub",
+      "pubsub",
+      "azure service bus"
+    ]
+  },
+  {
+    "name": "Rails Alternatives Hanami",
+    "category": "Web Backend",
+    "aliases": [
+      "hanami",
+      "sinatra",
+      "padrino",
+      "grape api"
+    ]
+  }
+]
