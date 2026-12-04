@@ -221,7 +221,7 @@ class Settings(BaseSettings):
     SKILL_EMBEDDING_MATCH_ENABLED: bool = False
     SKILL_EMBEDDING_MATCH_THRESHOLD: float = 0.82
     # Edit-distance tolerance for typos like "Javascipt" or "Postgre SQL".
-    SKILL_FUZZY_MATCH_CUTOFF: float = 0.9
+    SKILL_FUZZY_MATCH_CUTOFF: float = 0.92
     # Suggestions and job recommendations are cached per resume; recomputed when
     # the resume changes or when a newer job is posted after the cache was made.
     RECOMMENDED_JOBS_LIMIT: int = 10
