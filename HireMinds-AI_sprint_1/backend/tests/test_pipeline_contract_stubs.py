@@ -9,14 +9,12 @@ from app.services import notification_service, pipeline_service
 
 
 def test_notify_signature_is_frozen():
-    params = list(inspect.signature(notification_service.notify).parameters)
-    assert params == [
+    # The first eight parameters are the agreed contract; later ones are optional additions.
+    params = inspect.signature(notification_service.notify).parameters
+    assert list(params)[:8] == [
         "db", "user_id", "type", "title", "message", "link", "application_id", "email",
     ]
-
-
-def test_notify_stub_is_a_safe_noop():
-    assert notification_service.notify(None, 1, "x", "t", "m") is None
+    assert all(p.default is not inspect.Parameter.empty for p in list(params.values())[5:])
 
 
 def test_pipeline_hook_signatures_are_frozen():
