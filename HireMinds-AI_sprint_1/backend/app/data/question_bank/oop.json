@@ -1,0 +1,191 @@
+[
+  {
+    "id": "oop-001",
+    "skill_tag": "OOP",
+    "difficulty": "easy",
+    "prompt": "What is encapsulation?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Creating many objects"
+      },
+      {
+        "key": "B",
+        "text": "Bundling data with the methods that act on it and restricting direct access"
+      },
+      {
+        "key": "C",
+        "text": "Copying a class"
+      },
+      {
+        "key": "D",
+        "text": "Hiding a class from the compiler"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "Encapsulation groups state and behaviour and controls access to it.",
+    "points": 1
+  },
+  {
+    "id": "oop-002",
+    "skill_tag": "OOP",
+    "difficulty": "easy",
+    "prompt": "What does inheritance let a class do?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Acquire the attributes and methods of another class"
+      },
+      {
+        "key": "B",
+        "text": "Delete other classes"
+      },
+      {
+        "key": "C",
+        "text": "Run faster"
+      },
+      {
+        "key": "D",
+        "text": "Avoid constructors"
+      }
+    ],
+    "correct_answer": "A",
+    "explanation": "A subclass reuses and extends the behaviour of its base class.",
+    "points": 1
+  },
+  {
+    "id": "oop-003",
+    "skill_tag": "OOP",
+    "difficulty": "medium",
+    "prompt": "What is polymorphism?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Many classes sharing one file"
+      },
+      {
+        "key": "B",
+        "text": "One interface with different implementations"
+      },
+      {
+        "key": "C",
+        "text": "Storing many values in one variable"
+      },
+      {
+        "key": "D",
+        "text": "A class with many constructors"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "Different types respond to the same call in their own way.",
+    "points": 1
+  },
+  {
+    "id": "oop-004",
+    "skill_tag": "OOP",
+    "difficulty": "medium",
+    "prompt": "Which statement about an abstract class is true?",
+    "options": [
+      {
+        "key": "A",
+        "text": "It can be instantiated directly"
+      },
+      {
+        "key": "B",
+        "text": "It may declare methods subclasses must implement"
+      },
+      {
+        "key": "C",
+        "text": "It cannot have any methods"
+      },
+      {
+        "key": "D",
+        "text": "It must be final"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "Abstract classes define a contract and are not instantiated directly.",
+    "points": 1
+  },
+  {
+    "id": "oop-005",
+    "skill_tag": "OOP",
+    "difficulty": "medium",
+    "prompt": "\"Composition over inheritance\" favours which relationship?",
+    "options": [
+      {
+        "key": "A",
+        "text": "is-a"
+      },
+      {
+        "key": "B",
+        "text": "has-a"
+      },
+      {
+        "key": "C",
+        "text": "uses-a-global"
+      },
+      {
+        "key": "D",
+        "text": "extends-a"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "Composition builds behaviour from contained objects (has-a).",
+    "points": 1
+  },
+  {
+    "id": "oop-006",
+    "skill_tag": "OOP",
+    "difficulty": "hard",
+    "prompt": "What does the Liskov Substitution Principle state?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Classes should have a single responsibility"
+      },
+      {
+        "key": "B",
+        "text": "Subtypes must be substitutable for their base types without breaking correctness"
+      },
+      {
+        "key": "C",
+        "text": "Interfaces should be small"
+      },
+      {
+        "key": "D",
+        "text": "Depend on abstractions, not concretions"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "Code using a base type must keep working with any subtype.",
+    "points": 1
+  },
+  {
+    "id": "oop-007",
+    "skill_tag": "OOP",
+    "difficulty": "easy",
+    "prompt": "What is a constructor for?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Destroying an object"
+      },
+      {
+        "key": "B",
+        "text": "Initialising a new object's state"
+      },
+      {
+        "key": "C",
+        "text": "Importing modules"
+      },
+      {
+        "key": "D",
+        "text": "Printing the object"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "The constructor sets up the initial state of an instance.",
+    "points": 1
+  }
+]

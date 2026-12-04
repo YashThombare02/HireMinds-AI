@@ -1,0 +1,191 @@
+[
+  {
+    "id": "re-001",
+    "skill_tag": "React",
+    "difficulty": "easy",
+    "prompt": "Which hook adds local state to a function component?",
+    "options": [
+      {
+        "key": "A",
+        "text": "useEffect"
+      },
+      {
+        "key": "B",
+        "text": "useRef"
+      },
+      {
+        "key": "C",
+        "text": "useContext"
+      },
+      {
+        "key": "D",
+        "text": "useState"
+      }
+    ],
+    "correct_answer": "D",
+    "explanation": "useState returns the current value and a setter.",
+    "points": 1
+  },
+  {
+    "id": "re-002",
+    "skill_tag": "React",
+    "difficulty": "easy",
+    "prompt": "What is the purpose of the `key` prop when rendering lists?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Styling list items"
+      },
+      {
+        "key": "B",
+        "text": "Helping React identify items between renders"
+      },
+      {
+        "key": "C",
+        "text": "Encrypting the data"
+      },
+      {
+        "key": "D",
+        "text": "Sorting the list"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "Stable keys let React reconcile list items correctly.",
+    "points": 1
+  },
+  {
+    "id": "re-003",
+    "skill_tag": "React",
+    "difficulty": "medium",
+    "prompt": "When does `useEffect(fn, [])` run `fn`?",
+    "options": [
+      {
+        "key": "A",
+        "text": "On every render"
+      },
+      {
+        "key": "B",
+        "text": "After the initial render only"
+      },
+      {
+        "key": "C",
+        "text": "Before the first render"
+      },
+      {
+        "key": "D",
+        "text": "Only when props change"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "An empty dependency array runs the effect once after mount.",
+    "points": 1
+  },
+  {
+    "id": "re-004",
+    "skill_tag": "React",
+    "difficulty": "medium",
+    "prompt": "With count = 0, a handler calls `setCount(count + 1)` three times. What is count after the re-render?",
+    "options": [
+      {
+        "key": "A",
+        "text": "0"
+      },
+      {
+        "key": "B",
+        "text": "1"
+      },
+      {
+        "key": "C",
+        "text": "2"
+      },
+      {
+        "key": "D",
+        "text": "3"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "All three calls use the same stale count (0), so the result is 1. Use `setCount(c => c + 1)` to accumulate.",
+    "points": 1
+  },
+  {
+    "id": "re-005",
+    "skill_tag": "React",
+    "difficulty": "medium",
+    "prompt": "Which statement about props is true?",
+    "options": [
+      {
+        "key": "A",
+        "text": "A child may mutate its props"
+      },
+      {
+        "key": "B",
+        "text": "Props are read-only for the receiving component"
+      },
+      {
+        "key": "C",
+        "text": "Props are the same as state"
+      },
+      {
+        "key": "D",
+        "text": "Props can only be strings"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "Data flows down; a child must not modify its props.",
+    "points": 1
+  },
+  {
+    "id": "re-006",
+    "skill_tag": "React",
+    "difficulty": "hard",
+    "prompt": "What does `useCallback` memoise?",
+    "options": [
+      {
+        "key": "A",
+        "text": "A computed value"
+      },
+      {
+        "key": "B",
+        "text": "A component's render output"
+      },
+      {
+        "key": "C",
+        "text": "A function's identity between renders"
+      },
+      {
+        "key": "D",
+        "text": "A network request"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "useCallback returns a stable function reference; useMemo memoises a value.",
+    "points": 1
+  },
+  {
+    "id": "re-007",
+    "skill_tag": "React",
+    "difficulty": "easy",
+    "prompt": "How do you embed a JavaScript expression inside JSX?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Using {} curly braces"
+      },
+      {
+        "key": "B",
+        "text": "Using [[ ]]"
+      },
+      {
+        "key": "C",
+        "text": "Using <% %>"
+      },
+      {
+        "key": "D",
+        "text": "Using ${} only"
+      }
+    ],
+    "correct_answer": "A",
+    "explanation": "JSX expressions go inside curly braces.",
+    "points": 1
+  }
+]

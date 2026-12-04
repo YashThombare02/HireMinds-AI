@@ -1,0 +1,191 @@
+[
+  {
+    "id": "py-001",
+    "skill_tag": "Python",
+    "difficulty": "easy",
+    "prompt": "What does `len([1, 2, 3][1:])` return?",
+    "options": [
+      {
+        "key": "A",
+        "text": "1"
+      },
+      {
+        "key": "B",
+        "text": "2"
+      },
+      {
+        "key": "C",
+        "text": "3"
+      },
+      {
+        "key": "D",
+        "text": "4"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "Slicing from index 1 gives [2, 3], which has length 2.",
+    "points": 1
+  },
+  {
+    "id": "py-002",
+    "skill_tag": "Python",
+    "difficulty": "easy",
+    "prompt": "Which of these Python types is immutable?",
+    "options": [
+      {
+        "key": "A",
+        "text": "list"
+      },
+      {
+        "key": "B",
+        "text": "dict"
+      },
+      {
+        "key": "C",
+        "text": "tuple"
+      },
+      {
+        "key": "D",
+        "text": "set"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "Tuples cannot be changed after creation; lists, dicts and sets can.",
+    "points": 1
+  },
+  {
+    "id": "py-003",
+    "skill_tag": "Python",
+    "difficulty": "medium",
+    "prompt": "After `def f(x, acc=[]): acc.append(x); return acc`, what does the second call `f(1); f(2)` return?",
+    "options": [
+      {
+        "key": "A",
+        "text": "[2]"
+      },
+      {
+        "key": "B",
+        "text": "[1]"
+      },
+      {
+        "key": "C",
+        "text": "[]"
+      },
+      {
+        "key": "D",
+        "text": "[1, 2]"
+      }
+    ],
+    "correct_answer": "D",
+    "explanation": "The default list is created once at definition time and shared across calls.",
+    "points": 1
+  },
+  {
+    "id": "py-004",
+    "skill_tag": "Python",
+    "difficulty": "medium",
+    "prompt": "What does `print(bool([]), bool('0'))` print?",
+    "options": [
+      {
+        "key": "A",
+        "text": "True True"
+      },
+      {
+        "key": "B",
+        "text": "False True"
+      },
+      {
+        "key": "C",
+        "text": "False False"
+      },
+      {
+        "key": "D",
+        "text": "True False"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "An empty list is falsy; the non-empty string '0' is truthy.",
+    "points": 1
+  },
+  {
+    "id": "py-005",
+    "skill_tag": "Python",
+    "difficulty": "medium",
+    "prompt": "Which keyword lets a function produce values lazily one at a time?",
+    "options": [
+      {
+        "key": "A",
+        "text": "return"
+      },
+      {
+        "key": "B",
+        "text": "lambda"
+      },
+      {
+        "key": "C",
+        "text": "yield"
+      },
+      {
+        "key": "D",
+        "text": "await"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "`yield` turns a function into a generator that produces values on demand.",
+    "points": 1
+  },
+  {
+    "id": "py-006",
+    "skill_tag": "Python",
+    "difficulty": "hard",
+    "prompt": "What does `[f() for f in [lambda: i for i in range(3)]]` evaluate to?",
+    "options": [
+      {
+        "key": "A",
+        "text": "[0, 1, 2]"
+      },
+      {
+        "key": "B",
+        "text": "[2, 2, 2]"
+      },
+      {
+        "key": "C",
+        "text": "[0, 0, 0]"
+      },
+      {
+        "key": "D",
+        "text": "It raises NameError"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "Closures capture the variable i, not its value, so all see the final value 2.",
+    "points": 1
+  },
+  {
+    "id": "py-007",
+    "skill_tag": "Python",
+    "difficulty": "easy",
+    "prompt": "Which block always runs, whether or not an exception occurred?",
+    "options": [
+      {
+        "key": "A",
+        "text": "else"
+      },
+      {
+        "key": "B",
+        "text": "except"
+      },
+      {
+        "key": "C",
+        "text": "catch"
+      },
+      {
+        "key": "D",
+        "text": "finally"
+      }
+    ],
+    "correct_answer": "D",
+    "explanation": "`finally` runs on both success and failure.",
+    "points": 1
+  }
+]
