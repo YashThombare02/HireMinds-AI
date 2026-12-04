@@ -135,3 +135,89 @@ def test_keyword_stuffed_resume_scores_well_below_genuine():
     genuine = scoring.score(parse(RESUME, TODAY), job(), resume_text=RESUME, use_semantic=False)["ats_score"]
     fake = scoring.score(parse(stuffed, TODAY), job(), resume_text=stuffed, use_semantic=False)["ats_score"]
     assert genuine - fake >= 25
+
+
+# ---- readiness ------------------------------------------------------------------------------------------------
+from app.resume_ai import readiness  # noqa: E402
+
+
+def _fitz_pdf(draw):
+    import fitz
+
+    doc = fitz.open()
+    page = doc.new_page(width=595, height=842)
+    draw(page)
+    return doc.tobytes()
+
+
+def _lines(n=40):
+    return [f"Line {i} of resume text" for i in range(n)]
+
+
+def test_readiness_clean_text_resume_scores_high_and_is_serialisable():
+    rep = readiness.assess(RESUME, parse(RESUME, TODAY))
+    assert rep["score"] >= 80 and rep["layout_checked"] is False
+    json.dumps(rep)
+
+
+def test_readiness_flags_missing_basics_with_ranked_fixes():
+    text = "Some Person\n\nI like computers and have used them for many years in various places.\n" * 6
+    rep = readiness.assess(text, parse(text, TODAY))
+    ids = {c["id"] for c in rep["checks"] if c["status"] != "pass"}
+    assert {"contact_email", "section_headings"} <= ids
+    ranks = [readiness.IMPACT_RANK[s["impact"]] for s in rep["suggestions"]]
+    assert ranks == sorted(ranks, reverse=True) and len(rep["quick_wins"]) <= 3
+
+
+def test_readiness_mixed_date_formats_warn():
+    text = RESUME.replace("Mar 2022 - Present", "03/2022 - Present")
+    c = next(c for c in readiness.assess(text, parse(text, TODAY))["checks"] if c["id"] == "date_consistency")
+    assert c["status"] in ("warn", "fail")
+
+
+def test_readiness_two_column_pdf_is_flagged_and_single_is_not():
+    import fitz
+
+    def two(page):
+        page.insert_textbox(fitz.Rect(30, 40, 200, 800), "\n".join(_lines()), fontsize=8)
+        page.insert_textbox(fitz.Rect(230, 40, 565, 800), "\n".join(_lines()), fontsize=8)
+
+    def one(page):
+        page.insert_textbox(fitz.Rect(40, 40, 555, 800), "\n".join(_lines()), fontsize=8)
+
+    assert any(p["two_column"] for p in readiness.inspect_pdf(_fitz_pdf(two))["pages"])
+    assert not any(p["two_column"] for p in readiness.inspect_pdf(_fitz_pdf(one))["pages"])
+
+
+def test_readiness_contact_in_page_header_is_flagged():
+    def draw(page):
+        page.insert_text((40, 20), "jane@example.com | +91 90000 10137", fontsize=8)
+        page.insert_textbox(__import__("fitz").Rect(40, 60, 555, 800), "\n".join(_lines()), fontsize=8)
+
+    layout = readiness.inspect_pdf(_fitz_pdf(draw))
+    rep = readiness.assess(RESUME, parse(RESUME, TODAY), layout)
+    assert next(c for c in rep["checks"] if c["id"] == "header_footer")["status"] == "fail"
+
+
+def test_readiness_scanned_pdf_is_flagged():
+    import fitz
+
+    def draw(page):
+        pix = fitz.Pixmap(fitz.csRGB, fitz.IRect(0, 0, 200, 200), False)
+        pix.set_rect(pix.irect, (200, 200, 200))
+        page.insert_image(page.rect, pixmap=pix)
+
+    layout = readiness.inspect_pdf(_fitz_pdf(draw))
+    rep = readiness.assess("", parse("", TODAY), layout)
+    assert any(c["id"] in ("text_layer", "scanned_pages") and c["status"] == "fail" for c in rep["checks"])
+
+
+def test_v2_breakdown_satisfies_the_api_response_schema(monkeypatch):
+    """The endpoint validates the breakdown against AtsBreakdown; a v2 result missing a required field is a 500."""
+    from app.schemas.ats import AtsBreakdown
+    from app.services import ats_service
+
+    resume = SimpleNamespace(raw_text=RESUME, parsed_resume=None, parser_version=None, is_reviewed_by_candidate=False,
+                             extracted_skills=[], extracted_education=[], extracted_experience={}, extracted_projects=[])
+    result = ats_service._compute_v2(resume, job(), use_semantic=False)
+    AtsBreakdown(**result["breakdown"])
