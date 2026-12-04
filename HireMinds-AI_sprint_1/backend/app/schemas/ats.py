@@ -76,6 +76,10 @@ class AtsBreakdown(BaseModel):
     data_verification: str
     status: str
     confidence: str
+    # V5 additions: requirement-level evidence and the section comparison. Optional so
+    # scores stored before V5 still validate.
+    requirement_matches: Optional[Dict[str, Any]] = None
+    section_comparison: Optional[List[Dict[str, Any]]] = None
 
 
 class AtsScoreResponse(BaseModel):

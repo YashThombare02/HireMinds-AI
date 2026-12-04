@@ -8,7 +8,8 @@ import { Alert } from '../../components/ui/Alert';
 import { LoadingSpinner } from '../../components/ui/LoadingSpinner';
 import { EmptyState } from '../../components/ui/EmptyState';
 import { resumeService } from '../../services/resumeService';
-import { Resume } from '../../types';
+import type { ResumeDetail } from '../../types/resume';
+import { formatDuration } from '../../components/resume/sections';
 import {
   FileText,
   UploadCloud,
@@ -17,6 +18,7 @@ import {
   Eye,
   AlertCircle,
   FileCheck,
+  Sparkles,
 } from 'lucide-react';
 import { getErrorMessage } from '../../services/api';
 
@@ -24,7 +26,7 @@ export const ResumeManagementPage: React.FC = () => {
   const navigate = useNavigate();
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const [resumes, setResumes] = useState<Resume[]>([]);
+  const [resumes, setResumes] = useState<ResumeDetail[]>([]);
   const [loading, setLoading] = useState(true);
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -199,6 +201,7 @@ export const ResumeManagementPage: React.FC = () => {
                 <tr>
                   <th className="py-3 px-3">Filename</th>
                   <th className="py-3 px-3">Size</th>
+                  <th className="py-3 px-3">Parse Status</th>
                   <th className="py-3 px-3">Extracted Skills</th>
                   <th className="py-3 px-3">Review Status</th>
                   <th className="py-3 px-3">Uploaded</th>
@@ -213,6 +216,20 @@ export const ResumeManagementPage: React.FC = () => {
                       <span className="truncate max-w-xs">{r.filename}</span>
                     </td>
                     <td className="py-3.5 px-3 text-slate-400">{formatFileSize(r.file_size)}</td>
+                    <td className="py-3.5 px-3">
+                      {r.parsed_resume ? (
+                        <div className="flex flex-col gap-1">
+                          <Badge size="sm" variant="success">Parsed</Badge>
+                          {formatDuration(r.total_experience_months) && (
+                            <span className="text-[11px] text-slate-500">
+                              {formatDuration(r.total_experience_months)} experience
+                            </span>
+                          )}
+                        </div>
+                      ) : (
+                        <Badge size="sm" variant="neutral">Basic parse</Badge>
+                      )}
+                    </td>
                     <td className="py-3.5 px-3">
                       <span className="font-semibold text-slate-200">
                         {r.extracted_skills?.length || 0}
@@ -245,8 +262,17 @@ export const ResumeManagementPage: React.FC = () => {
                         </Button>
                         <Button
                           size="sm"
+                          variant="outline"
+                          onClick={() => navigate(`/candidate/resumes/${r.id}/jobs`)}
+                          leftIcon={<Sparkles className="w-3.5 h-3.5" />}
+                        >
+                          Jobs For You
+                        </Button>
+                        <Button
+                          size="sm"
                           variant="ghost"
                           onClick={() => handleDelete(r.id, r.filename)}
+                          aria-label={`Delete ${r.filename}`}
                           className="text-rose-400 hover:text-rose-300 hover:bg-rose-950/20"
                         >
                           <Trash2 className="w-3.5 h-3.5" />

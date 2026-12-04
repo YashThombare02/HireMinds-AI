@@ -10,14 +10,14 @@ import { Input } from '../../components/ui/Input';
 import { LoadingSpinner } from '../../components/ui/LoadingSpinner';
 import { resumeService } from '../../services/resumeService';
 import { reportService } from '../../services/reportService';
-import { Resume, ResumeDiagnosticReport } from '../../types';
+import { ResumeDiagnosticReport } from '../../types';
+import type { ResumeCorrection, ResumeDetail } from '../../types/resume';
+import { ParsedSections } from '../../components/resume/ParsedSections';
+import { SuggestionsPanel } from '../../components/resume/SuggestionsPanel';
 import {
   FileText,
   CheckCircle2,
   Edit3,
-  GraduationCap,
-  Briefcase,
-  FolderGit2,
   Sparkles,
   ArrowLeft,
   Plus,
@@ -31,7 +31,7 @@ export const ResumeDetailPage: React.FC = () => {
   const { resumeId } = useParams<{ resumeId: string }>();
   const navigate = useNavigate();
 
-  const [resume, setResume] = useState<Resume | null>(null);
+  const [resume, setResume] = useState<ResumeDetail | null>(null);
   const [diagnostic, setDiagnostic] = useState<ResumeDiagnosticReport | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -42,6 +42,8 @@ export const ResumeDetailPage: React.FC = () => {
   const [skillsList, setSkillsList] = useState<string[]>([]);
   const [newSkillInput, setNewSkillInput] = useState('');
   const [savingSkills, setSavingSkills] = useState(false);
+  // Bumped after every successful save so the suggestions panel refetches.
+  const [suggestionsKey, setSuggestionsKey] = useState(0);
 
   const fetchResumeData = async () => {
     if (!resumeId) return;
@@ -87,10 +89,16 @@ export const ResumeDetailPage: React.FC = () => {
     setSavingSkills(true);
     setError(null);
     try {
-      const updated = await resumeService.reviewAndCorrect(resume.id, {
-        skills: skillsList,
-      });
+      // The backend replaces candidate_corrected_data wholesale, so carry over
+      // any section corrections the candidate already saved.
+      const saved = resume.candidate_corrected_data;
+      const payload: ResumeCorrection = { skills: skillsList };
+      if (saved?.education) payload.education = saved.education;
+      if (saved?.projects) payload.projects = saved.projects;
+      if (saved?.experience) payload.experience = saved.experience;
+      const updated = await resumeService.reviewAndCorrect(resume.id, payload);
       setResume(updated);
+      setSuggestionsKey((k) => k + 1);
       setIsEditModalOpen(false);
       setSuccessMsg('Resume skills updated and verified successfully! Your verification bonus is now active.');
       // Refresh diagnostic
@@ -100,6 +108,15 @@ export const ResumeDetailPage: React.FC = () => {
       setError(getErrorMessage(err));
     } finally {
       setSavingSkills(false);
+    }
+  };
+
+  const handleSectionsSaved = (updated: ResumeDetail) => {
+    setResume(updated);
+    setSuggestionsKey((k) => k + 1);
+    setSuccessMsg('Resume sections updated and verified successfully.');
+    if (updated.id) {
+      reportService.getResumeDiagnostic(updated.id).then(setDiagnostic).catch(() => undefined);
     }
   };
 
@@ -158,9 +175,16 @@ export const ResumeDetailPage: React.FC = () => {
           <Button
             variant="secondary"
             size="sm"
+            onClick={() => navigate(`/candidate/resumes/${resume.id}/jobs`)}
+          >
+            Jobs For You
+          </Button>
+          <Button
+            variant="outline"
+            size="sm"
             onClick={() => navigate('/candidate/jobs')}
           >
-            Find Matching Jobs
+            Browse All Jobs
           </Button>
         </div>
       </div>
@@ -257,109 +281,12 @@ export const ResumeDetailPage: React.FC = () => {
             )}
           </Card>
 
-          {/* Extracted Work Experience */}
-          <Card>
-            <CardHeader
-              title={
-                <div className="flex items-center gap-2">
-                  <Briefcase className="w-4 h-4 text-cyan-400" />
-                  <span>Work & Professional Experience</span>
-                </div>
-              }
-              subtitle="Roles and tenure parsed from resume text"
-            />
-
-            {resume.extracted_experience?.roles && resume.extracted_experience.roles.length > 0 ? (
-              <div className="space-y-3">
-                <div className="flex items-center gap-2 text-xs text-slate-300">
-                  <span className="text-slate-500">Estimated Tenure:</span>
-                  <span className="font-semibold text-cyan-400">
-                    {resume.extracted_experience.years !== undefined
-                      ? `${resume.extracted_experience.years} years`
-                      : 'Not specified'}
-                  </span>
-                </div>
-                <div className="space-y-1.5">
-                  <p className="text-xs text-slate-400 font-medium">Identified Roles:</p>
-                  <div className="flex flex-wrap gap-1.5">
-                    {resume.extracted_experience.roles.map((role, idx) => (
-                      <Badge key={idx} variant="cyan" size="sm">
-                        {role}
-                      </Badge>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            ) : (
-              <p className="text-xs text-slate-500 italic">
-                No distinct roles were parsed from the experience section.
-              </p>
-            )}
-          </Card>
-
-          {/* Extracted Education */}
-          <Card>
-            <CardHeader
-              title={
-                <div className="flex items-center gap-2">
-                  <GraduationCap className="w-4 h-4 text-emerald-400" />
-                  <span>Education & Academic Credentials</span>
-                </div>
-              }
-              subtitle="Degree patterns, graduation years, and GPAs"
-            />
-
-            {resume.extracted_education && resume.extracted_education.length > 0 ? (
-              <div className="divide-y divide-slate-800/60">
-                {resume.extracted_education.map((edu, idx) => (
-                  <div key={idx} className="py-2.5 first:pt-0 last:pb-0">
-                    <div className="flex items-center justify-between">
-                      <h5 className="text-xs font-semibold text-slate-200">
-                        {edu.degree || 'Degree credential'}
-                      </h5>
-                      {edu.year && <Badge size="sm" variant="neutral">{edu.year}</Badge>}
-                    </div>
-                    {edu.institution && (
-                      <p className="text-xs text-slate-400 mt-0.5">{edu.institution}</p>
-                    )}
-                    {(edu.cgpa || edu.percentage) && (
-                      <p className="text-[11px] text-emerald-400 mt-1">
-                        Score: {edu.cgpa ? `CGPA ${edu.cgpa}` : `${edu.percentage}%`}
-                      </p>
-                    )}
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <p className="text-xs text-slate-500 italic">
-                No formal educational degree patterns detected.
-              </p>
-            )}
-          </Card>
-
-          {/* Extracted Projects */}
-          {resume.extracted_projects && resume.extracted_projects.length > 0 && (
-            <Card>
-              <CardHeader
-                title={
-                  <div className="flex items-center gap-2">
-                    <FolderGit2 className="w-4 h-4 text-amber-400" />
-                    <span>Projects & Implementations</span>
-                  </div>
-                }
-              />
-              <div className="space-y-3">
-                {resume.extracted_projects.map((proj, idx) => (
-                  <div key={idx} className="p-3 rounded-lg border border-slate-800 bg-slate-950/40">
-                    <h5 className="text-xs font-semibold text-slate-200">{proj.title}</h5>
-                    {proj.description && (
-                      <p className="text-xs text-slate-400 mt-1">{proj.description}</p>
-                    )}
-                  </div>
-                ))}
-              </div>
-            </Card>
-          )}
+          {/* Parsed sections: experience, education, projects, certifications (editable) */}
+          <ParsedSections
+            resume={resume}
+            skills={currentSkills || []}
+            onSaved={handleSectionsSaved}
+          />
         </div>
 
         {/* Right 1 Col: Recommendations & Summary */}
@@ -382,6 +309,8 @@ export const ResumeDetailPage: React.FC = () => {
               </div>
             )}
           </Card>
+
+          <SuggestionsPanel resumeId={resume.id} refreshKey={suggestionsKey} />
 
           {/* Raw Text View */}
           <Card>
@@ -423,6 +352,7 @@ export const ResumeDetailPage: React.FC = () => {
           <div className="flex gap-2">
             <Input
               type="text"
+              aria-label="Add a skill"
               placeholder="e.g. Kubernetes, React, GraphQL"
               value={newSkillInput}
               onChange={(e) => setNewSkillInput(e.target.value)}
@@ -458,6 +388,7 @@ export const ResumeDetailPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => handleRemoveSkill(skill)}
+                    aria-label={`Remove skill ${skill}`}
                     className="hover:text-rose-400 cursor-pointer"
                   >
                     <X className="w-3 h-3" />
