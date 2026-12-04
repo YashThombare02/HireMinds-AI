@@ -24,6 +24,7 @@ import {
   Code,
   CircleSlash,
 } from 'lucide-react';
+import { parseServerDate } from '../../utils/datetime';
 
 export const CandidateAssessmentsPage: React.FC = () => {
   const navigate = useNavigate();
@@ -58,7 +59,7 @@ export const CandidateAssessmentsPage: React.FC = () => {
     const isCompleted = isDone(ass);
     const isInProgress = ass.attempt_status === 'in_progress';
     const partial = ass.attempt_status === 'partially_evaluated';
-    const expires = ass.invite_expires_at ? new Date(ass.invite_expires_at) : null;
+    const expires = ass.invite_expires_at ? parseServerDate(ass.invite_expires_at) : null;
     const expired = expires !== null && expires.getTime() < Date.now();
     return (
                 <Card

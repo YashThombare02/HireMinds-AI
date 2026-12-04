@@ -27,6 +27,7 @@ import {
   AlertTriangle,
   Layers,
 } from 'lucide-react';
+import { parseServerDate } from '../../utils/datetime';
 
 export const JobDetailPage: React.FC = () => {
   const { jobId } = useParams<{ jobId: string }>();
@@ -178,7 +179,7 @@ export const JobDetailPage: React.FC = () => {
                 <span className="text-slate-600">•</span>
                 <span className="flex items-center gap-1.5 text-slate-400">
                   <Clock className="w-4 h-4 text-slate-500" />
-                  Posted {new Date(job.created_at).toLocaleDateString()}
+                  Posted {parseServerDate(job.created_at).toLocaleDateString()}
                 </span>
               </div>
             </div>
@@ -197,7 +198,7 @@ export const JobDetailPage: React.FC = () => {
                     </span>
                   </div>
                   <div className="text-[10px] text-slate-500 mt-0.5">
-                    Applied {new Date(existingApplication.created_at).toLocaleDateString()}
+                    Applied {parseServerDate(existingApplication.created_at).toLocaleDateString()}
                   </div>
                 </div>
               ) : isRecruiter ? (
@@ -479,7 +480,7 @@ export const JobDetailPage: React.FC = () => {
                   >
                     {resumes.map((r) => (
                       <option key={r.id} value={r.id}>
-                        {r.filename} (Uploaded {new Date(r.created_at).toLocaleDateString()})
+                        {r.filename} (Uploaded {parseServerDate(r.created_at).toLocaleDateString()})
                         {r.is_reviewed_by_candidate ? ' — [Verified]' : ''}
                       </option>
                     ))}

@@ -27,6 +27,7 @@ import {
 import { getErrorMessage } from '../../services/api';
 import { PipelineStatusBadge } from '../../components/pipeline/StatusBadge';
 import { RecommendedJobsPanel, ResumeSuggestionsPanel } from '../../components/pipeline/ResumeInsightPanels';
+import { parseServerDate } from '../../utils/datetime';
 
 export const CandidateDashboard: React.FC = () => {
   const { user } = useAuth();
@@ -69,7 +70,7 @@ export const CandidateDashboard: React.FC = () => {
 
   // Newest resume drives the recommendation and suggestion panels.
   const latestResume = [...resumes].sort(
-    (a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
+    (a, b) => parseServerDate(b.created_at).getTime() - parseServerDate(a.created_at).getTime()
   )[0];
 
   if (loading) {
@@ -212,7 +213,7 @@ export const CandidateDashboard: React.FC = () => {
                           {app.job?.company_name || (app as { company_name?: string }).company_name || 'Company'}
                         </td>
                         <td className="py-3 px-3 text-slate-400">
-                          {new Date(app.created_at).toLocaleDateString()}
+                          {parseServerDate(app.created_at).toLocaleDateString()}
                         </td>
                         <td className="py-3 px-3">
                           <PipelineStatusBadge status={app.status} />
@@ -364,7 +365,7 @@ export const CandidateDashboard: React.FC = () => {
                     <div className="flex items-center gap-2 text-[11px] text-slate-400">
                       <span>{r.extracted_skills?.length || 0} skills extracted</span>
                       <span>•</span>
-                      <span>{new Date(r.created_at).toLocaleDateString()}</span>
+                      <span>{parseServerDate(r.created_at).toLocaleDateString()}</span>
                     </div>
                   </div>
                 ))}

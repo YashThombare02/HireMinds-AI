@@ -4,6 +4,7 @@ import { Bell, CheckCheck } from 'lucide-react';
 import { notificationService } from '../../services/notificationService';
 import { getErrorMessage } from '../../services/api';
 import type { AppNotification } from '../../types/pipeline';
+import { parseServerDate } from '../../utils/datetime';
 
 const POLL_MS = 60_000;
 
@@ -163,7 +164,7 @@ export const NotificationBell: React.FC = () => {
                             {n.title}
                           </p>
                           <p className="text-[11px] text-slate-400 mt-0.5 line-clamp-2">{n.message}</p>
-                          <p className="text-[10px] text-slate-500 mt-1">{new Date(n.created_at).toLocaleString()}</p>
+                          <p className="text-[10px] text-slate-500 mt-1">{parseServerDate(n.created_at).toLocaleString()}</p>
                         </div>
                       </div>
                     </button>

@@ -13,6 +13,7 @@ import type { PaginatedApplications, PipelineApplication, PipelineStatus } from 
 import { PipelineStatusBadge } from './StatusBadge';
 import { OverrideModal } from './OverrideModal';
 import { STATUS_LABELS } from './stages';
+import { parseServerDate } from '../../utils/datetime';
 
 const PAGE_SIZE = 10;
 const STATUS_OPTIONS = Object.keys(STATUS_LABELS) as PipelineStatus[];
@@ -251,7 +252,7 @@ export const ApplicantsPanel: React.FC<ApplicantsPanelProps> = ({ jobId, require
                       </div>
                       <div className="text-[11px] text-slate-400">{a.candidate_email}</div>
                       <div className="text-[10px] text-slate-500 mt-0.5">
-                        Applied {new Date(a.created_at).toLocaleDateString()}
+                        Applied {parseServerDate(a.created_at).toLocaleDateString()}
                       </div>
                     </td>
                     <td className="py-3 px-3">
