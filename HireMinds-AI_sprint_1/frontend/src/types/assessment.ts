@@ -8,6 +8,7 @@ export type AttemptStatus = 'in_progress' | 'submitted' | 'evaluated' | 'partial
 export interface AssessmentOption {
   key: string;
   text: string;
+  label?: string;
 }
 
 export interface AssessmentTestCase {

@@ -119,6 +119,8 @@ class JobApplicationResponse(BaseModel):
     stage_failed: Optional[str] = None
     pipeline_flag: Optional[str] = None
     skill_match: Optional[Dict[str, Any]] = None
+    # Latest official interview for this application (recruiter list only), so the UI can link to results.
+    interview_session_id: Optional[int] = None
 
     model_config = ConfigDict(from_attributes=True)
 

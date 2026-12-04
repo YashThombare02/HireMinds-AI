@@ -1190,6 +1190,9 @@ def _serialize_for_attempt(
         # Option keys stay attached to their text, so grading is unchanged; only
         # the order in which they are displayed differs per candidate.
         random.Random(f"{_attempt_seed(attempt)}:{question.id}").shuffle(data["options"])
+        # Display letters follow the shown order (A, B, C...) while "key" stays the graded id,
+        # so a shuffled question never reads "C, A, D, B".
+        data["options"] = [{**opt, "label": chr(ord("A") + i)} for i, opt in enumerate(data["options"])]
     return data
 
 

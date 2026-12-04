@@ -400,7 +400,7 @@ export const AssessmentRunnerPage: React.FC = () => {
                           className="mt-1 text-indigo-600 focus:ring-indigo-500"
                         />
                         <div className="text-sm">
-                          <strong className="text-slate-200 mr-2">{option.key}.</strong>
+                          <strong className="text-slate-200 mr-2">{option.label ?? option.key}.</strong>
                           {option.text}
                         </div>
                       </label>

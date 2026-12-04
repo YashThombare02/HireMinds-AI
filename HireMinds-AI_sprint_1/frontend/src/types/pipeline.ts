@@ -54,6 +54,7 @@ export interface PipelineApplication {
   screening_score?: number | null;
   stage_failed?: string | null;
   pipeline_flag?: string | null;
+  interview_session_id?: number | null;
   skill_match?: SkillMatch | null;
 }
 
