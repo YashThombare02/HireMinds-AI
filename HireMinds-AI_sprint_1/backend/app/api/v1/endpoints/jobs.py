@@ -4,7 +4,7 @@ Supports recruiter job CRUD, candidate browsing/filtering, applications, and sta
 """
 import math
 from typing import Optional, List
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query, status
 from sqlalchemy.orm import Session
 from sqlalchemy import or_, func
 
@@ -28,6 +28,7 @@ from app.schemas.job import (
     JobApplicationResponse,
     PaginatedApplicationsResponse,
 )
+from app.services import pipeline_service
 from app.services.skill_extractor import extract_skills_from_text
 
 router = APIRouter()
@@ -231,6 +232,7 @@ def delete_job(
 def apply_for_job(
     job_id: int,
     app_in: JobApplicationCreate,
+    background_tasks: BackgroundTasks,
     current_user: User = Depends(require_candidate),
     db: Session = Depends(get_db),
 ) -> JobApplicationResponse:
@@ -277,6 +279,10 @@ def apply_for_job(
     db.add(application)
     db.commit()
     db.refresh(application)
+
+    # Screen immediately (shortlist or not progressed). Never raises: a fault leaves
+    # the application as "applied" with a pipeline flag for the recruiter.
+    application = pipeline_service.screen_application(db, application, background_tasks)
 
     return JobApplicationResponse(
         id=application.id,
