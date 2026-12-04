@@ -1,49 +1,59 @@
-# Y9: local stack for demos. MySQL 8 + the FastAPI backend. Not run in CI (no Docker there);
-# bring it up with `docker compose up --build db api`. The frontend is served by `npm run dev`
-# on the host (Vite, port 5173), which is already in the default CORS list.
+# One command to run everything:   docker compose up --build
+# Then open http://localhost:8080  (API docs: http://localhost:8000/api/v1/docs)
 #
-# The backend applies migrations on start (`alembic upgrade head`), so a fresh volume works.
-# The coding sandbox shells out to the `docker` CLI; it is off by default
-# (CODING_SANDBOX_ENABLED) and needs the host socket mounted if you turn it on.
+# Settings come from a `.env` file next to this one (copy `.env.example`); every value has a
+# working default, so the stack starts with no .env at all. Without an LLM key the app still
+# runs; assessment and interview generation fall back to the question bank / deterministic scoring.
 services:
   db:
     image: mysql:8.0
+    restart: unless-stopped
     environment:
       MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-hireminds}
       MYSQL_DATABASE: hireminds_ai
     command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
-    ports:
-      - "3306:3306"
     volumes:
       - db_data:/var/lib/mysql
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p${DB_PASSWORD:-hireminds}"]
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -p$$MYSQL_ROOT_PASSWORD --silent"]
       interval: 5s
       timeout: 5s
-      retries: 20
+      retries: 30
+      start_period: 20s
 
   api:
-    image: python:3.11-slim
-    working_dir: /app
-    volumes:
-      - ./backend:/app
+    build: ./backend
+    restart: unless-stopped
     environment:
       DB_HOST: db
       DB_USER: root
       DB_PASSWORD: ${DB_PASSWORD:-hireminds}
       DB_NAME: hireminds_ai
       ENVIRONMENT: ${ENVIRONMENT:-development}
-      SECRET_KEY: ${SECRET_KEY:-change-me-in-development-only}
-      FRONTEND_BASE_URL: http://localhost:5173
-    command: >
-      sh -c "pip install --no-cache-dir -r requirements.txt &&
-             alembic upgrade head &&
-             uvicorn app.main:app --host 0.0.0.0 --port 8000"
+      SECRET_KEY: ${SECRET_KEY:-hireminds_super_secret_jwt_key_development_32chars}
+      FRONTEND_BASE_URL: http://localhost:${WEB_PORT:-8080}
+      LLM_PROVIDER: ${LLM_PROVIDER:-gemini}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+      ASSESSMENT_AUTO_SUBMIT_INTERVAL_SECONDS: ${ASSESSMENT_AUTO_SUBMIT_INTERVAL_SECONDS:-60}
+    volumes:
+      - uploads:/app/uploads
     ports:
       - "8000:8000"
     depends_on:
       db:
         condition: service_healthy
 
+  web:
+    build: ./frontend
+    restart: unless-stopped
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    depends_on:
+      - api
+
 volumes:
   db_data:
+  uploads:
