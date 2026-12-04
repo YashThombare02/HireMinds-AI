@@ -200,9 +200,10 @@ class Settings(BaseSettings):
 
     # ---- lane V settings ----
     # Taxonomy-driven skill extractor (boundary-safe phrases, typo tolerance,
-    # section weighting). Off by default so stored resumes and scores stay
-    # reproducible until the new extractor has been compared on the benchmark.
-    NEW_SKILL_EXTRACTOR_ENABLED: bool = False
+    # section weighting). ON by default since the V7 benchmark (docs/ACCURACY_REPORT.md):
+    # F1 0.849 vs 0.731 for the legacy extractor, at lower precision (0.763 vs 0.932).
+    # Set false to return to the legacy matcher; stored resumes keep their skills until re-parsed.
+    NEW_SKILL_EXTRACTOR_ENABLED: bool = True
     # Let the new extractor use the MiniLM model to recognise skill phrases that
     # are not in the taxonomy. Off by default: it is slower and only helps on
     # unseen wording; the extractor works fully offline without it.
