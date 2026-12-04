@@ -30,6 +30,10 @@ class ResumeResponse(BaseModel):
     extracted_education: List[Dict[str, Any]]
     extracted_experience: Dict[str, Any]
     extracted_projects: List[Dict[str, Any]]
+    # Added in V4; null for resumes uploaded before the structured parser existed.
+    parsed_resume: Optional[Dict[str, Any]] = None
+    total_experience_months: Optional[int] = None
+    parser_version: Optional[str] = None
     candidate_corrected_data: Optional[Dict[str, Any]] = None
     is_reviewed_by_candidate: bool
     created_at: datetime
