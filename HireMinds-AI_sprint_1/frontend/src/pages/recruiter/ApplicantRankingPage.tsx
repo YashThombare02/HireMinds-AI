@@ -8,6 +8,7 @@ import { Modal } from '../../components/ui/Modal';
 import { Alert } from '../../components/ui/Alert';
 import { LoadingSpinner } from '../../components/ui/LoadingSpinner';
 import { EmptyState } from '../../components/ui/EmptyState';
+import { ApplicantsPanel } from '../../components/pipeline/ApplicantsPanel';
 import { jobService } from '../../services/jobService';
 import { matchingService } from '../../services/matchingService';
 import { Job, AtsCandidateRanking, ApplicationStatus } from '../../types';
@@ -349,6 +350,13 @@ export const ApplicantRankingPage: React.FC = () => {
             </div>
           )}
         </Card>
+
+        {/* Pipeline applicants: skill/status filters, needs-a-look flags, overrides */}
+        <ApplicantsPanel
+          jobId={job.id}
+          requiredSkills={job.required_skills || []}
+          preferredSkills={job.preferred_skills || []}
+        />
 
         {/* Notes Modal */}
         <Modal

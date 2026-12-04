@@ -25,6 +25,8 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import { getErrorMessage } from '../../services/api';
+import { PipelineStatusBadge } from '../../components/pipeline/StatusBadge';
+import { RecommendedJobsPanel, ResumeSuggestionsPanel } from '../../components/pipeline/ResumeInsightPanels';
 
 export const CandidateDashboard: React.FC = () => {
   const { user } = useAuth();
@@ -65,20 +67,10 @@ export const CandidateDashboard: React.FC = () => {
     fetchDashboardData();
   }, []);
 
-  const getStatusBadge = (status: string) => {
-    switch (status) {
-      case 'accepted':
-      case 'shortlisted':
-        return <Badge variant="success">{status.replace('_', ' ')}</Badge>;
-      case 'rejected':
-        return <Badge variant="danger">{status}</Badge>;
-      case 'under_review':
-      case 'interview_scheduled':
-        return <Badge variant="primary">{status.replace('_', ' ')}</Badge>;
-      default:
-        return <Badge variant="neutral">{status.replace('_', ' ')}</Badge>;
-    }
-  };
+  // Newest resume drives the recommendation and suggestion panels.
+  const latestResume = [...resumes].sort(
+    (a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
+  )[0];
 
   if (loading) {
     return (
@@ -182,10 +174,10 @@ export const CandidateDashboard: React.FC = () => {
               subtitle="Current status of your candidate submissions"
               action={
                 <Link
-                  to="/candidate/jobs"
+                  to="/candidate/applications"
                   className="text-xs text-indigo-400 hover:text-indigo-300 font-medium flex items-center gap-1"
                 >
-                  Browse more <ArrowRight className="w-3 h-3" />
+                  Track progress <ArrowRight className="w-3 h-3" />
                 </Link>
               }
             />
@@ -214,15 +206,17 @@ export const CandidateDashboard: React.FC = () => {
                     {applications.slice(0, 5).map((app) => (
                       <tr key={app.id} className="hover:bg-slate-850/40 transition-colors">
                         <td className="py-3 px-3 font-medium text-slate-200">
-                          {app.job?.title || `Job #${app.job_id}`}
+                          {app.job?.title || (app as { job_title?: string }).job_title || `Job #${app.job_id}`}
                         </td>
                         <td className="py-3 px-3 text-slate-400">
-                          {app.job?.company_name || 'Company'}
+                          {app.job?.company_name || (app as { company_name?: string }).company_name || 'Company'}
                         </td>
                         <td className="py-3 px-3 text-slate-400">
                           {new Date(app.created_at).toLocaleDateString()}
                         </td>
-                        <td className="py-3 px-3">{getStatusBadge(app.status)}</td>
+                        <td className="py-3 px-3">
+                          <PipelineStatusBadge status={app.status} />
+                        </td>
                         <td className="py-3 px-3 text-right">
                           <Link
                             to={`/candidate/reports/${app.job_id}/${app.resume_id}`}
@@ -238,6 +232,8 @@ export const CandidateDashboard: React.FC = () => {
               </div>
             )}
           </Card>
+
+          {latestResume && <RecommendedJobsPanel resumeId={latestResume.id} />}
 
           {/* Quick Match, Mock Interview & Assessment Callout */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -375,6 +371,8 @@ export const CandidateDashboard: React.FC = () => {
               </div>
             )}
           </Card>
+
+          {latestResume && <ResumeSuggestionsPanel resumeId={latestResume.id} />}
 
           {/* Recent Mock Interviews */}
           <Card>

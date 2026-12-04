@@ -2,6 +2,7 @@
 import type { AppRoute } from './types';
 import { CandidateDashboard } from '../pages/candidate/CandidateDashboard';
 import { JobBrowsePage } from '../pages/candidate/JobBrowsePage';
+import { MyApplicationsPage } from '../pages/candidate/MyApplicationsPage';
 import { JobDetailPage } from '../pages/candidate/JobDetailPage';
 import { CandidateReportPage } from '../pages/candidate/CandidateReportPage';
 import { RecruiterDashboard } from '../pages/recruiter/RecruiterDashboard';
@@ -16,6 +17,7 @@ const recruiter: AppRoute['roles'] = ['recruiter', 'admin'];
 
 export const pipelineRoutes: AppRoute[] = [
   { path: '/candidate/dashboard', roles: candidate, element: <CandidateDashboard /> },
+  { path: '/candidate/applications', roles: candidate, element: <MyApplicationsPage /> },
   { path: '/candidate/jobs', roles: candidateOrRecruiter, element: <JobBrowsePage /> },
   { path: '/candidate/jobs/:jobId', roles: candidateOrRecruiter, element: <JobDetailPage /> },
   { path: '/candidate/reports/:jobId/:resumeId', roles: candidate, element: <CandidateReportPage /> },
