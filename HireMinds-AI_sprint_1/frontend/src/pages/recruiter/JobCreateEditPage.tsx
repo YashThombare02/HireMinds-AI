@@ -7,7 +7,13 @@ import { Input } from '../../components/ui/Input';
 import { Alert } from '../../components/ui/Alert';
 import { LoadingSpinner } from '../../components/ui/LoadingSpinner';
 import { jobService } from '../../services/jobService';
-import { Job } from '../../types';
+import type { JobWithPipeline } from '../../types/pipeline';
+import {
+  DEFAULT_PIPELINE_VALUES,
+  PipelineSettingsForm,
+  validatePipelineSettings,
+} from '../../components/pipeline/PipelineSettingsForm';
+import type { PipelineSettingsValues } from '../../components/pipeline/PipelineSettingsForm';
 import { getErrorMessage } from '../../services/api';
 import {
   Briefcase,
@@ -41,6 +47,9 @@ export const JobCreateEditPage: React.FC = () => {
   );
   const [description, setDescription] = useState('');
   const [isActive, setIsActive] = useState(true);
+  const [pipeline, setPipeline] = useState<PipelineSettingsValues>(DEFAULT_PIPELINE_VALUES);
+  const pipelineErrors = validatePipelineSettings(pipeline);
+  const [showPipelineErrors, setShowPipelineErrors] = useState(false);
 
   // Skills
   const [requiredSkills, setRequiredSkills] = useState<string[]>([]);
@@ -59,7 +68,7 @@ export const JobCreateEditPage: React.FC = () => {
     setLoading(true);
     setError(null);
     try {
-      const data = await jobService.getJob(id);
+      const data: JobWithPipeline = await jobService.getJob(id);
       setTitle(data.title);
       setCompanyName(data.company_name);
       setLocation(data.location);
@@ -70,6 +79,11 @@ export const JobCreateEditPage: React.FC = () => {
       setIsActive(data.is_active);
       setRequiredSkills(data.required_skills || []);
       setPreferredSkills(data.preferred_skills || []);
+      setPipeline({
+        pipeline_enabled: data.pipeline_enabled ?? true,
+        shortlist_threshold: String(data.shortlist_threshold ?? 60),
+        interview_pass_score: String(data.interview_pass_score ?? 60),
+      });
     } catch (err) {
       setError(getErrorMessage(err));
     } finally {
@@ -113,10 +127,16 @@ export const JobCreateEditPage: React.FC = () => {
       return;
     }
 
+    if (Object.keys(pipelineErrors).length > 0) {
+      setShowPipelineErrors(true);
+      setError('Please fix the hiring pipeline settings.');
+      return;
+    }
+
     setSubmitting(true);
     setError(null);
     try {
-      const payload: Partial<Job> = {
+      const payload: Partial<JobWithPipeline> = {
         title: title.trim(),
         company_name: companyName.trim(),
         location: location.trim(),
@@ -127,6 +147,9 @@ export const JobCreateEditPage: React.FC = () => {
         required_skills: requiredSkills,
         preferred_skills: preferredSkills,
         is_active: isActive,
+        pipeline_enabled: pipeline.pipeline_enabled,
+        shortlist_threshold: Number(pipeline.shortlist_threshold),
+        interview_pass_score: Number(pipeline.interview_pass_score),
       };
 
       if (isEditMode && jobId) {
@@ -398,6 +421,19 @@ export const JobCreateEditPage: React.FC = () => {
                 </span>
               </label>
             </div>
+          </Card>
+
+          {/* Hiring pipeline */}
+          <Card>
+            <CardHeader
+              title="Hiring Pipeline"
+              subtitle="How applicants are screened, tested and interviewed automatically"
+            />
+            <PipelineSettingsForm
+              values={pipeline}
+              errors={showPipelineErrors ? pipelineErrors : {}}
+              onChange={setPipeline}
+            />
           </Card>
 
           {/* Form Actions */}

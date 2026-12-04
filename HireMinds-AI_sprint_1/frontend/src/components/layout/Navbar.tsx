@@ -5,6 +5,7 @@ import { Button } from '../ui/Button';
 import { Badge } from '../ui/Badge';
 import { BrainCircuit, LogOut, Menu, X } from 'lucide-react';
 import { getNavItems } from '../../nav';
+import { NotificationBell } from '../pipeline/NotificationBell';
 
 export const Navbar: React.FC = () => {
   const { user, isAuthenticated, isCandidate, isRecruiter, logout } = useAuth();
@@ -92,6 +93,7 @@ export const Navbar: React.FC = () => {
         <div className="hidden md:flex items-center gap-3">
           {isAuthenticated && user ? (
             <div className="flex items-center gap-3 pl-3 border-l border-slate-800">
+              <NotificationBell />
               <div className="text-right">
                 <div className="text-xs font-medium text-slate-200">{user.full_name}</div>
                 <div className="flex items-center justify-end gap-1 mt-0.5">

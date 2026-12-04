@@ -13,6 +13,7 @@ import { jobService } from '../../services/jobService';
 import { assessmentService } from '../../services/assessmentService';
 import { Job, Assessment } from '../../types';
 import { getErrorMessage } from '../../services/api';
+import type { PipelineApplication } from '../../types/pipeline';
 import {
   Briefcase,
   Users,
@@ -23,6 +24,8 @@ import {
   MapPin,
   Clock,
   Sparkles,
+  AlertTriangle,
+  Award,
 } from 'lucide-react';
 
 export const RecruiterDashboard: React.FC = () => {
@@ -31,6 +34,10 @@ export const RecruiterDashboard: React.FC = () => {
 
   const [jobs, setJobs] = useState<Job[]>([]);
   const [assessments, setAssessments] = useState<Assessment[]>([]);
+  const [flagged, setFlagged] = useState<Array<{ job: Job; app: PipelineApplication }>>([]);
+  const [recommendedCount, setRecommendedCount] = useState(0);
+  const [attentionLoading, setAttentionLoading] = useState(false);
+  const [attentionPartial, setAttentionPartial] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -47,12 +54,42 @@ export const RecruiterDashboard: React.FC = () => {
         assessmentService.getMyAssessments().catch(() => ({ items: [], total: 0 })),
       ]);
       setJobs(jobsData);
+      loadAttention(jobsData);
       setAssessments(assessmentsData.items || []);
     } catch (err) {
       setError(getErrorMessage(err));
     } finally {
       setLoading(false);
     }
+  };
+
+  // Counts come from each job's applicants list; capped so the dashboard stays cheap.
+  const loadAttention = async (all: Job[]) => {
+    const targets = all.filter((j) => (j.application_count ?? 0) > 0).slice(0, 10);
+    if (targets.length === 0) return;
+    setAttentionLoading(true);
+    const results = await Promise.allSettled(
+      targets.map((job) =>
+        jobService.listApplicants(job.id, { status: '', mustHave: [], niceToHave: [], page: 1, pageSize: 50 })
+      )
+    );
+    const needs: Array<{ job: Job; app: PipelineApplication }> = [];
+    let recommended = 0;
+    let failed = false;
+    results.forEach((r, i) => {
+      if (r.status !== 'fulfilled') {
+        failed = true;
+        return;
+      }
+      for (const app of r.value.items) {
+        if (app.pipeline_flag) needs.push({ job: targets[i], app });
+        if (app.status === 'recommended') recommended += 1;
+      }
+    });
+    setFlagged(needs);
+    setRecommendedCount(recommended);
+    setAttentionPartial(failed);
+    setAttentionLoading(false);
   };
 
   const activeJobs = jobs.filter((j) => j.is_active);
@@ -132,6 +169,43 @@ export const RecruiterDashboard: React.FC = () => {
             icon={<Sparkles className="w-5 h-5 text-indigo-400" />}
             description="Transparent multi-signal ranking"
           />
+        </div>
+
+        {/* Pipeline attention */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <StatCard
+            title="Needs a look"
+            value={attentionLoading ? '...' : flagged.length}
+            icon={<AlertTriangle className="w-5 h-5 text-amber-400" />}
+            description="Applicants the pipeline flagged for you"
+          />
+          <StatCard
+            title="Recommended candidates"
+            value={attentionLoading ? '...' : recommendedCount}
+            icon={<Award className="w-5 h-5 text-emerald-400" />}
+            description="Passed every stage, awaiting your decision"
+          />
+          <Card className="lg:col-span-1">
+            <h3 className="text-xs font-semibold text-slate-200 mb-2">Flagged applicants</h3>
+            {attentionLoading ? (
+              <p className="text-xs text-slate-500">Checking pipelines...</p>
+            ) : flagged.length === 0 ? (
+              <p className="text-xs text-slate-500">
+                {attentionPartial ? 'Some pipelines could not be checked.' : 'Nothing needs your attention.'}
+              </p>
+            ) : (
+              <ul className="space-y-1.5">
+                {flagged.slice(0, 4).map(({ job, app }) => (
+                  <li key={app.id} className="text-xs">
+                    <Link to={`/recruiter/jobs/${job.id}/applicants`} className="text-indigo-400 hover:text-indigo-300">
+                      {app.candidate_name || `Candidate #${app.candidate_id}`}
+                    </Link>
+                    <span className="text-slate-500"> · {job.title}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </Card>
         </div>
 
         {/* Jobs Overview */}
