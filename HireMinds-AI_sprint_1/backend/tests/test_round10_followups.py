@@ -5,7 +5,7 @@ from app import main as app_main
 from app.core.config import settings
 from app.models.assessment import AssessmentAttempt, AttemptStatus
 from app.services import assessment_service, section_extractor
-from tests.test_assessments import _create_assessment, _setup_entities, db_session  # noqa: F401
+from tests.test_assessments import _create_assessment, _setup_entities, api_context, db_session  # noqa: F401
 
 
 def test_education_fallback_credits_school_of_technology():
@@ -60,3 +60,16 @@ def test_applicant_list_carries_the_official_interview_id():
     """Wired in jobs.list_job_applicants; the full flow is asserted in the end-to-end test."""
     from app.schemas.job import JobApplicationResponse
     assert "interview_session_id" in JobApplicationResponse.model_fields
+
+
+def test_start_response_carries_display_labels_over_http(api_context):  # noqa: F811
+    """The schema once dropped `label`, so the page showed shuffled keys (A, B, D, C)."""
+    client, db, set_user = api_context
+    e = _setup_entities(db)
+    assessment, _ = _create_assessment(db, e, mcq_count=3, coding_count=0)
+    set_user(e.candidate)
+    started = client.post(f"/api/v1/assessments/{assessment.id}/start")
+    assert started.status_code == 200
+    for question in started.json()["questions"]:
+        labels = [o["label"] for o in question["options"]]
+        assert labels == list("ABCDEF")[: len(labels)]
