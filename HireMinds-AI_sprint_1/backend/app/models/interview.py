@@ -59,6 +59,14 @@ class InterviewSession(Base):
         nullable=True,
         comment="Optional resume used to personalize the interview",
     )
+    # Set only for the recruiter-gated official interview. Practice interviews
+    # leave it null and never influence hiring decisions.
+    application_id: Mapped[Optional[int]] = mapped_column(
+        ForeignKey("job_applications.id", ondelete="SET NULL"),
+        index=True,
+        nullable=True,
+        comment="Application this official interview belongs to; null for practice",
+    )
 
     status: Mapped[InterviewStatus] = mapped_column(
         Enum(

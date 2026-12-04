@@ -23,6 +23,10 @@ from app.models.interview import (
     InterviewEvaluation,
     InterviewStatus,
 )
+# --- lane Y ---
+from app.models.job import ApplicationEvent
+from app.models.notification import Notification, NotificationPreference
+# --- end lane Y ---
 
 __all__ = [
     "Base",
@@ -45,4 +49,9 @@ __all__ = [
     "InterviewAnswer",
     "InterviewEvaluation",
     "InterviewStatus",
+    # --- lane Y ---
+    "ApplicationEvent",
+    "Notification",
+    "NotificationPreference",
+    # --- end lane Y ---
 ]

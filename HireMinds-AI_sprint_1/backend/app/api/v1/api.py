@@ -4,6 +4,9 @@ Combines all domain routers for API version 1.
 """
 from fastapi import APIRouter
 from app.api.v1.endpoints import health, auth, resumes, jobs, matching, ats, assessments, interviews, reports
+# --- lane Y ---
+from app.api.v1.endpoints import notifications
+# --- end lane Y ---
 
 api_router = APIRouter()
 
@@ -34,3 +37,7 @@ api_router.include_router(interviews.router, prefix="/interviews", tags=["AI Moc
 # Phase 10: Unified Reports & Analytics
 api_router.include_router(reports.router, prefix="/reports", tags=["Reports & Analytics"])
 
+# --- lane Y ---
+# Notifications (in-app bell and delivery preferences)
+api_router.include_router(notifications.router, prefix="/notifications", tags=["Notifications"])
+# --- end lane Y ---
