@@ -323,8 +323,8 @@ coding_score     = 2.5 / 5 * 100 = 50.0
 ## 8. Coding sandbox security
 
 `backend/app/services/coding_sandbox.py` **never executes candidate code inside
-the FastAPI process**. It writes a harness file to a temporary directory and
-asks an external Docker daemon to run it.
+the FastAPI process**. It builds a harness and sends it on stdin to a fresh
+Docker container (one container per submission, destroyed afterwards).
 
 Default state is **disabled**:
 
@@ -354,8 +354,11 @@ container is started with:
 | `--security-opt no-new-privileges` | Prevent privilege escalation |
 | `--ulimit nofile=64:64` | Limit open file descriptors |
 | `--user 65534:65534` | Run as an unprivileged user |
-| `--volume ...:ro` | Candidate code mounted read-only |
-| host-side `subprocess` timeout | Final backstop against hangs |
+| no `--volume` / `--mount` | No host mounts: the harness arrives on stdin (`python -I -B -`) |
+| `--rm --name hireminds-sbx-<id>` | Container is removed on exit, and force-removed (`docker rm -f`) on timeout or output flood |
+| `--label hireminds-sandbox=true` | Lets `cleanup_orphans()` remove containers left by a crash |
+| host-side timeout | Wall-clock limit + `CODE_EXECUTION_STARTUP_GRACE_SECONDS`; the process is killed |
+| host-side output ceiling (1 MiB) | A program that prints without end is killed; result is `error` with `truncated=true` |
 
 The configured image is never pulled automatically (`--pull never`). Pull it in
 advance:
@@ -371,8 +374,20 @@ docker pull python:3.12-slim
 | `passed` | All test cases passed. |
 | `failed` | Some test cases failed. |
 | `timeout` | Host-side timeout was exceeded. |
-| `error` | Harness or candidate code raised an error. |
+| `error` | Harness or candidate code raised an error, ran out of memory (exit 137), or flooded output. |
 | `sandbox_unavailable` | Execution is disabled, Docker is missing, or the daemon/image is unusable. |
+
+### Unavailable sandbox is never a failure
+
+`sandbox_unavailable` marks the coding question `not_evaluated`; it is excluded
+from the score and the attempt becomes `partially_evaluated`. It is never
+treated as a wrong answer.
+
+### Prior art
+
+Judge0 (an open-source online judge) was studied for ideas only (per-submission
+isolation, limits, status vocabulary). It is GPL-3.0; **no Judge0 code was
+copied** into this project.
 
 ### Limitations (read carefully)
 
@@ -387,8 +402,9 @@ docker pull python:3.12-slim
    Firecracker).
 3. **Only Python is supported.** Other languages are rejected during
    validation.
-4. **Output is truncated** to `CODE_EXECUTION_MAX_OUTPUT_BYTES` to avoid log
-   flooding.
+4. **Output is truncated** to `CODE_EXECUTION_MAX_OUTPUT_BYTES` (`truncated`
+   is set on the result). The result line carries a per-run random marker so
+   candidate code cannot print a pre-written "passed" line.
 5. **Resource limits are best-effort.** Docker limits reduce risk but are not a
    formal security boundary against kernel exploits.
 
