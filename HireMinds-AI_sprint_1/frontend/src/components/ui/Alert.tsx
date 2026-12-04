@@ -24,20 +24,20 @@ export const Alert: React.FC<AlertProps> = ({
 
   const styles = {
     info: {
-      container: 'bg-indigo-950/40 border-indigo-500/30 text-indigo-200',
-      icon: <Info className="w-4 h-4 text-indigo-400 shrink-0 mt-0.5" />,
+      container: 'bg-indigo-100/40 border-indigo-500/30 text-indigo-700',
+      icon: <Info className="w-4 h-4 text-indigo-700 shrink-0 mt-0.5" />,
     },
     success: {
-      container: 'bg-emerald-950/40 border-emerald-500/30 text-emerald-200',
-      icon: <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />,
+      container: 'bg-emerald-100/40 border-emerald-500/30 text-emerald-700',
+      icon: <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />,
     },
     warning: {
-      container: 'bg-amber-950/40 border-amber-500/30 text-amber-200',
-      icon: <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />,
+      container: 'bg-amber-100/40 border-amber-500/30 text-amber-700',
+      icon: <AlertTriangle className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />,
     },
     error: {
-      container: 'bg-rose-950/40 border-rose-500/30 text-rose-200',
-      icon: <AlertCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />,
+      container: 'bg-rose-100/40 border-rose-500/30 text-rose-700',
+      icon: <AlertCircle className="w-4 h-4 text-rose-700 shrink-0 mt-0.5" />,
     },
   };
 
@@ -50,13 +50,13 @@ export const Alert: React.FC<AlertProps> = ({
     >
       {current.icon}
       <div className="flex-1">
-        {title && <h5 className="font-semibold text-slate-100 mb-0.5">{title}</h5>}
+        {title && <h5 className="font-semibold text-slate-900 mb-0.5">{title}</h5>}
         <div>{children}</div>
       </div>
       {onClose && (
         <button
           onClick={onClose}
-          className="text-slate-400 hover:text-slate-200 p-0.5 rounded cursor-pointer"
+          className="text-slate-600 hover:text-slate-800 p-0.5 rounded cursor-pointer"
         >
           <X className="w-3.5 h-3.5" />
         </button>

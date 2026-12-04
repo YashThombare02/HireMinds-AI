@@ -48,7 +48,7 @@ const MONTH_RE = /^\d{4}-(0[1-9]|1[0-2])$/;
 const YEAR_RE = /^\d{4}$/;
 
 const fieldClass =
-  'block w-full rounded-lg bg-slate-900 border border-slate-700 hover:border-slate-600 text-slate-100 placeholder-slate-500 text-xs py-1.5 px-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500';
+  'block w-full rounded-lg bg-white border border-slate-300 hover:border-slate-400 text-slate-900 placeholder-slate-500 text-xs py-1.5 px-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500';
 
 const Field: React.FC<{
   id: string;
@@ -59,7 +59,7 @@ const Field: React.FC<{
   className?: string;
 }> = ({ id, label, value, onChange, placeholder, className = '' }) => (
   <div className={className}>
-    <label htmlFor={id} className="block text-[11px] font-medium text-slate-400 mb-1">
+    <label htmlFor={id} className="block text-[11px] font-medium text-slate-600 mb-1">
       {label}
     </label>
     <input
@@ -81,7 +81,7 @@ const TextArea: React.FC<{
   placeholder?: string;
 }> = ({ id, label, value, onChange, placeholder }) => (
   <div>
-    <label htmlFor={id} className="block text-[11px] font-medium text-slate-400 mb-1">
+    <label htmlFor={id} className="block text-[11px] font-medium text-slate-600 mb-1">
       {label}
     </label>
     <textarea
@@ -100,7 +100,7 @@ const EntryShell: React.FC<{ label: string; onRemove: () => void; children: Reac
   onRemove,
   children,
 }) => (
-  <div className="p-3 rounded-lg border border-slate-800 bg-slate-950/40 space-y-2.5">
+  <div className="p-3 rounded-lg border border-slate-200 bg-slate-50/40 space-y-2.5">
     <div className="flex justify-end">
       <Button
         type="button"
@@ -108,7 +108,7 @@ const EntryShell: React.FC<{ label: string; onRemove: () => void; children: Reac
         variant="ghost"
         onClick={onRemove}
         aria-label={`Remove ${label}`}
-        className="text-rose-400 hover:text-rose-300"
+        className="text-rose-700 hover:text-rose-700"
         leftIcon={<Trash2 className="w-3.5 h-3.5" />}
       >
         Remove
@@ -271,7 +271,7 @@ export const ParsedSections: React.FC<Props> = ({ resume, skills, onSaved }) => 
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between gap-3">
-        <p className="text-xs text-slate-400">
+        <p className="text-xs text-slate-600">
           {editing
             ? 'Editing parsed sections. Saving marks this resume as verified by you.'
             : 'Parsed from your resume. Fix anything the parser got wrong.'}
@@ -290,7 +290,7 @@ export const ParsedSections: React.FC<Props> = ({ resume, skills, onSaved }) => 
         <CardHeader
           title={
             <div className="flex items-center gap-2">
-              <Briefcase className="w-4 h-4 text-cyan-400" />
+              <Briefcase className="w-4 h-4 text-cyan-700" />
               <span>Work Experience</span>
               {duration && <Badge size="sm" variant="cyan">Total {duration}</Badge>}
             </div>
@@ -306,12 +306,12 @@ export const ParsedSections: React.FC<Props> = ({ resume, skills, onSaved }) => 
                   <Field id={`exp-company-${i}`} label="Company" value={e.company} onChange={(v) => setExpDraft(patch(expDraft, i, { company: v }))} />
                   <Field id={`exp-start-${i}`} label="Start (YYYY-MM)" placeholder="2021-03" value={e.start} onChange={(v) => setExpDraft(patch(expDraft, i, { start: v }))} />
                   {e.is_current ? (
-                    <div className="flex items-end pb-1.5 text-xs text-slate-400">End: Present</div>
+                    <div className="flex items-end pb-1.5 text-xs text-slate-600">End: Present</div>
                   ) : (
                     <Field id={`exp-end-${i}`} label="End (YYYY-MM)" placeholder="2023-08" value={e.end} onChange={(v) => setExpDraft(patch(expDraft, i, { end: v }))} />
                   )}
                 </div>
-                <label className="flex items-center gap-2 text-xs text-slate-300">
+                <label className="flex items-center gap-2 text-xs text-slate-700">
                   <input
                     type="checkbox"
                     checked={e.is_current}
@@ -334,19 +334,19 @@ export const ParsedSections: React.FC<Props> = ({ resume, skills, onSaved }) => 
               const range = formatDateRange(e);
               const span = formatDuration(e.months);
               return (
-                <div key={i} className="p-3 rounded-lg border border-slate-800 bg-slate-950/40">
+                <div key={i} className="p-3 rounded-lg border border-slate-200 bg-slate-50/40">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h5 className="text-xs font-semibold text-slate-200">
+                    <h5 className="text-xs font-semibold text-slate-800">
                       {e.title || 'Role'}{e.company ? ` at ${e.company}` : ''}
                     </h5>
                     {(range || span) && (
-                      <span className="text-[11px] text-slate-400">
+                      <span className="text-[11px] text-slate-600">
                         {range}{range && span ? ' · ' : ''}{span}
                       </span>
                     )}
                   </div>
                   {e.description && e.description.length > 0 && (
-                    <ul className="list-disc pl-4 mt-1.5 space-y-0.5 text-xs text-slate-400">
+                    <ul className="list-disc pl-4 mt-1.5 space-y-0.5 text-xs text-slate-600">
                       {e.description.map((d, j) => (
                         <li key={j}>{d}</li>
                       ))}
@@ -364,7 +364,7 @@ export const ParsedSections: React.FC<Props> = ({ resume, skills, onSaved }) => 
         <CardHeader
           title={
             <div className="flex items-center gap-2">
-              <GraduationCap className="w-4 h-4 text-emerald-400" />
+              <GraduationCap className="w-4 h-4 text-emerald-700" />
               <span>Education</span>
             </div>
           }
@@ -391,19 +391,19 @@ export const ParsedSections: React.FC<Props> = ({ resume, skills, onSaved }) => 
         ) : sections.education.length === 0 ? (
           <p className="text-xs text-slate-500 italic">No education was parsed. Use "Edit sections" to add it.</p>
         ) : (
-          <div className="divide-y divide-slate-800/60">
+          <div className="divide-y divide-slate-200/60">
             {sections.education.map((e, i) => {
               const years = [e.start_year, e.end_year].filter(Boolean).join(' - ');
               return (
                 <div key={i} className="py-2.5 first:pt-0 last:pb-0">
                   <div className="flex items-center justify-between gap-2">
-                    <h5 className="text-xs font-semibold text-slate-200">
+                    <h5 className="text-xs font-semibold text-slate-800">
                       {e.degree || 'Degree'}{e.field ? `, ${e.field}` : ''}
                     </h5>
                     {years && <Badge size="sm" variant="neutral">{years}</Badge>}
                   </div>
-                  {e.institution && <p className="text-xs text-slate-400 mt-0.5">{e.institution}</p>}
-                  {e.grade && <p className="text-[11px] text-emerald-400 mt-1">Grade: {e.grade}</p>}
+                  {e.institution && <p className="text-xs text-slate-600 mt-0.5">{e.institution}</p>}
+                  {e.grade && <p className="text-[11px] text-emerald-700 mt-1">Grade: {e.grade}</p>}
                 </div>
               );
             })}
@@ -416,7 +416,7 @@ export const ParsedSections: React.FC<Props> = ({ resume, skills, onSaved }) => 
         <CardHeader
           title={
             <div className="flex items-center gap-2">
-              <FolderGit2 className="w-4 h-4 text-amber-400" />
+              <FolderGit2 className="w-4 h-4 text-amber-700" />
               <span>Projects</span>
             </div>
           }
@@ -440,9 +440,9 @@ export const ParsedSections: React.FC<Props> = ({ resume, skills, onSaved }) => 
         ) : (
           <div className="space-y-3">
             {sections.projects.map((p, i) => (
-              <div key={i} className="p-3 rounded-lg border border-slate-800 bg-slate-950/40">
-                <h5 className="text-xs font-semibold text-slate-200">{p.title || 'Untitled project'}</h5>
-                {p.description && <p className="text-xs text-slate-400 mt-1">{p.description}</p>}
+              <div key={i} className="p-3 rounded-lg border border-slate-200 bg-slate-50/40">
+                <h5 className="text-xs font-semibold text-slate-800">{p.title || 'Untitled project'}</h5>
+                {p.description && <p className="text-xs text-slate-600 mt-1">{p.description}</p>}
                 {p.tech_stack && p.tech_stack.length > 0 && (
                   <div className="flex flex-wrap gap-1.5 mt-2">
                     {p.tech_stack.map((t) => (
@@ -461,7 +461,7 @@ export const ParsedSections: React.FC<Props> = ({ resume, skills, onSaved }) => 
         <CardHeader
           title={
             <div className="flex items-center gap-2">
-              <Award className="w-4 h-4 text-indigo-400" />
+              <Award className="w-4 h-4 text-indigo-700" />
               <span>Certifications</span>
             </div>
           }
@@ -470,11 +470,11 @@ export const ParsedSections: React.FC<Props> = ({ resume, skills, onSaved }) => 
         {sections.certifications.length === 0 ? (
           <p className="text-xs text-slate-500 italic">No certifications were found.</p>
         ) : (
-          <ul className="space-y-1.5 text-xs text-slate-300">
+          <ul className="space-y-1.5 text-xs text-slate-700">
             {sections.certifications.map((c, i) => (
               <li key={i} className="flex flex-wrap items-center gap-2">
-                <span className="font-medium text-slate-200">{c.name}</span>
-                {c.issuer && <span className="text-slate-400">{c.issuer}</span>}
+                <span className="font-medium text-slate-800">{c.name}</span>
+                {c.issuer && <span className="text-slate-600">{c.issuer}</span>}
                 {c.year && <Badge size="sm" variant="neutral">{c.year}</Badge>}
               </li>
             ))}

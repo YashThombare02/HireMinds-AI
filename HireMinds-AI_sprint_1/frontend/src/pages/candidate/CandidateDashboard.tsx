@@ -84,22 +84,22 @@ export const CandidateDashboard: React.FC = () => {
   return (
     <AppLayout>
       {/* Welcome Banner */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+      <div className="workspace-intro mb-7">
         <div>
-          <h1 className="text-2xl font-bold text-white">
-            Hello, {user?.full_name || 'Candidate'} 👋
+          <h1 className="workspace-title">
+            Hello, {user?.full_name || 'Candidate'}
           </h1>
-          <p className="text-xs text-slate-400 mt-1">
-            Track your resumes, applications, ATS alignments, and AI mock interview progress.
+          <p className="workspace-summary">
+            Manage your resumes, track applications, and prepare for interviews.
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="workspace-actions">
           <Button
             variant="secondary"
             size="sm"
             onClick={() => navigate('/candidate/assessments')}
-            leftIcon={<Layers className="w-3.5 h-3.5 text-cyan-400" />}
+            leftIcon={<Layers className="w-3.5 h-3.5 text-cyan-700" />}
           >
             Assessments ({assessments.length})
           </Button>
@@ -129,7 +129,7 @@ export const CandidateDashboard: React.FC = () => {
       )}
 
       {/* Stat Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+      <div className="metrics-grid mb-8">
         <StatCard
           title="Uploaded Resumes"
           value={resumes.length}
@@ -142,7 +142,7 @@ export const CandidateDashboard: React.FC = () => {
           value={applications.length}
           subtitle="Submitted applications"
           icon={<Briefcase className="w-5 h-5" />}
-          onClick={() => navigate('/candidate/jobs')}
+          onClick={() => navigate('/candidate/applications')}
         />
         <StatCard
           title="Mock Interviews"
@@ -150,7 +150,7 @@ export const CandidateDashboard: React.FC = () => {
           subtitle={
             interviews.filter((i) => i.status === 'completed').length + ' completed'
           }
-          icon={<Sparkles className="w-5 h-5 text-violet-400" />}
+          icon={<Sparkles className="w-5 h-5 text-violet-700" />}
           onClick={() => navigate('/candidate/interviews')}
         />
         <StatCard
@@ -160,15 +160,15 @@ export const CandidateDashboard: React.FC = () => {
             assessments.filter((a) => a.attempt_status === 'evaluated' || a.attempt_status === 'submitted').length +
             ' completed'
           }
-          icon={<Layers className="w-5 h-5 text-cyan-400" />}
+          icon={<Layers className="w-5 h-5 text-cyan-700" />}
           onClick={() => navigate('/candidate/assessments')}
         />
       </div>
 
       {/* Main Sections */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div className="workspace-columns">
         {/* Left 2 Cols: Recent Applications */}
-        <div className="lg:col-span-2 space-y-6">
+        <div className="min-w-0 space-y-6">
           <Card>
             <CardHeader
               title="My Job Applications"
@@ -176,7 +176,7 @@ export const CandidateDashboard: React.FC = () => {
               action={
                 <Link
                   to="/candidate/applications"
-                  className="text-xs text-indigo-400 hover:text-indigo-300 font-medium flex items-center gap-1"
+                  className="text-xs text-indigo-700 hover:text-indigo-700 font-medium flex items-center gap-1"
                 >
                   Track progress <ArrowRight className="w-3 h-3" />
                 </Link>
@@ -193,8 +193,8 @@ export const CandidateDashboard: React.FC = () => {
               />
             ) : (
               <div className="overflow-x-auto">
-                <table className="w-full text-left text-xs text-slate-300">
-                  <thead className="text-[11px] uppercase tracking-wider text-slate-500 border-b border-slate-800">
+                <table className="w-full text-left text-xs text-slate-700">
+                  <thead className="text-[11px] uppercase tracking-wider text-slate-500 border-b border-slate-200">
                     <tr>
                       <th className="py-2.5 px-3">Position</th>
                       <th className="py-2.5 px-3">Company</th>
@@ -203,16 +203,16 @@ export const CandidateDashboard: React.FC = () => {
                       <th className="py-2.5 px-3 text-right">Action</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-800/60">
+                  <tbody className="divide-y divide-slate-200/60">
                     {applications.slice(0, 5).map((app) => (
-                      <tr key={app.id} className="hover:bg-slate-850/40 transition-colors">
-                        <td className="py-3 px-3 font-medium text-slate-200">
+                      <tr key={app.id} className="hover:bg-slate-100/40 transition-colors">
+                        <td className="py-3 px-3 font-medium text-slate-800">
                           {app.job?.title || (app as { job_title?: string }).job_title || `Job #${app.job_id}`}
                         </td>
-                        <td className="py-3 px-3 text-slate-400">
+                        <td className="py-3 px-3 text-slate-600">
                           {app.job?.company_name || (app as { company_name?: string }).company_name || 'Company'}
                         </td>
-                        <td className="py-3 px-3 text-slate-400">
+                        <td className="py-3 px-3 text-slate-600">
                           {parseServerDate(app.created_at).toLocaleDateString()}
                         </td>
                         <td className="py-3 px-3">
@@ -221,7 +221,7 @@ export const CandidateDashboard: React.FC = () => {
                         <td className="py-3 px-3 text-right">
                           <Link
                             to={`/candidate/reports/${app.job_id}/${app.resume_id}`}
-                            className="text-indigo-400 hover:text-indigo-300 font-medium"
+                            className="text-indigo-700 hover:text-indigo-700 font-medium"
                           >
                             View Report
                           </Link>
@@ -237,16 +237,16 @@ export const CandidateDashboard: React.FC = () => {
           {latestResume && <RecommendedJobsPanel resumeId={latestResume.id} />}
 
           {/* Quick Match, Mock Interview & Assessment Callout */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="p-4 rounded-xl border border-indigo-500/20 bg-gradient-to-br from-indigo-950/30 to-slate-900 flex flex-col justify-between">
+          <div className="fluid-grid grid">
+            <div className="p-4 rounded-xl border border-indigo-500/20 bg-gradient-to-br from-indigo-950/30 to-white flex flex-col justify-between">
               <div>
                 <Badge variant="purple" size="sm" className="mb-2">
                   Explainable ATS
                 </Badge>
-                <h4 className="text-sm font-semibold text-white mb-1">
+                <h4 className="text-sm font-semibold text-slate-950 mb-1">
                   Job Fit & ATS Scores
                 </h4>
-                <p className="text-xs text-slate-400 leading-relaxed">
+                <p className="text-xs text-slate-600 leading-relaxed">
                   Compare your resume against any vacancy using TF-IDF and semantic similarity.
                 </p>
               </div>
@@ -263,15 +263,15 @@ export const CandidateDashboard: React.FC = () => {
               </div>
             </div>
 
-            <div className="p-4 rounded-xl border border-violet-500/20 bg-gradient-to-br from-violet-950/30 to-slate-900 flex flex-col justify-between">
+            <div className="p-4 rounded-xl border border-violet-500/20 bg-gradient-to-br from-violet-950/30 to-white flex flex-col justify-between">
               <div>
                 <Badge variant="cyan" size="sm" className="mb-2">
                   Gemini Powered
                 </Badge>
-                <h4 className="text-sm font-semibold text-white mb-1">
+                <h4 className="text-sm font-semibold text-slate-950 mb-1">
                   AI Mock Interviews
                 </h4>
-                <p className="text-xs text-slate-400 leading-relaxed">
+                <p className="text-xs text-slate-600 leading-relaxed">
                   Practice sequential interview questions with adaptive follow-ups and 4-point rubrics.
                 </p>
               </div>
@@ -288,15 +288,15 @@ export const CandidateDashboard: React.FC = () => {
               </div>
             </div>
 
-            <div className="p-4 rounded-xl border border-cyan-500/20 bg-gradient-to-br from-cyan-950/30 to-slate-900 flex flex-col justify-between">
+            <div className="p-4 rounded-xl border border-cyan-500/20 bg-gradient-to-br from-cyan-950/30 to-white flex flex-col justify-between">
               <div>
                 <Badge variant="cyan" size="sm" className="mb-2">
                   Code & Quizzes
                 </Badge>
-                <h4 className="text-sm font-semibold text-white mb-1">
+                <h4 className="text-sm font-semibold text-slate-950 mb-1">
                   Technical Assessments
                 </h4>
-                <p className="text-xs text-slate-400 leading-relaxed">
+                <p className="text-xs text-slate-600 leading-relaxed">
                   Take job-tailored MCQs & Python coding challenges evaluated in a secure sandbox.
                 </p>
               </div>
@@ -304,9 +304,9 @@ export const CandidateDashboard: React.FC = () => {
                 <Button
                   size="sm"
                   variant="secondary"
-                  className="w-full border-cyan-500/30 text-cyan-300 hover:bg-cyan-950/40"
+                  className="w-full border-cyan-500/30 text-cyan-700 hover:bg-cyan-100/40"
                   onClick={() => navigate('/candidate/assessments')}
-                  rightIcon={<Layers className="w-3.5 h-3.5 text-cyan-400" />}
+                  rightIcon={<Layers className="w-3.5 h-3.5 text-cyan-700" />}
                 >
                   Take Assessments ({assessments.length})
                 </Button>
@@ -325,7 +325,7 @@ export const CandidateDashboard: React.FC = () => {
               action={
                 <Link
                   to="/candidate/resumes"
-                  className="text-xs text-indigo-400 hover:text-indigo-300 font-medium"
+                  className="text-xs text-indigo-700 hover:text-indigo-700 font-medium"
                 >
                   Manage
                 </Link>
@@ -346,10 +346,10 @@ export const CandidateDashboard: React.FC = () => {
                   <div
                     key={r.id}
                     onClick={() => navigate(`/candidate/resumes/${r.id}`)}
-                    className="p-3 rounded-lg border border-slate-800 bg-slate-950/40 hover:border-slate-700 transition-colors cursor-pointer"
+                    className="p-3 rounded-lg border border-slate-200 bg-slate-50/40 hover:border-slate-300 transition-colors cursor-pointer"
                   >
                     <div className="flex items-center justify-between mb-1.5">
-                      <span className="text-xs font-semibold text-slate-200 truncate max-w-[180px]">
+                      <span className="text-xs font-semibold text-slate-800 truncate max-w-[180px]">
                         {r.filename}
                       </span>
                       {r.is_reviewed_by_candidate ? (
@@ -362,7 +362,7 @@ export const CandidateDashboard: React.FC = () => {
                         </Badge>
                       )}
                     </div>
-                    <div className="flex items-center gap-2 text-[11px] text-slate-400">
+                    <div className="flex items-center gap-2 text-[11px] text-slate-600">
                       <span>{r.extracted_skills?.length || 0} skills extracted</span>
                       <span>•</span>
                       <span>{parseServerDate(r.created_at).toLocaleDateString()}</span>
@@ -383,7 +383,7 @@ export const CandidateDashboard: React.FC = () => {
               action={
                 <Link
                   to="/candidate/interviews"
-                  className="text-xs text-indigo-400 hover:text-indigo-300 font-medium"
+                  className="text-xs text-indigo-700 hover:text-indigo-700 font-medium"
                 >
                   All
                 </Link>
@@ -400,13 +400,13 @@ export const CandidateDashboard: React.FC = () => {
                   <div
                     key={s.id}
                     onClick={() => navigate(`/candidate/interviews/${s.id}`)}
-                    className="p-3 rounded-lg border border-slate-800 bg-slate-950/40 hover:border-slate-700 transition-colors cursor-pointer flex items-center justify-between"
+                    className="p-3 rounded-lg border border-slate-200 bg-slate-50/40 hover:border-slate-300 transition-colors cursor-pointer flex items-center justify-between"
                   >
                     <div>
-                      <p className="text-xs font-medium text-slate-200 truncate max-w-[160px]">
+                      <p className="text-xs font-medium text-slate-800 truncate max-w-[160px]">
                         {s.title}
                       </p>
-                      <p className="text-[11px] text-slate-400 mt-0.5">
+                      <p className="text-[11px] text-slate-600 mt-0.5">
                         {s.status === 'completed'
                           ? `Score: ${s.evaluation?.overall_score || 0}%`
                           : 'In progress'}

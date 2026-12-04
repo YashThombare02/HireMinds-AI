@@ -1,5 +1,5 @@
 import React from 'react';
-import { Card } from './Card';
+import { ArrowUpRight } from 'lucide-react';
 
 export interface StatCardProps {
   title: string;
@@ -38,34 +38,28 @@ export const StatCard: React.FC<StatCardProps> = ({
     return null;
   };
 
-  return (
-    <Card
-      onClick={onClick}
-      hoverable={!!onClick}
-      className={`relative overflow-hidden ${className}`}
-    >
-      <div className="flex items-center justify-between">
-        <div>
-          <p className="text-xs font-medium text-slate-400">{title}</p>
-          <h4 className="text-2xl font-bold text-slate-100 mt-1">{value}</h4>
-          {(subtitle || description) && (
-            <p className="text-xs text-slate-500 mt-1">{subtitle || description}</p>
-          )}
-          {trend && (
-            <p
-              className={`text-xs mt-2 font-medium flex items-center gap-1 ${
-                trend.isPositive ? 'text-emerald-400' : 'text-rose-400'
-              }`}
-            >
-              <span>{trend.isPositive ? '↑' : '↓'}</span>
-              <span>{trend.value}</span>
-            </p>
-          )}
-        </div>
-        <div className="w-11 h-11 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center shrink-0">
-          {renderIcon()}
-        </div>
+  const content = (
+    <>
+      <div className="metric-top">
+        <span className="metric-icon" aria-hidden="true">{renderIcon()}</span>
+        {onClick && <ArrowUpRight className="metric-arrow" size={18} aria-hidden="true" />}
       </div>
-    </Card>
+      <p className="metric-label">{title}</p>
+      <p className="metric-number">{value}</p>
+      {(subtitle || description) && <p className="metric-detail">{subtitle || description}</p>}
+      {trend && (
+        <p className={`metric-detail ${trend.isPositive ? 'text-emerald-700' : 'text-rose-700'}`}>
+          {trend.value}
+        </p>
+      )}
+    </>
+  );
+
+  return onClick ? (
+    <button type="button" onClick={onClick} className={`metric-tile metric-action ${className}`}>
+      {content}
+    </button>
+  ) : (
+    <article className={`metric-tile ${className}`}>{content}</article>
   );
 };

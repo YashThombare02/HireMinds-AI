@@ -8,9 +8,9 @@ const STATUS: Record<
   RequirementStatus,
   { label: string; variant: 'success' | 'warning' | 'danger'; icon: React.ReactNode }
 > = {
-  covered: { label: 'Met', variant: 'success', icon: <CheckCircle2 className="w-4 h-4 text-emerald-400" /> },
-  partial: { label: 'Partly met', variant: 'warning', icon: <CircleDashed className="w-4 h-4 text-amber-400" /> },
-  missing: { label: 'Missing', variant: 'danger', icon: <XCircle className="w-4 h-4 text-rose-400" /> },
+  covered: { label: 'Met', variant: 'success', icon: <CheckCircle2 className="w-4 h-4 text-emerald-700" /> },
+  partial: { label: 'Partly met', variant: 'warning', icon: <CircleDashed className="w-4 h-4 text-amber-700" /> },
+  missing: { label: 'Missing', variant: 'danger', icon: <XCircle className="w-4 h-4 text-rose-700" /> },
 };
 
 const VERDICT_VARIANT: Record<string, 'success' | 'primary' | 'danger' | 'neutral'> = {
@@ -39,7 +39,7 @@ export const RequirementEvidence: React.FC<Props> = ({ requirements, sections })
       <CardHeader
         title={
           <div className="flex items-center gap-2">
-            <ListChecks className="w-4 h-4 text-indigo-400" />
+            <ListChecks className="w-4 h-4 text-indigo-700" />
             <span>Requirement-Level Evidence</span>
           </div>
         }
@@ -49,12 +49,12 @@ export const RequirementEvidence: React.FC<Props> = ({ requirements, sections })
       {sections && sections.length > 0 && (
         <div className="grid grid-cols-2 md:grid-cols-4 gap-2 mb-4">
           {sections.map((s) => (
-            <div key={s.section} className="p-2.5 rounded-lg border border-slate-800 bg-slate-950/50">
+            <div key={s.section} className="p-2.5 rounded-lg border border-slate-200 bg-slate-50/50">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] font-semibold text-slate-300 capitalize">{s.section}</span>
+                <span className="text-[11px] font-semibold text-slate-700 capitalize">{s.section}</span>
                 <Badge size="sm" variant={VERDICT_VARIANT[s.status] ?? 'neutral'}>{s.status}</Badge>
               </div>
-              <p className="text-[11px] text-slate-400 mt-1 leading-snug">{s.detail}</p>
+              <p className="text-[11px] text-slate-600 mt-1 leading-snug">{s.detail}</p>
             </div>
           ))}
         </div>
@@ -80,7 +80,7 @@ export const RequirementEvidence: React.FC<Props> = ({ requirements, sections })
                   className={`text-[11px] px-2.5 py-1 rounded-md border cursor-pointer transition-colors ${
                     filter === f
                       ? 'bg-indigo-600 border-indigo-500 text-white'
-                      : 'bg-slate-900 border-slate-700 text-slate-300 hover:border-slate-600'
+                      : 'bg-white border-slate-300 text-slate-700 hover:border-slate-400'
                   }`}
                 >
                   {f === 'all' ? 'All' : STATUS[f].label} ({count})
@@ -88,9 +88,9 @@ export const RequirementEvidence: React.FC<Props> = ({ requirements, sections })
               );
             })}
             {summary && summary.required_coverage_pct !== null && (
-              <span className="ml-auto text-[11px] text-slate-400">
+              <span className="ml-auto text-[11px] text-slate-600">
                 Required-skill coverage:{' '}
-                <strong className="text-slate-200">{Math.round(summary.required_coverage_pct)}%</strong>
+                <strong className="text-slate-800">{Math.round(summary.required_coverage_pct)}%</strong>
               </span>
             )}
           </div>
@@ -102,11 +102,11 @@ export const RequirementEvidence: React.FC<Props> = ({ requirements, sections })
               {visible.map((item, idx) => {
                 const st = STATUS[item.status] ?? STATUS.missing;
                 return (
-                  <li key={`${item.requirement}-${idx}`} className="p-3 rounded-lg border border-slate-800 bg-slate-950/40">
+                  <li key={`${item.requirement}-${idx}`} className="p-3 rounded-lg border border-slate-200 bg-slate-50/40">
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex items-start gap-2 min-w-0">
                         <span className="mt-0.5 shrink-0">{st.icon}</span>
-                        <p className="text-xs font-medium text-slate-200 break-words">{item.requirement}</p>
+                        <p className="text-xs font-medium text-slate-800 break-words">{item.requirement}</p>
                       </div>
                       <div className="flex items-center gap-1.5 shrink-0">
                         <Badge size="sm" variant="neutral">{item.importance}</Badge>
@@ -114,14 +114,14 @@ export const RequirementEvidence: React.FC<Props> = ({ requirements, sections })
                       </div>
                     </div>
                     {item.related_skill && (
-                      <p className="text-[11px] text-amber-300 mt-1.5">Related skill on resume: {item.related_skill}</p>
+                      <p className="text-[11px] text-amber-700 mt-1.5">Related skill on resume: {item.related_skill}</p>
                     )}
                     {item.missing_skills && item.missing_skills.length > 0 && (
-                      <p className="text-[11px] text-rose-300 mt-1.5">Missing: {item.missing_skills.join(', ')}</p>
+                      <p className="text-[11px] text-rose-700 mt-1.5">Missing: {item.missing_skills.join(', ')}</p>
                     )}
                     {item.evidence ? (
-                      <div className="mt-2 text-[11px] text-slate-400 italic bg-slate-900/90 p-2 rounded border border-slate-800/60 flex gap-1.5">
-                        <Quote className="w-3 h-3 text-indigo-400 shrink-0 mt-0.5" />
+                      <div className="mt-2 text-[11px] text-slate-600 italic bg-white/90 p-2 rounded border border-slate-200/60 flex gap-1.5">
+                        <Quote className="w-3 h-3 text-indigo-700 shrink-0 mt-0.5" />
                         <span>"{item.evidence}"</span>
                       </div>
                     ) : (

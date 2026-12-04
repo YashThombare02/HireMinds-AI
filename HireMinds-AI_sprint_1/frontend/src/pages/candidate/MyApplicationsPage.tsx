@@ -42,8 +42,8 @@ const ApplicationCard: React.FC<{ app: PipelineApplication }> = ({ app }) => {
     <Card>
       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-5">
         <div>
-          <h3 className="text-sm font-semibold text-white">{app.job_title || `Job #${app.job_id}`}</h3>
-          <p className="text-xs text-slate-400">
+          <h3 className="text-sm font-semibold text-slate-950">{app.job_title || `Job #${app.job_id}`}</h3>
+          <p className="text-xs text-slate-600">
             {app.company_name || 'Company'} · Applied {parseServerDate(app.created_at).toLocaleDateString()}
           </p>
         </div>
@@ -55,14 +55,14 @@ const ApplicationCard: React.FC<{ app: PipelineApplication }> = ({ app }) => {
         <p className="text-[11px] text-slate-500 mt-2">Stage dates are unavailable right now.</p>
       )}
 
-      <div className="flex flex-wrap items-center justify-between gap-3 mt-5 pt-4 border-t border-slate-800">
+      <div className="flex flex-wrap items-center justify-between gap-3 mt-5 pt-4 border-t border-slate-200">
         <div className="flex gap-4 text-xs">
-          <Link to={`/candidate/jobs/${app.job_id}`} className="text-indigo-400 hover:text-indigo-300 font-medium">
+          <Link to={`/candidate/jobs/${app.job_id}`} className="text-indigo-700 hover:text-indigo-700 font-medium">
             View job
           </Link>
           <Link
             to={`/candidate/reports/${app.job_id}/${app.resume_id}`}
-            className="text-indigo-400 hover:text-indigo-300 font-medium"
+            className="text-indigo-700 hover:text-indigo-700 font-medium"
           >
             View report
           </Link>
@@ -105,11 +105,11 @@ export const MyApplicationsPage: React.FC = () => {
     <AppLayout>
       <div className="max-w-4xl mx-auto space-y-6">
         <div>
-          <h1 className="text-2xl font-bold text-white flex items-center gap-2">
-            <ClipboardList className="w-6 h-6 text-indigo-400" />
+          <h1 className="text-2xl font-bold text-slate-950 flex items-center gap-2">
+            <ClipboardList className="w-6 h-6 text-indigo-700" />
             My Applications
           </h1>
-          <p className="text-xs text-slate-400 mt-1">
+          <p className="text-xs text-slate-600 mt-1">
             See where each application stands and what to do next.
           </p>
         </div>
@@ -141,7 +141,7 @@ export const MyApplicationsPage: React.FC = () => {
               ))}
             </div>
             {data.total_pages > 1 && (
-              <div className="flex items-center justify-between text-xs text-slate-400">
+              <div className="flex items-center justify-between text-xs text-slate-600">
                 <span>
                   Page {data.page} of {data.total_pages}
                 </span>

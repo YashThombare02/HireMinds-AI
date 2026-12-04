@@ -192,22 +192,22 @@ export const OfficialInterviewPage: React.FC = () => {
       <AppLayout>
         <div className="max-w-xl mx-auto py-12">
           <Card className="text-center py-10 space-y-3">
-            <div className="w-14 h-14 rounded-full bg-slate-800 flex items-center justify-center mx-auto">
+            <div className="w-14 h-14 rounded-full bg-slate-100 flex items-center justify-center mx-auto">
               {timeup ? (
-                <TimerOff className="w-7 h-7 text-amber-400" aria-hidden="true" />
+                <TimerOff className="w-7 h-7 text-amber-700" aria-hidden="true" />
               ) : (
-                <CheckCircle2 className="w-7 h-7 text-emerald-400" aria-hidden="true" />
+                <CheckCircle2 className="w-7 h-7 text-emerald-700" aria-hidden="true" />
               )}
             </div>
-            <h1 className="text-xl font-bold text-white">{timeup ? 'Time is up' : 'Interview complete'}</h1>
-            <p className="text-sm text-slate-300">
+            <h1 className="text-xl font-bold text-slate-950">{timeup ? 'Time is up' : 'Interview complete'}</h1>
+            <p className="text-sm text-slate-700">
               {timeup
                 ? ending?.kind === 'timeup'
                   ? ending.message
                   : 'The interview time has ended. The answers you already gave have been recorded.'
                 : 'Thank you. Your answers have been recorded.'}
             </p>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-slate-600">
               The hiring team will review your interview and decide on next steps. You will be notified of any
               update to your application.
             </p>
@@ -227,13 +227,13 @@ export const OfficialInterviewPage: React.FC = () => {
   return (
     <AppLayout>
       <div className="max-w-3xl mx-auto space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-900 border border-slate-800 rounded-xl p-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white border border-slate-200 rounded-xl p-4">
           <div>
-            <h1 className="text-lg font-bold text-white flex items-center gap-2">
-              <Bot className="w-5 h-5 text-indigo-400" aria-hidden="true" />
+            <h1 className="text-lg font-bold text-slate-950 flex items-center gap-2">
+              <Bot className="w-5 h-5 text-indigo-700" aria-hidden="true" />
               {session.title || 'Interview'}
             </h1>
-            <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400 mt-1">
+            <div className="flex flex-wrap items-center gap-2 text-xs text-slate-600 mt-1">
               <Badge variant="primary" size="sm">
                 Official interview
               </Badge>
@@ -280,17 +280,17 @@ export const OfficialInterviewPage: React.FC = () => {
               <div key={m.key} className={`flex gap-3 ${m.role === 'candidate' ? 'flex-row-reverse' : ''}`}>
                 <div
                   className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${
-                    m.role === 'candidate' ? 'bg-indigo-600' : 'bg-slate-800'
+                    m.role === 'candidate' ? 'bg-indigo-600' : 'bg-slate-100'
                   }`}
                   aria-hidden="true"
                 >
-                  {m.role === 'candidate' ? <User className="w-4 h-4 text-white" /> : <Bot className="w-4 h-4 text-indigo-300" />}
+                  {m.role === 'candidate' ? <User className="w-4 h-4 text-slate-950" /> : <Bot className="w-4 h-4 text-indigo-700" />}
                 </div>
                 <div
                   className={`max-w-[85%] rounded-xl px-3.5 py-2.5 text-sm whitespace-pre-wrap leading-relaxed ${
                     m.role === 'candidate'
-                      ? 'bg-indigo-600/20 border border-indigo-500/30 text-slate-100'
-                      : 'bg-slate-950 border border-slate-800 text-slate-200'
+                      ? 'bg-indigo-600/20 border border-indigo-500/30 text-slate-900'
+                      : 'bg-slate-50 border border-slate-200 text-slate-800'
                   }`}
                 >
                   <span className="sr-only">{m.role === 'candidate' ? 'You: ' : 'Interviewer: '}</span>
@@ -313,7 +313,7 @@ export const OfficialInterviewPage: React.FC = () => {
               </div>
             ))}
             {sending && (
-              <p className="text-xs text-slate-400 flex items-center gap-1.5" role="status">
+              <p className="text-xs text-slate-600 flex items-center gap-1.5" role="status">
                 <Clock className="w-3.5 h-3.5 animate-pulse" aria-hidden="true" /> Reviewing your answer...
               </p>
             )}
@@ -321,7 +321,7 @@ export const OfficialInterviewPage: React.FC = () => {
           </div>
 
           <form
-            className="border-t border-slate-800 p-3 space-y-2"
+            className="border-t border-slate-200 p-3 space-y-2"
             onSubmit={(e) => {
               e.preventDefault();
               void send();
@@ -344,7 +344,7 @@ export const OfficialInterviewPage: React.FC = () => {
                 }
               }}
               placeholder="Type your answer. Press Ctrl+Enter to send."
-              className="w-full bg-slate-950 border border-slate-800 rounded-lg p-3 text-sm text-slate-200 focus:outline-none focus:border-indigo-500 resize-y disabled:opacity-60"
+              className="w-full bg-slate-50 border border-slate-200 rounded-lg p-3 text-sm text-slate-800 focus:outline-none focus:border-indigo-500 resize-y disabled:opacity-60"
             />
             <div className="flex items-center justify-between">
               <span className="text-[11px] text-slate-500">

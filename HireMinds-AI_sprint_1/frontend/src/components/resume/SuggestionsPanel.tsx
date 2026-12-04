@@ -82,7 +82,7 @@ export const SuggestionsPanel: React.FC<Props> = ({ resumeId, refreshKey = 0 }) 
       <CardHeader
         title={
           <div className="flex items-center gap-2">
-            <Lightbulb className="w-4 h-4 text-amber-400" />
+            <Lightbulb className="w-4 h-4 text-amber-700" />
             <span>Resume Suggestions</span>
             {!loading && !error && (
               <span className="text-xs text-slate-500 font-normal">({suggestions.length})</span>
@@ -118,7 +118,7 @@ export const SuggestionsPanel: React.FC<Props> = ({ resumeId, refreshKey = 0 }) 
           </div>
         </Alert>
       ) : suggestions.length === 0 ? (
-        <div className="flex items-center gap-2 text-xs text-emerald-400">
+        <div className="flex items-center gap-2 text-xs text-emerald-700">
           <CheckCircle2 className="w-4 h-4 shrink-0" />
           <span>No suggestions right now. Your resume looks solid.</span>
         </div>
@@ -136,17 +136,17 @@ export const SuggestionsPanel: React.FC<Props> = ({ resumeId, refreshKey = 0 }) 
                 {group.items.map((s) => {
                   const evidence = renderEvidence(s.evidence);
                   return (
-                    <li key={s.id} className="p-3 rounded-lg border border-slate-800 bg-slate-950/40">
+                    <li key={s.id} className="p-3 rounded-lg border border-slate-200 bg-slate-50/40">
                       <div className="flex items-start justify-between gap-2">
-                        <h5 className="text-xs font-semibold text-slate-200">{s.title}</h5>
+                        <h5 className="text-xs font-semibold text-slate-800">{s.title}</h5>
                         <Badge size="sm" variant="primary">
                           {s.category}
                         </Badge>
                       </div>
-                      <p className="text-xs text-slate-400 mt-1 leading-relaxed">{s.detail}</p>
+                      <p className="text-xs text-slate-600 mt-1 leading-relaxed">{s.detail}</p>
                       {evidence && (
-                        <div className="mt-2 text-[11px] text-slate-400 bg-slate-900/90 p-2 rounded border border-slate-800/60">
-                          <span className="font-semibold text-slate-300">Evidence: </span>
+                        <div className="mt-2 text-[11px] text-slate-600 bg-white/90 p-2 rounded border border-slate-200/60">
+                          <span className="font-semibold text-slate-700">Evidence: </span>
                           {evidence}
                         </div>
                       )}

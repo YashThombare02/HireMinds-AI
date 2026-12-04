@@ -179,15 +179,15 @@ export const JobCreateEditPage: React.FC = () => {
         <div>
           <button
             onClick={() => navigate('/recruiter/jobs')}
-            className="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-white transition-colors cursor-pointer mb-2"
+            className="inline-flex items-center gap-1.5 text-xs text-slate-600 hover:text-slate-950 transition-colors cursor-pointer mb-2"
           >
             <ArrowLeft className="w-4 h-4" /> Back to job postings
           </button>
-          <h1 className="text-2xl font-bold text-white flex items-center gap-2">
-            <Briefcase className="w-6 h-6 text-indigo-400" />
+          <h1 className="text-2xl font-bold text-slate-950 flex items-center gap-2">
+            <Briefcase className="w-6 h-6 text-indigo-700" />
             {isEditMode ? 'Edit Job Posting' : 'Create New Job Opening'}
           </h1>
-          <p className="text-xs text-slate-400 mt-1">
+          <p className="text-xs text-slate-600 mt-1">
             Specify job requirements, experience, and competencies to enable explainable ATS candidate scoring.
           </p>
         </div>
@@ -223,7 +223,7 @@ export const JobCreateEditPage: React.FC = () => {
                   placeholder="e.g. TechCorp Systems"
                   value={companyName}
                   onChange={(e) => setCompanyName(e.target.value)}
-                  leftIcon={<Building className="w-4 h-4 text-slate-400" />}
+                  leftIcon={<Building className="w-4 h-4 text-slate-600" />}
                 />
               </div>
 
@@ -234,18 +234,18 @@ export const JobCreateEditPage: React.FC = () => {
                   placeholder="e.g. New York, NY / Remote"
                   value={location}
                   onChange={(e) => setLocation(e.target.value)}
-                  leftIcon={<MapPin className="w-4 h-4 text-slate-400" />}
+                  leftIcon={<MapPin className="w-4 h-4 text-slate-600" />}
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                <label className="block text-xs font-medium text-slate-700 mb-1.5">
                   Employment Type
                 </label>
                 <select
                   value={jobType}
                   onChange={(e) => setJobType(e.target.value)}
-                  className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-indigo-500"
+                  className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-800 focus:outline-none focus:border-indigo-500"
                 >
                   <option value="full-time">Full-time</option>
                   <option value="part-time">Part-time</option>
@@ -263,7 +263,7 @@ export const JobCreateEditPage: React.FC = () => {
                   max={30}
                   value={minExp}
                   onChange={(e) => setMinExp(Number(e.target.value))}
-                  leftIcon={<Clock className="w-4 h-4 text-slate-400" />}
+                  leftIcon={<Clock className="w-4 h-4 text-slate-600" />}
                 />
               </div>
 
@@ -290,7 +290,7 @@ export const JobCreateEditPage: React.FC = () => {
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Provide a comprehensive job description. This text is parsed for semantic ATS embedding comparison..."
-              className="w-full bg-slate-950 border border-slate-800 rounded-xl p-4 text-xs text-slate-200 focus:outline-none focus:border-indigo-500 placeholder:text-slate-600 resize-y leading-relaxed font-sans"
+              className="w-full bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs text-slate-800 focus:outline-none focus:border-indigo-500 placeholder:text-slate-500 resize-y leading-relaxed font-sans"
             />
           </Card>
 
@@ -303,8 +303,8 @@ export const JobCreateEditPage: React.FC = () => {
 
             {/* Required Skills */}
             <div className="space-y-3">
-              <label className="block text-xs font-medium text-slate-300">
-                Required Skills <span className="text-rose-400">*</span>
+              <label className="block text-xs font-medium text-slate-700">
+                Required Skills <span className="text-rose-700">*</span>
               </label>
               <div className="flex gap-2">
                 <input
@@ -318,7 +318,7 @@ export const JobCreateEditPage: React.FC = () => {
                       handleAddReqSkill();
                     }
                   }}
-                  className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-indigo-500"
+                  className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-800 focus:outline-none focus:border-indigo-500"
                 />
                 <Button
                   type="button"
@@ -331,20 +331,20 @@ export const JobCreateEditPage: React.FC = () => {
                 </Button>
               </div>
 
-              <div className="flex flex-wrap gap-1.5 min-h-[32px] p-2 bg-slate-950/60 rounded-lg border border-slate-800/80">
+              <div className="flex flex-wrap gap-1.5 min-h-[32px] p-2 bg-slate-50/60 rounded-lg border border-slate-200/80">
                 {requiredSkills.length === 0 ? (
                   <span className="text-xs text-slate-500 italic">No required skills added yet</span>
                 ) : (
                   requiredSkills.map((skill) => (
                     <span
                       key={skill}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium bg-indigo-500/15 text-indigo-300 border border-indigo-500/30"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium bg-indigo-500/15 text-indigo-700 border border-indigo-500/30"
                     >
                       {skill}
                       <button
                         type="button"
                         onClick={() => handleRemoveReqSkill(skill)}
-                        className="hover:text-rose-400 cursor-pointer ml-1"
+                        className="hover:text-rose-700 cursor-pointer ml-1"
                       >
                         <X className="w-3 h-3" />
                       </button>
@@ -355,8 +355,8 @@ export const JobCreateEditPage: React.FC = () => {
             </div>
 
             {/* Preferred Skills */}
-            <div className="space-y-3 mt-6 pt-5 border-t border-slate-800">
-              <label className="block text-xs font-medium text-slate-300">
+            <div className="space-y-3 mt-6 pt-5 border-t border-slate-200">
+              <label className="block text-xs font-medium text-slate-700">
                 Preferred / Nice-to-Have Skills (Optional)
               </label>
               <div className="flex gap-2">
@@ -371,7 +371,7 @@ export const JobCreateEditPage: React.FC = () => {
                       handleAddPrefSkill();
                     }
                   }}
-                  className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-indigo-500"
+                  className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-800 focus:outline-none focus:border-indigo-500"
                 />
                 <Button
                   type="button"
@@ -384,20 +384,20 @@ export const JobCreateEditPage: React.FC = () => {
                 </Button>
               </div>
 
-              <div className="flex flex-wrap gap-1.5 min-h-[32px] p-2 bg-slate-950/60 rounded-lg border border-slate-800/80">
+              <div className="flex flex-wrap gap-1.5 min-h-[32px] p-2 bg-slate-50/60 rounded-lg border border-slate-200/80">
                 {preferredSkills.length === 0 ? (
                   <span className="text-xs text-slate-500 italic">No preferred skills added</span>
                 ) : (
                   preferredSkills.map((skill) => (
                     <span
                       key={skill}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 text-slate-700 border border-slate-300"
                     >
                       {skill}
                       <button
                         type="button"
                         onClick={() => handleRemovePrefSkill(skill)}
-                        className="hover:text-rose-400 cursor-pointer ml-1"
+                        className="hover:text-rose-700 cursor-pointer ml-1"
                       >
                         <X className="w-3 h-3" />
                       </button>
@@ -408,15 +408,15 @@ export const JobCreateEditPage: React.FC = () => {
             </div>
 
             {/* Active Status Checkbox */}
-            <div className="mt-6 pt-4 border-t border-slate-800">
+            <div className="mt-6 pt-4 border-t border-slate-200">
               <label className="flex items-center gap-2 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={isActive}
                   onChange={(e) => setIsActive(e.target.checked)}
-                  className="rounded bg-slate-950 border-slate-800 text-indigo-600 focus:ring-indigo-500 w-4 h-4"
+                  className="rounded bg-slate-50 border-slate-200 text-indigo-600 focus:ring-indigo-500 w-4 h-4"
                 />
-                <span className="text-xs text-slate-200 font-medium">
+                <span className="text-xs text-slate-800 font-medium">
                   Active Position (Accepting candidate applications)
                 </span>
               </label>

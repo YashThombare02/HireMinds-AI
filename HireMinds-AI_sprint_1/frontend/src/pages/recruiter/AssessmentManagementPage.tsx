@@ -117,11 +117,11 @@ export const AssessmentManagementPage: React.FC = () => {
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold text-white flex items-center gap-2.5">
-              <Layers className="w-6 h-6 text-indigo-400" />
+            <h1 className="text-2xl font-bold text-slate-950 flex items-center gap-2.5">
+              <Layers className="w-6 h-6 text-indigo-700" />
               Technical Assessment Studio
             </h1>
-            <p className="text-sm text-slate-400 mt-1">
+            <p className="text-sm text-slate-600 mt-1">
               Generate role-specific technical evaluations (MCQ & Coding sandbox), monitor candidate attempts, and review automated grades.
             </p>
           </div>
@@ -167,7 +167,7 @@ export const AssessmentManagementPage: React.FC = () => {
               return (
                 <Card
                   key={item.id}
-                  className="flex flex-col justify-between hover:border-slate-700 transition-colors"
+                  className="flex flex-col justify-between hover:border-slate-300 transition-colors"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-2">
@@ -180,28 +180,28 @@ export const AssessmentManagementPage: React.FC = () => {
                       </div>
                     </div>
 
-                    <h3 className="text-base font-bold text-white mt-1">{item.title}</h3>
-                    <p className="text-xs text-slate-400 mt-0.5">
+                    <h3 className="text-base font-bold text-slate-950 mt-1">{item.title}</h3>
+                    <p className="text-xs text-slate-600 mt-0.5">
                       Role: {matchedJob?.title || `Job #${item.job_id}`} -{' '}
                       {item.question_count ?? item.questions?.length ?? 0} questions
                     </p>
 
-                    <div className="grid grid-cols-2 gap-2 mt-4 text-xs text-slate-300">
-                      <div className="bg-slate-950/60 p-2.5 rounded-lg border border-slate-800 flex items-center gap-2">
-                        <Clock className="w-4 h-4 text-indigo-400 shrink-0" />
+                    <div className="grid grid-cols-2 gap-2 mt-4 text-xs text-slate-700">
+                      <div className="bg-slate-50/60 p-2.5 rounded-lg border border-slate-200 flex items-center gap-2">
+                        <Clock className="w-4 h-4 text-indigo-700 shrink-0" />
                         <div>
                           <div className="text-[10px] text-slate-500">Duration</div>
-                          <div className="font-semibold text-slate-200">
+                          <div className="font-semibold text-slate-800">
                             {item.duration_minutes} min
                           </div>
                         </div>
                       </div>
 
-                      <div className="bg-slate-950/60 p-2.5 rounded-lg border border-slate-800 flex items-center gap-2">
-                        <Award className="w-4 h-4 text-emerald-400 shrink-0" />
+                      <div className="bg-slate-50/60 p-2.5 rounded-lg border border-slate-200 flex items-center gap-2">
+                        <Award className="w-4 h-4 text-emerald-700 shrink-0" />
                         <div>
                           <div className="text-[10px] text-slate-500">Pass Score</div>
-                          <div className="font-semibold text-slate-200">
+                          <div className="font-semibold text-slate-800">
                             {item.passing_score}%
                           </div>
                         </div>
@@ -209,7 +209,7 @@ export const AssessmentManagementPage: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="pt-4 mt-4 border-t border-slate-800">
+                  <div className="pt-4 mt-4 border-t border-slate-200">
                     <Button
                       variant="secondary"
                       size="sm"
@@ -240,9 +240,9 @@ export const AssessmentManagementPage: React.FC = () => {
               </Alert>
             )}
             {jobs.length === 0 ? (
-              <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs text-amber-200 space-y-2">
-                <p className="font-semibold text-amber-300">No Job Openings Available</p>
-                <p className="text-slate-400 leading-relaxed">
+              <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs text-amber-700 space-y-2">
+                <p className="font-semibold text-amber-700">No Job Openings Available</p>
+                <p className="text-slate-600 leading-relaxed">
                   Technical assessments are synthesized by AI based on a job's required skills and competencies.
                   You must have at least one active job posting before generating an assessment.
                 </p>
@@ -261,14 +261,14 @@ export const AssessmentManagementPage: React.FC = () => {
               </div>
             ) : (
               <div>
-                <label htmlFor="gen-job" className="block text-xs font-medium text-slate-300 mb-1.5">
-                  Target Job Position <span className="text-rose-400">*</span>
+                <label htmlFor="gen-job" className="block text-xs font-medium text-slate-700 mb-1.5">
+                  Target Job Position <span className="text-rose-700">*</span>
                 </label>
                 <select id="gen-job"
                   value={selectedJobId}
                   onChange={(e) => setSelectedJobId(Number(e.target.value))}
                   required
-                  className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-indigo-500"
+                  className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-800 focus:outline-none focus:border-indigo-500"
                 >
                   {jobs.map((j) => (
                     <option key={j.id} value={j.id}>
@@ -280,7 +280,7 @@ export const AssessmentManagementPage: React.FC = () => {
             )}
 
             <div>
-              <label htmlFor="gen-title" className="block text-xs font-medium text-slate-300 mb-1.5">
+              <label htmlFor="gen-title" className="block text-xs font-medium text-slate-700 mb-1.5">
                 Assessment Title
               </label>
               <input id="gen-title"
@@ -288,13 +288,13 @@ export const AssessmentManagementPage: React.FC = () => {
                 placeholder="e.g. Senior Backend Python & System Architecture Test"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-indigo-500"
+                className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-800 focus:outline-none focus:border-indigo-500"
               />
             </div>
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label htmlFor="gen-mcq" className="block text-xs font-medium text-slate-300 mb-1.5">
+                <label htmlFor="gen-mcq" className="block text-xs font-medium text-slate-700 mb-1.5">
                   MCQ Count
                 </label>
                 <input id="gen-mcq"
@@ -303,12 +303,12 @@ export const AssessmentManagementPage: React.FC = () => {
                   max={20}
                   value={mcqCount}
                   onChange={(e) => setMcqCount(Number(e.target.value))}
-                  className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-indigo-500"
+                  className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-800 focus:outline-none focus:border-indigo-500"
                 />
               </div>
 
               <div>
-                <label htmlFor="gen-coding" className="block text-xs font-medium text-slate-300 mb-1.5">
+                <label htmlFor="gen-coding" className="block text-xs font-medium text-slate-700 mb-1.5">
                   Coding Challenges Count
                 </label>
                 <input id="gen-coding"
@@ -317,14 +317,14 @@ export const AssessmentManagementPage: React.FC = () => {
                   max={5}
                   value={codingCount}
                   onChange={(e) => setCodingCount(Number(e.target.value))}
-                  className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-indigo-500"
+                  className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-800 focus:outline-none focus:border-indigo-500"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-3 gap-3">
               <div>
-                <label htmlFor="gen-duration" className="block text-xs font-medium text-slate-300 mb-1.5">
+                <label htmlFor="gen-duration" className="block text-xs font-medium text-slate-700 mb-1.5">
                   Duration (mins)
                 </label>
                 <input id="gen-duration"
@@ -333,12 +333,12 @@ export const AssessmentManagementPage: React.FC = () => {
                   max={240}
                   value={durationMinutes}
                   onChange={(e) => setDurationMinutes(Number(e.target.value))}
-                  className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-indigo-500"
+                  className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-800 focus:outline-none focus:border-indigo-500"
                 />
               </div>
 
               <div>
-                <label htmlFor="gen-pass" className="block text-xs font-medium text-slate-300 mb-1.5">
+                <label htmlFor="gen-pass" className="block text-xs font-medium text-slate-700 mb-1.5">
                   Passing Score (%)
                 </label>
                 <input id="gen-pass"
@@ -347,18 +347,18 @@ export const AssessmentManagementPage: React.FC = () => {
                   max={100}
                   value={passingScore}
                   onChange={(e) => setPassingScore(Number(e.target.value))}
-                  className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-indigo-500"
+                  className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-800 focus:outline-none focus:border-indigo-500"
                 />
               </div>
 
               <div>
-                <label htmlFor="gen-difficulty" className="block text-xs font-medium text-slate-300 mb-1.5">
+                <label htmlFor="gen-difficulty" className="block text-xs font-medium text-slate-700 mb-1.5">
                   Difficulty
                 </label>
                 <select id="gen-difficulty"
                   value={difficulty}
                   onChange={(e) => setDifficulty(e.target.value)}
-                  className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-indigo-500"
+                  className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-800 focus:outline-none focus:border-indigo-500"
                 >
                   <option value="mixed">Mixed</option>
                   <option value="easy">Easy</option>
@@ -369,7 +369,7 @@ export const AssessmentManagementPage: React.FC = () => {
             </div>
 
             <div>
-              <label htmlFor="gen-instructions" className="block text-xs font-medium text-slate-300 mb-1.5">
+              <label htmlFor="gen-instructions" className="block text-xs font-medium text-slate-700 mb-1.5">
                 Special Focus or Instructions (Optional)
               </label>
               <textarea id="gen-instructions"
@@ -377,12 +377,12 @@ export const AssessmentManagementPage: React.FC = () => {
                 value={instructions}
                 onChange={(e) => setInstructions(e.target.value)}
                 placeholder="e.g. Focus on concurrency, database indexing, and REST API design..."
-                className="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-xs text-slate-200 focus:outline-none focus:border-indigo-500 resize-none"
+                className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-xs text-slate-800 focus:outline-none focus:border-indigo-500 resize-none"
               />
             </div>
 
             {generating && (
-              <p className="text-[11px] text-slate-400" role="status">
+              <p className="text-[11px] text-slate-600" role="status">
                 Generating questions with AI. This can take up to a minute; please keep this window open.
               </p>
             )}

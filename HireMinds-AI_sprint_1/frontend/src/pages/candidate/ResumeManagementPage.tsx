@@ -109,8 +109,8 @@ export const ResumeManagementPage: React.FC = () => {
     <AppLayout>
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
         <div>
-          <h1 className="text-2xl font-bold text-white">My Resumes</h1>
-          <p className="text-xs text-slate-400 mt-1">
+          <h1 className="text-2xl font-bold text-slate-950">My Resumes</h1>
+          <p className="text-xs text-slate-600 mt-1">
             Upload, inspect, and verify your parsed technical skills and experience credentials.
           </p>
         </div>
@@ -131,12 +131,12 @@ export const ResumeManagementPage: React.FC = () => {
       {/* Upload Zone */}
       <Card className="mb-8">
         <form onSubmit={handleUpload}>
-          <div className="border-2 border-dashed border-slate-700 hover:border-indigo-500/60 rounded-xl p-8 text-center transition-colors">
-            <UploadCloud className="w-10 h-10 text-indigo-400 mx-auto mb-3" />
-            <h3 className="text-sm font-semibold text-slate-200 mb-1">
+          <div className="border-2 border-dashed border-slate-300 hover:border-indigo-500/60 rounded-xl p-8 text-center transition-colors">
+            <UploadCloud className="w-10 h-10 text-indigo-700 mx-auto mb-3" />
+            <h3 className="text-sm font-semibold text-slate-800 mb-1">
               Upload a new PDF Resume
             </h3>
-            <p className="text-xs text-slate-400 max-w-sm mx-auto mb-4">
+            <p className="text-xs text-slate-600 max-w-sm mx-auto mb-4">
               Our NLP pipeline securely parses your skills, education, and experience using PyMuPDF and spaCy.
             </p>
 
@@ -151,7 +151,7 @@ export const ResumeManagementPage: React.FC = () => {
 
             <div className="flex items-center justify-center gap-3">
               <label htmlFor="resume-file-input">
-                <span className="inline-flex items-center justify-center font-medium rounded-lg text-xs px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 cursor-pointer transition-colors">
+                <span className="inline-flex items-center justify-center font-medium rounded-lg text-xs px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 cursor-pointer transition-colors">
                   Choose PDF Document
                 </span>
               </label>
@@ -170,7 +170,7 @@ export const ResumeManagementPage: React.FC = () => {
             </div>
 
             {selectedFile && (
-              <p className="text-xs text-indigo-300 mt-3 font-medium">
+              <p className="text-xs text-indigo-700 mt-3 font-medium">
                 Selected: {selectedFile.name}
               </p>
             )}
@@ -197,8 +197,8 @@ export const ResumeManagementPage: React.FC = () => {
           />
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs text-slate-300">
-              <thead className="text-[11px] uppercase tracking-wider text-slate-500 border-b border-slate-800">
+            <table className="w-full text-left text-xs text-slate-700">
+              <thead className="text-[11px] uppercase tracking-wider text-slate-500 border-b border-slate-200">
                 <tr>
                   <th className="py-3 px-3">Filename</th>
                   <th className="py-3 px-3">Size</th>
@@ -209,14 +209,14 @@ export const ResumeManagementPage: React.FC = () => {
                   <th className="py-3 px-3 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/60">
+              <tbody className="divide-y divide-slate-200/60">
                 {resumes.map((r) => (
-                  <tr key={r.id} className="hover:bg-slate-850/40 transition-colors">
-                    <td className="py-3.5 px-3 font-medium text-slate-200 flex items-center gap-2">
-                      <FileCheck className="w-4 h-4 text-indigo-400 shrink-0" />
+                  <tr key={r.id} className="hover:bg-slate-100/40 transition-colors">
+                    <td className="py-3.5 px-3 font-medium text-slate-800 flex items-center gap-2">
+                      <FileCheck className="w-4 h-4 text-indigo-700 shrink-0" />
                       <span className="truncate max-w-xs">{r.filename}</span>
                     </td>
-                    <td className="py-3.5 px-3 text-slate-400">{formatFileSize(r.file_size)}</td>
+                    <td className="py-3.5 px-3 text-slate-600">{formatFileSize(r.file_size)}</td>
                     <td className="py-3.5 px-3">
                       {r.parsed_resume ? (
                         <div className="flex flex-col gap-1">
@@ -232,7 +232,7 @@ export const ResumeManagementPage: React.FC = () => {
                       )}
                     </td>
                     <td className="py-3.5 px-3">
-                      <span className="font-semibold text-slate-200">
+                      <span className="font-semibold text-slate-800">
                         {r.extracted_skills?.length || 0}
                       </span>{' '}
                       <span className="text-slate-500 text-[11px]">skills</span>
@@ -248,7 +248,7 @@ export const ResumeManagementPage: React.FC = () => {
                         </Badge>
                       )}
                     </td>
-                    <td className="py-3.5 px-3 text-slate-400">
+                    <td className="py-3.5 px-3 text-slate-600">
                       {parseServerDate(r.created_at).toLocaleDateString()}
                     </td>
                     <td className="py-3.5 px-3 text-right">
@@ -274,7 +274,7 @@ export const ResumeManagementPage: React.FC = () => {
                           variant="ghost"
                           onClick={() => handleDelete(r.id, r.filename)}
                           aria-label={`Delete ${r.filename}`}
-                          className="text-rose-400 hover:text-rose-300 hover:bg-rose-950/20"
+                          className="text-rose-700 hover:text-rose-700 hover:bg-rose-100/20"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </Button>

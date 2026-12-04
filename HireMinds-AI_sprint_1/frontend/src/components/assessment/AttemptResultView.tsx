@@ -48,7 +48,7 @@ const AnswerRow: React.FC<{ answer: AnswerResult; index: number }> = ({ answer, 
   return (
     <li className="flex items-center justify-between gap-3 py-2.5 text-xs">
       <div className="flex items-center gap-2 min-w-0">
-        <span className="font-semibold text-slate-200">Question {index + 1}</span>
+        <span className="font-semibold text-slate-800">Question {index + 1}</span>
         <Badge variant={answer.question_type === 'mcq' ? 'primary' : 'purple'} size="sm">
           {answer.question_type === 'mcq' ? 'MCQ' : 'Coding'}
         </Badge>
@@ -57,7 +57,7 @@ const AnswerRow: React.FC<{ answer: AnswerResult; index: number }> = ({ answer, 
         {notEvaluated ? (
           <span className="text-slate-500">excluded from score</span>
         ) : (
-          <span className="text-slate-400">
+          <span className="text-slate-600">
             {answer.points_awarded}/{answer.max_points} pts
           </span>
         )}
@@ -84,37 +84,37 @@ export const AttemptResultView: React.FC<{
     <div className="max-w-3xl mx-auto space-y-6">
       {notice && <Alert variant="warning">{notice}</Alert>}
       <Card className="text-center py-8">
-        <div className="w-16 h-16 rounded-full bg-slate-800 flex items-center justify-center mx-auto mb-4">
-          <Award className={`w-8 h-8 ${passed ? 'text-emerald-400' : 'text-amber-400'}`} aria-hidden="true" />
+        <div className="w-16 h-16 rounded-full bg-slate-100 flex items-center justify-center mx-auto mb-4">
+          <Award className={`w-8 h-8 ${passed ? 'text-emerald-700' : 'text-amber-700'}`} aria-hidden="true" />
         </div>
-        <h1 className="text-2xl font-bold text-white mb-1">{title}</h1>
-        <p className="text-xs text-slate-400 mb-6">
+        <h1 className="text-2xl font-bold text-slate-950 mb-1">{title}</h1>
+        <p className="text-xs text-slate-600 mb-6">
           {partial ? 'Partially evaluated' : 'Assessment evaluation completed'}
         </p>
 
-        <div className="inline-flex flex-wrap items-center justify-center gap-6 bg-slate-950 p-5 rounded-2xl border border-slate-800">
+        <div className="inline-flex flex-wrap items-center justify-center gap-6 bg-slate-50 p-5 rounded-2xl border border-slate-200">
           <div>
-            <div className="text-xs text-slate-400 uppercase tracking-wider font-semibold">
+            <div className="text-xs text-slate-600 uppercase tracking-wider font-semibold">
               {partial ? 'Score (evaluated part)' : 'Overall score'}
             </div>
-            <div className="text-3xl font-extrabold text-white mt-1">{pct(score)}</div>
+            <div className="text-3xl font-extrabold text-slate-950 mt-1">{pct(score)}</div>
           </div>
           {passingScore !== null && passingScore !== undefined && (
             <>
-              <div className="w-px h-10 bg-slate-800 hidden sm:block" />
+              <div className="w-px h-10 bg-slate-100 hidden sm:block" />
               <div>
-                <div className="text-xs text-slate-400 uppercase tracking-wider font-semibold">
+                <div className="text-xs text-slate-600 uppercase tracking-wider font-semibold">
                   Passing threshold
                 </div>
-                <div className="text-3xl font-extrabold text-slate-300 mt-1">{passingScore}%</div>
+                <div className="text-3xl font-extrabold text-slate-700 mt-1">{passingScore}%</div>
               </div>
             </>
           )}
           {passed !== null && (
             <>
-              <div className="w-px h-10 bg-slate-800 hidden sm:block" />
+              <div className="w-px h-10 bg-slate-100 hidden sm:block" />
               <div>
-                <div className="text-xs text-slate-400 uppercase tracking-wider font-semibold">Outcome</div>
+                <div className="text-xs text-slate-600 uppercase tracking-wider font-semibold">Outcome</div>
                 <div className="mt-1">
                   <Badge variant={passed ? 'success' : 'danger'}>{passed ? 'Passed' : 'Below pass mark'}</Badge>
                 </div>
@@ -123,13 +123,13 @@ export const AttemptResultView: React.FC<{
           )}
         </div>
 
-        <div className="grid grid-cols-2 gap-4 max-w-md mx-auto mt-6 text-xs text-slate-300">
-          <div className="bg-slate-900 p-3 rounded-lg border border-slate-800">
-            MCQ score: <strong className="text-white">{pct(result.mcq_score)}</strong>
+        <div className="grid grid-cols-2 gap-4 max-w-md mx-auto mt-6 text-xs text-slate-700">
+          <div className="bg-white p-3 rounded-lg border border-slate-200">
+            MCQ score: <strong className="text-slate-950">{pct(result.mcq_score)}</strong>
           </div>
-          <div className="bg-slate-900 p-3 rounded-lg border border-slate-800">
+          <div className="bg-white p-3 rounded-lg border border-slate-200">
             Coding score:{' '}
-            <strong className="text-white">
+            <strong className="text-slate-950">
               {result.coding_score === null || result.coding_score === undefined ? 'Not evaluated' : pct(result.coding_score)}
             </strong>
           </div>
@@ -145,7 +145,7 @@ export const AttemptResultView: React.FC<{
         )}
 
         {result.limitations.length > 0 && (
-          <ul className="max-w-xl mx-auto mt-4 text-left text-[11px] text-slate-400 list-disc pl-5 space-y-1">
+          <ul className="max-w-xl mx-auto mt-4 text-left text-[11px] text-slate-600 list-disc pl-5 space-y-1">
             {result.limitations.map((l) => (
               <li key={l}>{l}</li>
             ))}
@@ -157,8 +157,8 @@ export const AttemptResultView: React.FC<{
 
       {result.answers.length > 0 && (
         <Card>
-          <h2 className="text-sm font-semibold text-slate-100 mb-2">Per-question breakdown</h2>
-          <ul className="divide-y divide-slate-800">
+          <h2 className="text-sm font-semibold text-slate-900 mb-2">Per-question breakdown</h2>
+          <ul className="divide-y divide-slate-200">
             {result.answers.map((a, i) => (
               <AnswerRow key={a.question_id} answer={a} index={i} />
             ))}

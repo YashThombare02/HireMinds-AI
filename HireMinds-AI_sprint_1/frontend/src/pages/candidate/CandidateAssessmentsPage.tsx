@@ -64,26 +64,26 @@ export const CandidateAssessmentsPage: React.FC = () => {
     return (
                 <Card
                   key={ass.id}
-                  className="flex flex-col justify-between hover:border-slate-700 transition-all duration-200"
+                  className="flex flex-col justify-between hover:border-slate-300 transition-all duration-200"
                 >
                   <div className="space-y-3">
                     <div className="flex items-start justify-between gap-3">
                       <div>
                         <div className="flex items-center gap-2 mb-1">
-                          <span className="text-[11px] font-medium text-indigo-400 flex items-center gap-1">
+                          <span className="text-[11px] font-medium text-indigo-700 flex items-center gap-1">
                             <Building className="w-3 h-3" /> {ass.company_name}
                           </span>
-                          <span className="text-slate-600">•</span>
-                          <span className="text-[11px] text-slate-400 flex items-center gap-1">
+                          <span className="text-slate-500">•</span>
+                          <span className="text-[11px] text-slate-600 flex items-center gap-1">
                             <MapPin className="w-3 h-3 text-slate-500" /> {ass.location}
                           </span>
                         </div>
-                        <h3 className="text-base font-semibold text-white leading-snug">
+                        <h3 className="text-base font-semibold text-slate-950 leading-snug">
                           {ass.title}
                         </h3>
-                        <p className="text-xs text-slate-300 mt-0.5">
+                        <p className="text-xs text-slate-700 mt-0.5">
                           For position:{' '}
-                          <span className="text-slate-100 font-medium">{ass.job_title}</span>
+                          <span className="text-slate-900 font-medium">{ass.job_title}</span>
                         </p>
                       </div>
 
@@ -100,22 +100,22 @@ export const CandidateAssessmentsPage: React.FC = () => {
                     </div>
 
                     {/* Metadata chips */}
-                    <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-800/80 text-[11px] text-slate-400">
-                      <span className="inline-flex items-center gap-1 bg-slate-900 px-2 py-0.5 rounded border border-slate-800">
-                        <Clock className="w-3 h-3 text-indigo-400" />
+                    <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-200/80 text-[11px] text-slate-600">
+                      <span className="inline-flex items-center gap-1 bg-white px-2 py-0.5 rounded border border-slate-200">
+                        <Clock className="w-3 h-3 text-indigo-700" />
                         {ass.duration_minutes} mins
                       </span>
-                      <span className="inline-flex items-center gap-1 bg-slate-900 px-2 py-0.5 rounded border border-slate-800">
-                        <Code className="w-3 h-3 text-cyan-400" />
+                      <span className="inline-flex items-center gap-1 bg-white px-2 py-0.5 rounded border border-slate-200">
+                        <Code className="w-3 h-3 text-cyan-700" />
                         {ass.question_count} questions
                       </span>
-                      <span className="inline-flex items-center gap-1 bg-slate-900 px-2 py-0.5 rounded border border-slate-800">
-                        <Award className="w-3 h-3 text-amber-400" />
+                      <span className="inline-flex items-center gap-1 bg-white px-2 py-0.5 rounded border border-slate-200">
+                        <Award className="w-3 h-3 text-amber-700" />
                         Passing: {ass.passing_score}%
                       </span>
                       {ass.applied && (
-                        <span className="inline-flex items-center gap-1 bg-emerald-950/40 text-emerald-300 px-2 py-0.5 rounded border border-emerald-500/30">
-                          <CheckCircle2 className="w-3 h-3 text-emerald-400" /> Applied
+                        <span className="inline-flex items-center gap-1 bg-emerald-100/40 text-emerald-700 px-2 py-0.5 rounded border border-emerald-500/30">
+                          <CheckCircle2 className="w-3 h-3 text-emerald-700" /> Applied
                         </span>
                       )}
                     </div>
@@ -125,8 +125,8 @@ export const CandidateAssessmentsPage: React.FC = () => {
                       <div
                         className={`p-2.5 rounded-lg border text-xs flex items-center gap-2 ${
                           expired
-                            ? 'bg-rose-950/30 border-rose-500/30 text-rose-200'
-                            : 'bg-amber-950/30 border-amber-500/30 text-amber-200'
+                            ? 'bg-rose-100/30 border-rose-500/30 text-rose-700'
+                            : 'bg-amber-100/30 border-amber-500/30 text-amber-700'
                         }`}
                       >
                         <Clock className="w-3.5 h-3.5" aria-hidden="true" />
@@ -137,11 +137,11 @@ export const CandidateAssessmentsPage: React.FC = () => {
 
                     {/* Result preview if completed */}
                     {isCompleted && ass.score !== null && ass.score !== undefined && (
-                      <div className="p-2.5 rounded-lg bg-slate-950 border border-slate-800 flex items-center justify-between text-xs">
-                        <span className="text-slate-400">Your Score:</span>
+                      <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-between text-xs">
+                        <span className="text-slate-600">Your Score:</span>
                         <span
                           className={`font-bold ${
-                            ass.passed ? 'text-emerald-400' : 'text-amber-400'
+                            ass.passed ? 'text-emerald-700' : 'text-amber-700'
                           }`}
                         >
                           {Math.round(ass.score)}% (Threshold: {ass.passing_score}%)
@@ -150,7 +150,7 @@ export const CandidateAssessmentsPage: React.FC = () => {
                     )}
 
                     {partial && (
-                      <div className="p-2.5 rounded-lg bg-slate-950 border border-slate-800 text-[11px] text-slate-400 flex items-start gap-2">
+                      <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-[11px] text-slate-600 flex items-start gap-2">
                         <CircleSlash className="w-3.5 h-3.5 mt-0.5 shrink-0" aria-hidden="true" />
                         Some answers could not be evaluated (code sandbox unavailable). They are excluded from this
                         score, not counted as wrong.
@@ -159,12 +159,12 @@ export const CandidateAssessmentsPage: React.FC = () => {
                   </div>
 
                   {/* Action Button */}
-                  <div className="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between">
+                  <div className="mt-4 pt-3 border-t border-slate-200 flex items-center justify-between">
                     <Button
                       variant="ghost"
                       size="sm"
                       onClick={() => navigate(`/jobs/${ass.job_id}`)}
-                      className="text-slate-400 hover:text-white"
+                      className="text-slate-600 hover:text-slate-950"
                     >
                       View Position
                     </Button>
@@ -210,11 +210,11 @@ export const CandidateAssessmentsPage: React.FC = () => {
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold text-white flex items-center gap-2.5">
-              <Layers className="w-6 h-6 text-indigo-400" />
+            <h1 className="text-2xl font-bold text-slate-950 flex items-center gap-2.5">
+              <Layers className="w-6 h-6 text-indigo-700" />
               Technical Assessments
             </h1>
-            <p className="text-sm text-slate-400 mt-1">
+            <p className="text-sm text-slate-600 mt-1">
               Assessments you have been invited to, and the results of the ones you finished.
             </p>
           </div>
@@ -224,7 +224,7 @@ export const CandidateAssessmentsPage: React.FC = () => {
               variant="secondary"
               size="sm"
               onClick={() => navigate('/candidate/jobs')}
-              leftIcon={<Briefcase className="w-4 h-4 text-slate-400" />}
+              leftIcon={<Briefcase className="w-4 h-4 text-slate-600" />}
             >
               Browse Open Jobs
             </Button>
@@ -253,11 +253,11 @@ export const CandidateAssessmentsPage: React.FC = () => {
         ) : (
           <>
             <section aria-labelledby="invitations-heading" className="space-y-3">
-              <h2 id="invitations-heading" className="text-lg font-semibold text-white">
+              <h2 id="invitations-heading" className="text-lg font-semibold text-slate-950">
                 Invitations ({invitations.length})
               </h2>
               {invitations.length === 0 ? (
-                <p className="text-sm text-slate-400">No pending invitations.</p>
+                <p className="text-sm text-slate-600">No pending invitations.</p>
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {invitations.map((ass) => renderCard(ass))}
@@ -266,11 +266,11 @@ export const CandidateAssessmentsPage: React.FC = () => {
             </section>
 
             <section aria-labelledby="results-heading" className="space-y-3">
-              <h2 id="results-heading" className="text-lg font-semibold text-white">
+              <h2 id="results-heading" className="text-lg font-semibold text-slate-950">
                 Results ({results.length})
               </h2>
               {results.length === 0 ? (
-                <p className="text-sm text-slate-400">Finished assessments and their scores will appear here.</p>
+                <p className="text-sm text-slate-600">Finished assessments and their scores will appear here.</p>
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {results.map((ass) => renderCard(ass))}

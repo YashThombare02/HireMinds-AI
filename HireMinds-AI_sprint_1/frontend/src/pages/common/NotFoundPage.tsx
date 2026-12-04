@@ -11,8 +11,8 @@ export const NotFoundPage: React.FC = () => {
     <AppLayout maxWidth="md">
       <div className="py-20 text-center">
         <h1 className="text-7xl font-extrabold text-indigo-500 mb-4">404</h1>
-        <h2 className="text-xl font-bold text-white mb-2">Page Not Found</h2>
-        <p className="text-xs text-slate-400 max-w-sm mx-auto mb-6">
+        <h2 className="text-xl font-bold text-slate-950 mb-2">Page Not Found</h2>
+        <p className="text-xs text-slate-600 max-w-sm mx-auto mb-6">
           The page or resource you are looking for does not exist or has been moved.
         </p>
         <Button variant="primary" onClick={() => navigate('/')} leftIcon={<Home className="w-4 h-4" />}>

@@ -40,10 +40,10 @@ export const CountdownBadge: React.FC<{ secondsLeft: number | null; label?: stri
   const urgent = secondsLeft <= 60;
   const warn = secondsLeft <= 300;
   const tone = urgent
-    ? 'bg-rose-950/60 border-rose-500/50 text-rose-200'
+    ? 'bg-rose-100/60 border-rose-500/50 text-rose-700'
     : warn
-    ? 'bg-amber-950/50 border-amber-500/40 text-amber-200'
-    : 'bg-slate-950 border-slate-700 text-slate-200';
+    ? 'bg-amber-100/50 border-amber-500/40 text-amber-700'
+    : 'bg-slate-50 border-slate-300 text-slate-800';
   return (
     <div
       className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border text-sm font-mono font-semibold ${tone}`}

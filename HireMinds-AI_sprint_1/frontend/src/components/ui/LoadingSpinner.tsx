@@ -23,13 +23,13 @@ export const LoadingSpinner: React.FC<LoadingSpinnerProps> = ({
   const content = (
     <div className={`flex flex-col items-center justify-center gap-3 ${className}`}>
       <Loader2 className={`${sizes[size]} animate-spin text-indigo-500`} />
-      {label && <p className="text-xs text-slate-400 font-medium">{label}</p>}
+      {label && <p className="text-xs text-slate-600 font-medium">{label}</p>}
     </div>
   );
 
   if (fullPage) {
     return (
-      <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center">
+      <div className="fixed inset-0 bg-slate-50/80 backdrop-blur-sm z-50 flex items-center justify-center">
         {content}
       </div>
     );

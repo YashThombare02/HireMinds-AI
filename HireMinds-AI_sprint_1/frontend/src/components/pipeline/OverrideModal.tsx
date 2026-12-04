@@ -15,7 +15,7 @@ export const MIN_REASON_LENGTH = 5;
 const OVERRIDE_TARGETS: PipelineStatus[] = ['shortlisted', 'assessment_pending', 'interview_pending', 'recommended'];
 
 const textareaClass =
-  'w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs text-slate-200 focus:outline-none focus:border-indigo-500 resize-none';
+  'w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-800 focus:outline-none focus:border-indigo-500 resize-none';
 
 interface Props {
   application: PipelineApplication | null;
@@ -128,7 +128,7 @@ export const OverrideModal: React.FC<Props> = ({ application, onClose, onChanged
       subtitle={application.candidate_email || undefined}
     >
       <div className="space-y-6">
-        <div className="flex items-center gap-2 text-xs text-slate-400">
+        <div className="flex items-center gap-2 text-xs text-slate-600">
           Current status: <PipelineStatusBadge status={application.status} />
           {application.screening_score != null && (
             <span>Screening score {Math.round(application.screening_score)}/100</span>
@@ -149,7 +149,7 @@ export const OverrideModal: React.FC<Props> = ({ application, onClose, onChanged
 
         {/* Override */}
         <form onSubmit={handleOverride} className="space-y-2" noValidate>
-          <h4 className="text-sm font-semibold text-slate-100">Override the pipeline</h4>
+          <h4 className="text-sm font-semibold text-slate-900">Override the pipeline</h4>
           <p className="text-[11px] text-slate-500">
             Move this applicant to a later stage. The reason is recorded in the audit trail.
           </p>
@@ -157,14 +157,14 @@ export const OverrideModal: React.FC<Props> = ({ application, onClose, onChanged
             <p className="text-xs text-slate-500">No later stage is available for this application.</p>
           ) : (
             <>
-              <label htmlFor="override-target" className="block text-xs font-medium text-slate-300">
+              <label htmlFor="override-target" className="block text-xs font-medium text-slate-700">
                 Move to
               </label>
               <select
                 id="override-target"
                 value={toStatus}
                 onChange={(e) => setToStatus(e.target.value as PipelineStatus)}
-                className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-indigo-500"
+                className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-800 focus:outline-none focus:border-indigo-500"
               >
                 {targets.map((s) => (
                   <option key={s} value={s}>
@@ -172,8 +172,8 @@ export const OverrideModal: React.FC<Props> = ({ application, onClose, onChanged
                   </option>
                 ))}
               </select>
-              <label htmlFor="override-reason" className="block text-xs font-medium text-slate-300">
-                Reason <span className="text-rose-400">*</span>
+              <label htmlFor="override-reason" className="block text-xs font-medium text-slate-700">
+                Reason <span className="text-rose-700">*</span>
               </label>
               <textarea
                 id="override-reason"
@@ -187,7 +187,7 @@ export const OverrideModal: React.FC<Props> = ({ application, onClose, onChanged
               />
               <p
                 id="override-reason-help"
-                className={`text-[11px] ${overrideTouched && reasonTooShort ? 'text-rose-400' : 'text-slate-500'}`}
+                className={`text-[11px] ${overrideTouched && reasonTooShort ? 'text-rose-700' : 'text-slate-500'}`}
               >
                 At least {MIN_REASON_LENGTH} characters.
               </p>
@@ -202,9 +202,9 @@ export const OverrideModal: React.FC<Props> = ({ application, onClose, onChanged
 
         {/* Decision */}
         {canDecide && (
-          <section className="space-y-2 pt-4 border-t border-slate-800">
-            <h4 className="text-sm font-semibold text-slate-100">Final decision</h4>
-            <label htmlFor="decision-reason" className="block text-xs font-medium text-slate-300">
+          <section className="space-y-2 pt-4 border-t border-slate-200">
+            <h4 className="text-sm font-semibold text-slate-900">Final decision</h4>
+            <label htmlFor="decision-reason" className="block text-xs font-medium text-slate-700">
               Note (optional)
             </label>
             <textarea
@@ -239,11 +239,11 @@ export const OverrideModal: React.FC<Props> = ({ application, onClose, onChanged
 
         {/* Re-screen */}
         {canRescreen && (
-          <section className="space-y-2 pt-4 border-t border-slate-800">
-            <h4 className="text-sm font-semibold text-slate-100">Re-screen against the job as it is now</h4>
+          <section className="space-y-2 pt-4 border-t border-slate-200">
+            <h4 className="text-sm font-semibold text-slate-900">Re-screen against the job as it is now</h4>
             <p className="text-[11px] text-slate-500">Preview changes nothing until you confirm.</p>
             {preview ? (
-              <div className="rounded-lg border border-slate-800 bg-slate-950/60 p-3 text-xs text-slate-300 space-y-1">
+              <div className="rounded-lg border border-slate-200 bg-slate-50/60 p-3 text-xs text-slate-700 space-y-1">
                 <p>
                   New score:{' '}
                   <strong>{preview.proposed_score != null ? `${Math.round(preview.proposed_score)}/100` : 'n/a'}</strong>
@@ -259,7 +259,7 @@ export const OverrideModal: React.FC<Props> = ({ application, onClose, onChanged
                 </p>
                 {preview.eligible && (
                   <>
-                    <label htmlFor="rescreen-reason" className="block font-medium text-slate-300 pt-1">
+                    <label htmlFor="rescreen-reason" className="block font-medium text-slate-700 pt-1">
                       Reason (optional)
                     </label>
                     <textarea
@@ -303,8 +303,8 @@ export const OverrideModal: React.FC<Props> = ({ application, onClose, onChanged
         )}
 
         {/* Timeline */}
-        <section className="pt-4 border-t border-slate-800">
-          <h4 className="text-sm font-semibold text-slate-100 mb-3">Timeline</h4>
+        <section className="pt-4 border-t border-slate-200">
+          <h4 className="text-sm font-semibold text-slate-900 mb-3">Timeline</h4>
           {timelineLoading ? <LoadingSpinner size="sm" label="Loading timeline..." /> : <ApplicationTimeline events={events} />}
         </section>
       </div>

@@ -36,13 +36,13 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
 
   return (
     <div
-      className={`flex flex-col items-center justify-center text-center p-8 rounded-xl border border-dashed border-slate-800 bg-slate-900/50 ${className}`}
+      className={`flex flex-col items-center justify-center text-center p-8 rounded-xl border border-dashed border-slate-200 bg-white/50 ${className}`}
     >
-      <div className="w-12 h-12 rounded-2xl bg-slate-800 text-slate-400 flex items-center justify-center mb-3">
+      <div className="w-12 h-12 rounded-2xl bg-slate-100 text-slate-600 flex items-center justify-center mb-3">
         {renderIcon()}
       </div>
-      <h4 className="text-sm font-semibold text-slate-200">{title}</h4>
-      <p className="text-xs text-slate-400 max-w-sm mt-1 mb-4 leading-relaxed">
+      <h4 className="text-sm font-semibold text-slate-800">{title}</h4>
+      <p className="text-xs text-slate-600 max-w-sm mt-1 mb-4 leading-relaxed">
         {description}
       </p>
       {action ? (

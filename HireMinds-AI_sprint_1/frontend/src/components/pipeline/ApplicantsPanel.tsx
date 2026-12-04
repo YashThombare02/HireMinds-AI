@@ -37,13 +37,13 @@ const SkillChipInput: React.FC<SkillChipInputProps> = ({ id, label, helper, chip
   };
   const chipClass =
     tone === 'indigo'
-      ? 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30'
-      : 'bg-slate-800 text-slate-300 border-slate-700';
+      ? 'bg-indigo-500/15 text-indigo-700 border-indigo-500/30'
+      : 'bg-slate-100 text-slate-700 border-slate-300';
   const unused = suggestions.filter((s) => !chips.some((c) => c.toLowerCase() === s.toLowerCase())).slice(0, 8);
 
   return (
     <div>
-      <label htmlFor={id} className="block text-xs font-medium text-slate-300 mb-1">
+      <label htmlFor={id} className="block text-xs font-medium text-slate-700 mb-1">
         {label}
       </label>
       <div className="flex gap-2">
@@ -59,7 +59,7 @@ const SkillChipInput: React.FC<SkillChipInputProps> = ({ id, label, helper, chip
             }
           }}
           placeholder="Type a skill, press Enter"
-          className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-indigo-500"
+          className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5 text-xs text-slate-800 focus:outline-none focus:border-indigo-500"
         />
         <Button type="button" size="sm" variant="secondary" onClick={() => add(draft)} aria-label={`Add to ${label}`}>
           <Plus className="w-3.5 h-3.5" />
@@ -78,7 +78,7 @@ const SkillChipInput: React.FC<SkillChipInputProps> = ({ id, label, helper, chip
                 type="button"
                 onClick={() => onChange(chips.filter((x) => x !== c))}
                 aria-label={`Remove ${c}`}
-                className="hover:text-rose-400 cursor-pointer"
+                className="hover:text-rose-700 cursor-pointer"
               >
                 <X className="w-3 h-3" />
               </button>
@@ -93,7 +93,7 @@ const SkillChipInput: React.FC<SkillChipInputProps> = ({ id, label, helper, chip
               key={s}
               type="button"
               onClick={() => add(s)}
-              className="text-[10px] px-1.5 py-0.5 rounded border border-dashed border-slate-700 text-slate-400 hover:text-white hover:border-slate-500 cursor-pointer"
+              className="text-[10px] px-1.5 py-0.5 rounded border border-dashed border-slate-300 text-slate-600 hover:text-slate-950 hover:border-slate-500 cursor-pointer"
             >
               + {s}
             </button>
@@ -154,7 +154,7 @@ export const ApplicantsPanel: React.FC<ApplicantsPanelProps> = ({ jobId, require
         subtitle="Filter by skill and stage, spot applicants that need a look, and override the pipeline with a recorded reason"
       />
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 mb-4 rounded-xl bg-slate-950/50 border border-slate-800">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 mb-4 rounded-xl bg-slate-50/50 border border-slate-200">
         <SkillChipInput
           id="filter-must-have"
           label="Must have (all)"
@@ -174,14 +174,14 @@ export const ApplicantsPanel: React.FC<ApplicantsPanelProps> = ({ jobId, require
           tone="slate"
         />
         <div>
-          <label htmlFor="filter-status" className="block text-xs font-medium text-slate-300 mb-1">
+          <label htmlFor="filter-status" className="block text-xs font-medium text-slate-700 mb-1">
             Status
           </label>
           <select
             id="filter-status"
             value={status}
             onChange={(e) => withReset(setStatus)(e.target.value as PipelineStatus | '')}
-            className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-indigo-500"
+            className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5 text-xs text-slate-800 focus:outline-none focus:border-indigo-500"
           >
             <option value="">All statuses</option>
             {STATUS_OPTIONS.map((s) => (
@@ -199,7 +199,7 @@ export const ApplicantsPanel: React.FC<ApplicantsPanelProps> = ({ jobId, require
                 setMustHave([]);
                 setNiceToHave([]);
               }}
-              className="mt-3 text-[11px] text-indigo-400 hover:text-indigo-300 cursor-pointer"
+              className="mt-3 text-[11px] text-indigo-700 hover:text-indigo-700 cursor-pointer"
             >
               Clear all filters
             </button>
@@ -235,7 +235,7 @@ export const ApplicantsPanel: React.FC<ApplicantsPanelProps> = ({ jobId, require
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-slate-800 text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
+                <tr className="border-b border-slate-200 text-[11px] font-semibold text-slate-600 uppercase tracking-wider">
                   <th className="py-3 px-3">Candidate</th>
                   <th className="py-3 px-3">Status</th>
                   <th className="py-3 px-3">Screening</th>
@@ -243,14 +243,14 @@ export const ApplicantsPanel: React.FC<ApplicantsPanelProps> = ({ jobId, require
                   <th className="py-3 px-3 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/60 text-xs">
+              <tbody className="divide-y divide-slate-200/60 text-xs">
                 {items.map((a) => (
-                  <tr key={a.id} className="hover:bg-slate-800/40 transition-colors align-top">
+                  <tr key={a.id} className="hover:bg-slate-100/40 transition-colors align-top">
                     <td className="py-3 px-3">
-                      <div className="font-semibold text-slate-100">
+                      <div className="font-semibold text-slate-900">
                         {a.candidate_name || `Candidate #${a.candidate_id}`}
                       </div>
-                      <div className="text-[11px] text-slate-400">{a.candidate_email}</div>
+                      <div className="text-[11px] text-slate-600">{a.candidate_email}</div>
                       <div className="text-[10px] text-slate-500 mt-0.5">
                         Applied {parseServerDate(a.created_at).toLocaleDateString()}
                       </div>
@@ -265,10 +265,10 @@ export const ApplicantsPanel: React.FC<ApplicantsPanelProps> = ({ jobId, require
                         )}
                       </div>
                       {a.pipeline_flag && (
-                        <p className="text-[10px] text-amber-300/80 mt-1 max-w-[220px]">{a.pipeline_flag}</p>
+                        <p className="text-[10px] text-amber-700/80 mt-1 max-w-[220px]">{a.pipeline_flag}</p>
                       )}
                     </td>
-                    <td className="py-3 px-3 text-slate-300">
+                    <td className="py-3 px-3 text-slate-700">
                       {a.screening_score != null ? `${Math.round(a.screening_score)}/100` : '-'}
                       {a.stage_failed && (
                         <div className="text-[10px] text-slate-500 mt-0.5">Stopped at {a.stage_failed}</div>
@@ -298,14 +298,14 @@ export const ApplicantsPanel: React.FC<ApplicantsPanelProps> = ({ jobId, require
                       <div className="flex items-center justify-end gap-1.5">
                         <Link
                           to={`/recruiter/reports/jobs/${a.job_id}/candidates/${a.candidate_id}`}
-                          className="text-indigo-400 hover:text-indigo-300 font-medium"
+                          className="text-indigo-700 hover:text-indigo-700 font-medium"
                         >
                           Dossier
                         </Link>
                         {a.interview_session_id && (
                           <Link
                             to={`/recruiter/interviews/${a.interview_session_id}/results`}
-                            className="text-indigo-400 hover:text-indigo-300 font-medium"
+                            className="text-indigo-700 hover:text-indigo-700 font-medium"
                           >
                             Interview
                           </Link>
@@ -322,7 +322,7 @@ export const ApplicantsPanel: React.FC<ApplicantsPanelProps> = ({ jobId, require
           </div>
 
           {data && data.total_pages > 1 && (
-            <div className="flex items-center justify-between mt-4 text-xs text-slate-400">
+            <div className="flex items-center justify-between mt-4 text-xs text-slate-600">
               <span>
                 Page {data.page} of {data.total_pages} ({data.total} applicants)
               </span>

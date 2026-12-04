@@ -107,22 +107,22 @@ export const RecruiterDashboard: React.FC = () => {
     <AppLayout>
       <div className="space-y-6">
         {/* Welcome Header */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="workspace-intro">
           <div>
-            <h1 className="text-2xl font-bold text-white">
-              Recruiter Command Center 🎯
+            <h1 className="workspace-title">
+              Hiring overview
             </h1>
-            <p className="text-xs text-slate-400 mt-1">
-              Welcome back, {user?.full_name}. Manage openings, rank applicants with explainable ATS, and inspect AI assessments.
+            <p className="workspace-summary">
+              Welcome back, {user?.full_name}. Review open roles and see where candidates are in the hiring process.
             </p>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="workspace-actions">
             <Button
               variant="secondary"
               size="sm"
               onClick={() => navigate('/recruiter/assessments')}
-              leftIcon={<Layers className="w-4 h-4 text-indigo-400" />}
+              leftIcon={<Layers className="w-4 h-4 text-indigo-700" />}
             >
               Assessments
             </Button>
@@ -144,49 +144,49 @@ export const RecruiterDashboard: React.FC = () => {
         )}
 
         {/* Key Metrics */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="metrics-grid">
           <StatCard
             title="Total Job Postings"
             value={jobs.length}
-            icon={<Briefcase className="w-5 h-5 text-indigo-400" />}
+            icon={<Briefcase className="w-5 h-5 text-indigo-700" />}
             description={`${activeJobs.length} active positions`}
           />
           <StatCard
             title="Total Applicants"
             value={totalApplicants}
-            icon={<Users className="w-5 h-5 text-indigo-400" />}
+            icon={<Users className="w-5 h-5 text-indigo-700" />}
             description="Across all published positions"
           />
           <StatCard
             title="AI Technical Assessments"
             value={assessments.length}
-            icon={<Layers className="w-5 h-5 text-indigo-400" />}
+            icon={<Layers className="w-5 h-5 text-indigo-700" />}
             description="Generated job tests"
           />
           <StatCard
             title="ATS Explainability"
             value="100%"
-            icon={<Sparkles className="w-5 h-5 text-indigo-400" />}
+            icon={<Sparkles className="w-5 h-5 text-indigo-700" />}
             description="Transparent multi-signal ranking"
           />
         </div>
 
         {/* Pipeline attention */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div className="metrics-grid">
           <StatCard
             title="Needs a look"
             value={attentionLoading ? '...' : flagged.length}
-            icon={<AlertTriangle className="w-5 h-5 text-amber-400" />}
+            icon={<AlertTriangle className="w-5 h-5 text-amber-700" />}
             description="Applicants the pipeline flagged for you"
           />
           <StatCard
             title="Recommended candidates"
             value={attentionLoading ? '...' : recommendedCount}
-            icon={<Award className="w-5 h-5 text-emerald-400" />}
+            icon={<Award className="w-5 h-5 text-emerald-700" />}
             description="Passed every stage, awaiting your decision"
           />
-          <Card className="lg:col-span-1">
-            <h3 className="text-xs font-semibold text-slate-200 mb-2">Flagged applicants</h3>
+          <Card>
+            <h3 className="text-xs font-semibold text-slate-800 mb-2">Flagged applicants</h3>
             {attentionLoading ? (
               <p className="text-xs text-slate-500">Checking pipelines...</p>
             ) : flagged.length === 0 ? (
@@ -197,7 +197,7 @@ export const RecruiterDashboard: React.FC = () => {
               <ul className="space-y-1.5">
                 {flagged.slice(0, 4).map(({ job, app }) => (
                   <li key={app.id} className="text-xs">
-                    <Link to={`/recruiter/jobs/${job.id}/applicants`} className="text-indigo-400 hover:text-indigo-300">
+                    <Link to={`/recruiter/jobs/${job.id}/applicants`} className="text-indigo-700 hover:text-indigo-700">
                       {app.candidate_name || `Candidate #${app.candidate_id}`}
                     </Link>
                     <span className="text-slate-500"> · {job.title}</span>
@@ -244,7 +244,7 @@ export const RecruiterDashboard: React.FC = () => {
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-slate-800 text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
+                  <tr className="border-b border-slate-200 text-[11px] font-semibold text-slate-600 uppercase tracking-wider">
                     <th className="py-3 px-3">Position Title</th>
                     <th className="py-3 px-3">Location & Type</th>
                     <th className="py-3 px-3">Applicants</th>
@@ -252,21 +252,21 @@ export const RecruiterDashboard: React.FC = () => {
                     <th className="py-3 px-3 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-800/60 text-xs">
+                <tbody className="divide-y divide-slate-200/60 text-xs">
                   {jobs.slice(0, 5).map((job) => (
-                    <tr key={job.id} className="hover:bg-slate-800/40 transition-colors">
-                      <td className="py-3 px-3 font-medium text-slate-100">
+                    <tr key={job.id} className="hover:bg-slate-100/40 transition-colors">
+                      <td className="py-3 px-3 font-medium text-slate-900">
                         <Link
                           to={`/recruiter/jobs/${job.id}/applicants`}
-                          className="hover:text-indigo-400 transition-colors"
+                          className="hover:text-indigo-700 transition-colors"
                         >
                           {job.title}
                         </Link>
-                        <div className="text-[11px] text-slate-400 mt-0.5">
+                        <div className="text-[11px] text-slate-600 mt-0.5">
                           {job.company_name}
                         </div>
                       </td>
-                      <td className="py-3 px-3 text-slate-300">
+                      <td className="py-3 px-3 text-slate-700">
                         <div className="flex items-center gap-1.5">
                           <MapPin className="w-3 h-3 text-slate-500" />
                           <span>{job.location}</span>
@@ -275,8 +275,8 @@ export const RecruiterDashboard: React.FC = () => {
                           {job.job_type}
                         </div>
                       </td>
-                      <td className="py-3 px-3 text-slate-200">
-                        <span className="font-semibold text-indigo-300">
+                      <td className="py-3 px-3 text-slate-800">
+                        <span className="font-semibold text-indigo-700">
                           {job.application_count ?? 0}
                         </span>{' '}
                         candidates

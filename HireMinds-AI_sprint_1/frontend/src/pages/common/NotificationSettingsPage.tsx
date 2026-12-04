@@ -71,8 +71,8 @@ export const NotificationSettingsPage: React.FC = () => {
     <AppLayout>
       <div className="max-w-2xl mx-auto space-y-5">
         <div>
-          <h1 className="text-2xl font-bold text-white">Notification settings</h1>
-          <p className="text-sm text-slate-400 mt-1">
+          <h1 className="text-2xl font-bold text-slate-950">Notification settings</h1>
+          <p className="text-sm text-slate-600 mt-1">
             You always see notifications in the bell. Choose which ones also reach your email.
           </p>
         </div>
@@ -86,10 +86,10 @@ export const NotificationSettingsPage: React.FC = () => {
           <LoadingSpinner />
         ) : (
           <Card>
-            <label className="flex items-center justify-between gap-4 pb-4 border-b border-slate-800">
+            <label className="flex items-center justify-between gap-4 pb-4 border-b border-slate-200">
               <span>
-                <span className="block text-sm font-semibold text-slate-100">Send me emails</span>
-                <span className="block text-xs text-slate-400">Password reset emails are always sent.</span>
+                <span className="block text-sm font-semibold text-slate-900">Send me emails</span>
+                <span className="block text-xs text-slate-600">Password reset emails are always sent.</span>
               </span>
               <input
                 type="checkbox"
@@ -103,12 +103,12 @@ export const NotificationSettingsPage: React.FC = () => {
               />
             </label>
 
-            <ul className="divide-y divide-slate-800">
+            <ul className="divide-y divide-slate-200">
               {TYPES.map((t) => (
                 <li key={t.key} className="py-3">
                   <label className="flex items-center justify-between gap-4">
                     <span>
-                      <span className="block text-sm text-slate-200">{t.label}</span>
+                      <span className="block text-sm text-slate-800">{t.label}</span>
                       <span className="block text-xs text-slate-500">{t.hint}</span>
                     </span>
                     <input
@@ -128,7 +128,7 @@ export const NotificationSettingsPage: React.FC = () => {
               <Button onClick={save} disabled={saving}>
                 {saving ? 'Saving...' : 'Save settings'}
               </Button>
-              {saved && <span className="text-xs text-emerald-400">Saved</span>}
+              {saved && <span className="text-xs text-emerald-700">Saved</span>}
             </div>
           </Card>
         )}

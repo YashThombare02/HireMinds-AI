@@ -132,18 +132,18 @@ export const RecruiterCandidateReportPage: React.FC = () => {
         <div>
           <button
             onClick={() => navigate(`/recruiter/jobs/${jobId}/applicants`)}
-            className="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-white transition-colors cursor-pointer mb-2"
+            className="inline-flex items-center gap-1.5 text-xs text-slate-600 hover:text-slate-950 transition-colors cursor-pointer mb-2"
           >
             <ArrowLeft className="w-4 h-4" /> Back to applicant rankings
           </button>
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h1 className="text-2xl font-bold text-white flex items-center gap-2">
-                <Users className="w-6 h-6 text-indigo-400" />
+              <h1 className="text-2xl font-bold text-slate-950 flex items-center gap-2">
+                <Users className="w-6 h-6 text-indigo-700" />
                 Candidate Evaluation Dossier: {report.candidate_name}
               </h1>
-              <p className="text-xs text-slate-400 mt-1">
-                Candidate Email: <strong className="text-slate-200">{report.candidate_email}</strong> • Position: {report.job_title} ({report.company_name})
+              <p className="text-xs text-slate-600 mt-1">
+                Candidate Email: <strong className="text-slate-800">{report.candidate_email}</strong> • Position: {report.job_title} ({report.company_name})
               </p>
             </div>
 
@@ -173,21 +173,21 @@ export const RecruiterCandidateReportPage: React.FC = () => {
                 >
                   {plan.readiness_level} Readiness Tier
                 </Badge>
-                <span className="text-xs text-slate-400">
+                <span className="text-xs text-slate-600">
                   Target: {report.job_title}
                 </span>
               </div>
-              <h2 className="text-xl font-bold text-white">Comprehensive Candidate Synthesis</h2>
-              <p className="text-xs text-slate-300 max-w-2xl leading-relaxed">
+              <h2 className="text-xl font-bold text-slate-950">Comprehensive Candidate Synthesis</h2>
+              <p className="text-xs text-slate-700 max-w-2xl leading-relaxed">
                 {plan.executive_summary}
               </p>
             </div>
 
-            <div className="bg-slate-950/80 p-5 rounded-2xl border border-slate-800 text-center shrink-0 min-w-[160px]">
-              <div className="text-[11px] font-semibold uppercase text-slate-400 tracking-wider">
+            <div className="bg-slate-50/80 p-5 rounded-2xl border border-slate-200 text-center shrink-0 min-w-[160px]">
+              <div className="text-[11px] font-semibold uppercase text-slate-600 tracking-wider">
                 Readiness Score
               </div>
-              <div className="text-4xl font-extrabold text-white mt-1">
+              <div className="text-4xl font-extrabold text-slate-950 mt-1">
                 {Math.round(plan.composite_readiness_score)}
               </div>
               <div className="text-[10px] text-slate-500 mt-0.5">out of 100</div>
@@ -233,27 +233,27 @@ export const RecruiterCandidateReportPage: React.FC = () => {
             <CardHeader
               title={
                 <span className="flex items-center gap-1.5 text-sm">
-                  <ShieldCheck className="w-4 h-4 text-indigo-400" />
+                  <ShieldCheck className="w-4 h-4 text-indigo-700" />
                   Explainable ATS Alignment & Evidence
                 </span>
               }
             />
-            <div className="space-y-3 text-xs text-slate-300">
-              <div className="flex justify-between items-center py-1 border-b border-slate-800">
-                <span className="text-slate-400">ATS Composite Score:</span>
-                <strong className="text-white font-bold">
+            <div className="space-y-3 text-xs text-slate-700">
+              <div className="flex justify-between items-center py-1 border-b border-slate-200">
+                <span className="text-slate-600">ATS Composite Score:</span>
+                <strong className="text-slate-950 font-bold">
                   {report.ats?.ats_score ?? 'N/A'}/100
                 </strong>
               </div>
-              <div className="flex justify-between items-center py-1 border-b border-slate-800">
-                <span className="text-slate-400">Confidence Metric:</span>
-                <strong className="text-indigo-300">
+              <div className="flex justify-between items-center py-1 border-b border-slate-200">
+                <span className="text-slate-600">Confidence Metric:</span>
+                <strong className="text-indigo-700">
                   {report.ats?.confidence || 'Normal'}
                 </strong>
               </div>
-              <div className="flex justify-between items-center py-1 border-b border-slate-800">
-                <span className="text-slate-400">Candidate-Verified Resume:</span>
-                <strong className="text-emerald-400">
+              <div className="flex justify-between items-center py-1 border-b border-slate-200">
+                <span className="text-slate-600">Candidate-Verified Resume:</span>
+                <strong className="text-emerald-700">
                   {report.resume_analysis.is_reviewed_by_candidate ? 'Yes (Verified)' : 'Pending'}
                 </strong>
               </div>
@@ -261,15 +261,15 @@ export const RecruiterCandidateReportPage: React.FC = () => {
               {/* Component Scores */}
               {report.ats?.component_scores && (
                 <div className="pt-2">
-                  <div className="font-semibold text-slate-200 mb-2">Component Scores:</div>
+                  <div className="font-semibold text-slate-800 mb-2">Component Scores:</div>
                   <div className="grid grid-cols-2 gap-2 text-[11px]">
                     {Object.entries(report.ats.component_scores).map(([k, v]) => (
                       <div
                         key={k}
-                        className="bg-slate-950 p-2 rounded border border-slate-800 flex justify-between"
+                        className="bg-slate-50 p-2 rounded border border-slate-200 flex justify-between"
                       >
-                        <span className="capitalize text-slate-400">{k}:</span>
-                        <strong className="text-white">
+                        <span className="capitalize text-slate-600">{k}:</span>
+                        <strong className="text-slate-950">
                           {v !== null ? `${Math.round(v)}%` : 'N/A'}
                         </strong>
                       </div>
@@ -285,15 +285,15 @@ export const RecruiterCandidateReportPage: React.FC = () => {
             <CardHeader
               title={
                 <span className="flex items-center gap-1.5 text-sm">
-                  <Award className="w-4 h-4 text-emerald-400" />
+                  <Award className="w-4 h-4 text-emerald-700" />
                   Testing & Interview Rubric
                 </span>
               }
             />
-            <div className="space-y-3 text-xs text-slate-300">
-              <div className="flex justify-between items-center py-1 border-b border-slate-800">
-                <span className="text-slate-400">Assessment Status:</span>
-                <strong className="text-white">
+            <div className="space-y-3 text-xs text-slate-700">
+              <div className="flex justify-between items-center py-1 border-b border-slate-200">
+                <span className="text-slate-600">Assessment Status:</span>
+                <strong className="text-slate-950">
                   {report.assessment?.has_assessment
                     ? `${Math.round(report.assessment.score || 0)}% — ${
                         report.assessment.passed ? 'PASSED' : 'NEEDS PRACTICE'
@@ -302,9 +302,9 @@ export const RecruiterCandidateReportPage: React.FC = () => {
                 </strong>
               </div>
 
-              <div className="flex justify-between items-center py-1 border-b border-slate-800">
-                <span className="text-slate-400">Mock Interview Score:</span>
-                <strong className="text-white">
+              <div className="flex justify-between items-center py-1 border-b border-slate-200">
+                <span className="text-slate-600">Mock Interview Score:</span>
+                <strong className="text-slate-950">
                   {report.mock_interview?.has_interview
                     ? `${Math.round(report.mock_interview.overall_score || 0)}/100`
                     : 'No mock interview recorded'}
@@ -313,21 +313,21 @@ export const RecruiterCandidateReportPage: React.FC = () => {
 
               {report.mock_interview?.has_interview && (
                 <div className="pt-2 space-y-2">
-                  <div className="font-semibold text-slate-200">Demonstrated Strengths:</div>
+                  <div className="font-semibold text-slate-800">Demonstrated Strengths:</div>
                   <ul className="space-y-1">
                     {report.mock_interview.strengths.slice(0, 3).map((str, i) => (
-                      <li key={i} className="text-slate-400 flex items-start gap-1.5">
-                        <span className="text-emerald-400">✓</span>
+                      <li key={i} className="text-slate-600 flex items-start gap-1.5">
+                        <span className="text-emerald-700">✓</span>
                         <span>{str}</span>
                       </li>
                     ))}
                   </ul>
 
-                  <div className="font-semibold text-slate-200 pt-1">Growth Opportunities:</div>
+                  <div className="font-semibold text-slate-800 pt-1">Growth Opportunities:</div>
                   <ul className="space-y-1">
                     {report.mock_interview.weaknesses.slice(0, 3).map((w, i) => (
-                      <li key={i} className="text-slate-400 flex items-start gap-1.5">
-                        <span className="text-rose-400">!</span>
+                      <li key={i} className="text-slate-600 flex items-start gap-1.5">
+                        <span className="text-rose-700">!</span>
                         <span>{w}</span>
                       </li>
                     ))}
@@ -346,7 +346,7 @@ export const RecruiterCandidateReportPage: React.FC = () => {
           />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <div className="text-xs font-semibold text-rose-400 uppercase tracking-wider mb-2 flex items-center gap-1">
+              <div className="text-xs font-semibold text-rose-700 uppercase tracking-wider mb-2 flex items-center gap-1">
                 <AlertTriangle className="w-3.5 h-3.5" /> Identified Skill Deficits
               </div>
               {plan.priority_skill_gaps.length > 0 ? (
@@ -354,19 +354,19 @@ export const RecruiterCandidateReportPage: React.FC = () => {
                   {plan.priority_skill_gaps.map((skill, i) => (
                     <span
                       key={i}
-                      className="px-2.5 py-1 rounded text-xs bg-rose-500/10 text-rose-300 border border-rose-500/20"
+                      className="px-2.5 py-1 rounded text-xs bg-rose-500/10 text-rose-700 border border-rose-500/20"
                     >
                       {skill}
                     </span>
                   ))}
                 </div>
               ) : (
-                <p className="text-xs text-slate-400 italic">No significant skill gaps identified.</p>
+                <p className="text-xs text-slate-600 italic">No significant skill gaps identified.</p>
               )}
             </div>
 
             <div>
-              <div className="text-xs font-semibold text-indigo-400 uppercase tracking-wider mb-2 flex items-center gap-1">
+              <div className="text-xs font-semibold text-indigo-700 uppercase tracking-wider mb-2 flex items-center gap-1">
                 <Sparkles className="w-3.5 h-3.5" /> Coaching Highlights
               </div>
               {plan.interview_coaching_points.length > 0 ? (
@@ -374,22 +374,22 @@ export const RecruiterCandidateReportPage: React.FC = () => {
                   {plan.interview_coaching_points.map((pt, i) => (
                     <div
                       key={i}
-                      className="text-xs text-slate-300 bg-slate-950/70 p-2.5 rounded-lg border border-slate-800"
+                      className="text-xs text-slate-700 bg-slate-50/70 p-2.5 rounded-lg border border-slate-200"
                     >
                       • {pt}
                     </div>
                   ))}
                 </div>
               ) : (
-                <p className="text-xs text-slate-400 italic">No specific interview notes logged.</p>
+                <p className="text-xs text-slate-600 italic">No specific interview notes logged.</p>
               )}
             </div>
           </div>
         </Card>
 
         {/* Recruiter Legal / Compliance Disclaimer */}
-        <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-400 flex items-start gap-2.5">
-          <HelpCircle className="w-4 h-4 text-indigo-400 shrink-0 mt-0.5" />
+        <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 flex items-start gap-2.5">
+          <HelpCircle className="w-4 h-4 text-indigo-700 shrink-0 mt-0.5" />
           <p className="text-[11px] leading-relaxed">
             {report.ats?.disclaimer ||
               'HireMinds AI candidate reports are provided as transparent assistive information for authorized hiring teams. Hiring decisions must always be made by human evaluators.'}

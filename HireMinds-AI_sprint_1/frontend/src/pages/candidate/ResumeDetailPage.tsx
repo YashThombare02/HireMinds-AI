@@ -147,12 +147,12 @@ export const ResumeDetailPage: React.FC = () => {
         <div>
           <button
             onClick={() => navigate('/candidate/resumes')}
-            className="text-xs text-indigo-400 hover:text-indigo-300 font-medium flex items-center gap-1.5 mb-2 cursor-pointer"
+            className="text-xs text-indigo-700 hover:text-indigo-700 font-medium flex items-center gap-1.5 mb-2 cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5" /> Back to resumes
           </button>
           <div className="flex items-center gap-3">
-            <h1 className="text-xl font-bold text-white truncate max-w-lg">
+            <h1 className="text-xl font-bold text-slate-950 truncate max-w-lg">
               {resume.filename}
             </h1>
             {resume.is_reviewed_by_candidate ? (
@@ -203,21 +203,21 @@ export const ResumeDetailPage: React.FC = () => {
 
       {/* Diagnostics Banner */}
       {diagnostic && (
-        <div className="mb-6 p-4 rounded-xl border border-indigo-500/20 bg-indigo-950/20 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="mb-6 p-4 rounded-xl border border-indigo-500/20 bg-indigo-100/20 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center gap-4">
             <div className="w-14 h-14 rounded-xl bg-indigo-600/20 border border-indigo-500/30 flex flex-col items-center justify-center shrink-0">
-              <span className="text-lg font-bold text-indigo-300">
+              <span className="text-lg font-bold text-indigo-700">
                 {diagnostic.completeness_score}
               </span>
-              <span className="text-[9px] uppercase tracking-wider text-indigo-400 font-semibold">
+              <span className="text-[9px] uppercase tracking-wider text-indigo-700 font-semibold">
                 Score
               </span>
             </div>
             <div>
-              <h4 className="text-sm font-semibold text-white">
+              <h4 className="text-sm font-semibold text-slate-950">
                 Resume Completeness Diagnostic
               </h4>
-              <p className="text-xs text-slate-400 mt-0.5">
+              <p className="text-xs text-slate-600 mt-0.5">
                 Word count: {diagnostic.word_count} • Skills detected:{' '}
                 {diagnostic.extracted_skills.length} • Education credentials:{' '}
                 {diagnostic.education_records_count}
@@ -226,8 +226,8 @@ export const ResumeDetailPage: React.FC = () => {
           </div>
 
           {!resume.is_reviewed_by_candidate && (
-            <div className="flex items-center gap-2 text-xs text-amber-300 bg-amber-500/10 border border-amber-500/20 px-3 py-1.5 rounded-lg">
-              <AlertTriangle className="w-4 h-4 shrink-0 text-amber-400" />
+            <div className="flex items-center gap-2 text-xs text-amber-700 bg-amber-500/10 border border-amber-500/20 px-3 py-1.5 rounded-lg">
+              <AlertTriangle className="w-4 h-4 shrink-0 text-amber-700" />
               <span>Verifying your skills adds +15% to your completeness rating.</span>
             </div>
           )}
@@ -242,7 +242,7 @@ export const ResumeDetailPage: React.FC = () => {
             <CardHeader
               title={
                 <div className="flex items-center gap-2">
-                  <Sparkles className="w-4 h-4 text-indigo-400" />
+                  <Sparkles className="w-4 h-4 text-indigo-700" />
                   <span>Technical Skills</span>
                   <span className="text-xs text-slate-500 font-normal">
                     ({currentSkills?.length || 0})
@@ -294,16 +294,16 @@ export const ResumeDetailPage: React.FC = () => {
           <Card>
             <CardHeader title="Improvement Recommendations" />
             {diagnostic?.formatting_recommendations && diagnostic.formatting_recommendations.length > 0 ? (
-              <ul className="space-y-2.5 text-xs text-slate-300">
+              <ul className="space-y-2.5 text-xs text-slate-700">
                 {diagnostic.formatting_recommendations.map((rec, idx) => (
                   <li key={idx} className="flex items-start gap-2">
-                    <span className="text-indigo-400 font-bold">•</span>
+                    <span className="text-indigo-700 font-bold">•</span>
                     <span className="leading-relaxed">{rec}</span>
                   </li>
                 ))}
               </ul>
             ) : (
-              <div className="flex items-center gap-2 text-xs text-emerald-400">
+              <div className="flex items-center gap-2 text-xs text-emerald-700">
                 <CheckCircle2 className="w-4 h-4 shrink-0" />
                 <span>Your resume meets all core structural completeness standards!</span>
               </div>
@@ -318,7 +318,7 @@ export const ResumeDetailPage: React.FC = () => {
               title="Raw Extracted Text"
               subtitle="Text extracted by PyMuPDF"
             />
-            <div className="bg-slate-950 p-3 rounded-lg border border-slate-800 max-h-60 overflow-y-auto text-[11px] font-mono text-slate-400 leading-relaxed whitespace-pre-wrap">
+            <div className="bg-slate-50 p-3 rounded-lg border border-slate-200 max-h-60 overflow-y-auto text-[11px] font-mono text-slate-600 leading-relaxed whitespace-pre-wrap">
               {resume.raw_text || 'No raw text available'}
             </div>
           </Card>
@@ -375,21 +375,21 @@ export const ResumeDetailPage: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-slate-300 mb-2">
+            <label className="block text-xs font-medium text-slate-700 mb-2">
               Active Verified Skills ({skillsList.length}):
             </label>
-            <div className="flex flex-wrap gap-2 max-h-56 overflow-y-auto p-2 rounded-lg bg-slate-950 border border-slate-800">
+            <div className="flex flex-wrap gap-2 max-h-56 overflow-y-auto p-2 rounded-lg bg-slate-50 border border-slate-200">
               {skillsList.map((skill, idx) => (
                 <span
                   key={idx}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-indigo-500/10 text-indigo-300 border border-indigo-500/20"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-indigo-500/10 text-indigo-700 border border-indigo-500/20"
                 >
                   <span>{skill}</span>
                   <button
                     type="button"
                     onClick={() => handleRemoveSkill(skill)}
                     aria-label={`Remove skill ${skill}`}
-                    className="hover:text-rose-400 cursor-pointer"
+                    className="hover:text-rose-700 cursor-pointer"
                   >
                     <X className="w-3 h-3" />
                   </button>

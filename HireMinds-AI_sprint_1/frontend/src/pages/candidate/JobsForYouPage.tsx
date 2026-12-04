@@ -58,15 +58,15 @@ export const JobsForYouPage: React.FC = () => {
           <div>
             <button
               onClick={() => navigate(`/candidate/resumes/${resumeId}`)}
-              className="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-white transition-colors cursor-pointer mb-2"
+              className="inline-flex items-center gap-1.5 text-xs text-slate-600 hover:text-slate-950 transition-colors cursor-pointer mb-2"
             >
               <ArrowLeft className="w-4 h-4" /> Back to resume
             </button>
-            <h1 className="text-2xl font-bold text-white flex items-center gap-2">
-              <Sparkles className="w-6 h-6 text-indigo-400" />
+            <h1 className="text-2xl font-bold text-slate-950 flex items-center gap-2">
+              <Sparkles className="w-6 h-6 text-indigo-700" />
               Jobs For You
             </h1>
-            <p className="text-xs text-slate-400 mt-1">
+            <p className="text-xs text-slate-600 mt-1">
               Active roles ranked by fit with this resume
               {cache ? ` (${cache === 'HIT' ? 'cached' : 'freshly computed'})` : ''}.
             </p>
@@ -109,8 +109,8 @@ export const JobsForYouPage: React.FC = () => {
                   <Card>
                     <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                       <div className="min-w-0">
-                        <h2 className="text-base font-semibold text-white truncate">{job.title}</h2>
-                        <p className="text-xs text-slate-400 mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1">
+                        <h2 className="text-base font-semibold text-slate-950 truncate">{job.title}</h2>
+                        <p className="text-xs text-slate-600 mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1">
                           <span>{job.company_name}</span>
                           {job.location && (
                             <span className="inline-flex items-center gap-1">
@@ -123,12 +123,12 @@ export const JobsForYouPage: React.FC = () => {
                       </div>
                       <div className="flex items-center gap-2 shrink-0">
                         {job.already_applied && <Badge variant="success" size="sm">Applied</Badge>}
-                        <span className="text-2xl font-extrabold text-white">{pct}%</span>
+                        <span className="text-2xl font-extrabold text-slate-950">{pct}%</span>
                       </div>
                     </div>
 
                     <div
-                      className="w-full bg-slate-800 rounded-full h-2 mt-3 overflow-hidden"
+                      className="w-full bg-slate-100 rounded-full h-2 mt-3 overflow-hidden"
                       role="progressbar"
                       aria-valuenow={pct}
                       aria-valuemin={0}
@@ -139,12 +139,12 @@ export const JobsForYouPage: React.FC = () => {
                     </div>
 
                     {job.reason && (
-                      <p className="text-xs text-slate-300 mt-3 leading-relaxed">{job.reason}</p>
+                      <p className="text-xs text-slate-700 mt-3 leading-relaxed">{job.reason}</p>
                     )}
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3">
                       <div>
-                        <div className="flex items-center gap-1.5 text-[11px] font-semibold text-emerald-400 mb-1.5">
+                        <div className="flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700 mb-1.5">
                           <CheckCircle2 className="w-3.5 h-3.5" />
                           Matched skills ({job.matched_skills.length})
                         </div>
@@ -159,13 +159,13 @@ export const JobsForYouPage: React.FC = () => {
                         </div>
                       </div>
                       <div>
-                        <div className="flex items-center gap-1.5 text-[11px] font-semibold text-rose-400 mb-1.5">
+                        <div className="flex items-center gap-1.5 text-[11px] font-semibold text-rose-700 mb-1.5">
                           <XCircle className="w-3.5 h-3.5" />
                           Missing skills ({job.missing_skills.length})
                         </div>
                         <div className="flex flex-wrap gap-1.5">
                           {job.missing_skills.length === 0 ? (
-                            <span className="text-[11px] text-emerald-400">Nothing missing</span>
+                            <span className="text-[11px] text-emerald-700">Nothing missing</span>
                           ) : (
                             job.missing_skills.map((s) => (
                               <Badge key={s} variant="danger" size="sm">{s}</Badge>
@@ -175,7 +175,7 @@ export const JobsForYouPage: React.FC = () => {
                       </div>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-2 mt-4 pt-3 border-t border-slate-800/80">
+                    <div className="flex flex-wrap items-center gap-2 mt-4 pt-3 border-t border-slate-200/80">
                       <Link to={`/candidate/jobs/${job.job_id}`}>
                         <Button size="sm" variant="primary" type="button">View job</Button>
                       </Link>

@@ -125,12 +125,12 @@ export const MockInterviewListPage: React.FC = () => {
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold text-white flex items-center gap-2.5">
-              <Sparkles className="w-6 h-6 text-indigo-400" />
+            <h1 className="text-2xl font-bold text-slate-950 flex items-center gap-2.5">
+              <Sparkles className="w-6 h-6 text-indigo-700" />
               AI Mock Interview Studio
               <Badge variant="cyan" size="sm">Practice</Badge>
             </h1>
-            <p className="text-sm text-slate-400 mt-1">
+            <p className="text-sm text-slate-600 mt-1">
               Practice one-at-a-time interactive interview questions with dynamic follow-ups, rubric scoring, and personalized study feedback. Practice sessions are for your own preparation only: they are not linked to any job application and never affect your applications or hiring decisions.
             </p>
           </div>
@@ -176,7 +176,7 @@ export const MockInterviewListPage: React.FC = () => {
               return (
                 <Card
                   key={sess.id}
-                  className="flex flex-col justify-between hover:border-slate-700 transition-colors"
+                  className="flex flex-col justify-between hover:border-slate-300 transition-colors"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-3">
@@ -186,23 +186,23 @@ export const MockInterviewListPage: React.FC = () => {
                       <Badge variant="neutral">{sess.difficulty}</Badge>
                     </div>
 
-                    <h3 className="text-base font-bold text-white">
+                    <h3 className="text-base font-bold text-slate-950">
                       {sess.title || jobMatch?.title || `Session #${sess.id}`}
                     </h3>
-                    <p className="text-xs text-slate-400 mt-0.5">
+                    <p className="text-xs text-slate-600 mt-0.5">
                       Target: {jobMatch?.company_name || 'Technical Role'}
                     </p>
 
-                    <div className="mt-4 space-y-2 text-xs text-slate-300">
+                    <div className="mt-4 space-y-2 text-xs text-slate-700">
                       <div className="flex items-center justify-between">
-                        <span className="text-slate-400">Questions:</span>
-                        <span className="font-medium text-slate-200">
+                        <span className="text-slate-600">Questions:</span>
+                        <span className="font-medium text-slate-800">
                           {sess.target_question_count} Planned
                         </span>
                       </div>
                       <div className="flex items-center justify-between">
-                        <span className="text-slate-400">Date:</span>
-                        <span className="text-slate-200">
+                        <span className="text-slate-600">Date:</span>
+                        <span className="text-slate-800">
                           {parseServerDate(sess.created_at).toLocaleDateString()}
                         </span>
                       </div>
@@ -213,7 +213,7 @@ export const MockInterviewListPage: React.FC = () => {
                         {sess.focus_areas.map((fa, i) => (
                           <span
                             key={i}
-                            className="px-1.5 py-0.5 rounded text-[10px] bg-slate-800 text-slate-300"
+                            className="px-1.5 py-0.5 rounded text-[10px] bg-slate-100 text-slate-700"
                           >
                             {fa}
                           </span>
@@ -222,7 +222,7 @@ export const MockInterviewListPage: React.FC = () => {
                     )}
                   </div>
 
-                  <div className="pt-4 mt-4 border-t border-slate-800 flex items-center justify-between">
+                  <div className="pt-4 mt-4 border-t border-slate-200 flex items-center justify-between">
                     {isCompleted ? (
                       <Button
                         variant="secondary"
@@ -260,9 +260,9 @@ export const MockInterviewListPage: React.FC = () => {
         >
           <form onSubmit={handleStartInterview} className="space-y-4">
             {jobs.length === 0 ? (
-              <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs text-amber-200">
+              <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs text-amber-700">
                 <p className="font-semibold mb-1">No Active Positions Available</p>
-                <p className="text-slate-400">
+                <p className="text-slate-600">
                   Mock interviews require a target job role to tailor technical questions and follow-ups.
                 </p>
                 <Button
@@ -279,14 +279,14 @@ export const MockInterviewListPage: React.FC = () => {
               </div>
             ) : (
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1.5">
-                  Target Job Position <span className="text-rose-400">*</span>
+                <label className="block text-xs font-medium text-slate-700 mb-1.5">
+                  Target Job Position <span className="text-rose-700">*</span>
                 </label>
                 <select
                   value={selectedJobId}
                   onChange={(e) => setSelectedJobId(Number(e.target.value))}
                   required
-                  className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-indigo-500"
+                  className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-800 focus:outline-none focus:border-indigo-500"
                 >
                   {jobs.map((j) => (
                     <option key={j.id} value={j.id}>
@@ -299,7 +299,7 @@ export const MockInterviewListPage: React.FC = () => {
 
             {resumes.length > 0 && (
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                <label className="block text-xs font-medium text-slate-700 mb-1.5">
                   Contextual Resume (Optional)
                 </label>
                 <select
@@ -307,7 +307,7 @@ export const MockInterviewListPage: React.FC = () => {
                   onChange={(e) =>
                     setSelectedResumeId(e.target.value ? Number(e.target.value) : '')
                   }
-                  className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-indigo-500"
+                  className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-800 focus:outline-none focus:border-indigo-500"
                 >
                   <option value="">No resume (Role only)</option>
                   {resumes.map((r) => (
@@ -321,7 +321,7 @@ export const MockInterviewListPage: React.FC = () => {
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                <label className="block text-xs font-medium text-slate-700 mb-1.5">
                   Target Question Count
                 </label>
                 <input
@@ -330,19 +330,19 @@ export const MockInterviewListPage: React.FC = () => {
                   max={10}
                   value={targetCount}
                   onChange={(e) => setTargetCount(Number(e.target.value))}
-                  className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-indigo-500"
+                  className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-800 focus:outline-none focus:border-indigo-500"
                 />
                 <span className="text-[10px] text-slate-500">Between 3 and 10 questions</span>
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                <label className="block text-xs font-medium text-slate-700 mb-1.5">
                   Seniority Level
                 </label>
                 <select
                   value={difficulty}
                   onChange={(e) => setDifficulty(e.target.value)}
-                  className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-indigo-500"
+                  className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-800 focus:outline-none focus:border-indigo-500"
                 >
                   <option value="entry">Entry Level</option>
                   <option value="junior">Junior</option>
@@ -354,7 +354,7 @@ export const MockInterviewListPage: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-slate-300 mb-1.5">
+              <label className="block text-xs font-medium text-slate-700 mb-1.5">
                 Focus Areas (comma separated)
               </label>
               <input
@@ -362,7 +362,7 @@ export const MockInterviewListPage: React.FC = () => {
                 value={focusAreasInput}
                 onChange={(e) => setFocusAreasInput(e.target.value)}
                 placeholder="e.g. FastAPI, Database Indexing, System Design"
-                className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-indigo-500"
+                className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-800 focus:outline-none focus:border-indigo-500"
               />
             </div>
 

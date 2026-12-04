@@ -100,7 +100,7 @@ export const ApplicantRankingPage: React.FC = () => {
     return (
       <AppLayout>
         <div className="text-center py-12">
-          <p className="text-slate-400">Position not found.</p>
+          <p className="text-slate-600">Position not found.</p>
           <Button variant="secondary" className="mt-4" onClick={() => navigate('/recruiter/jobs')}>
             Back to Jobs
           </Button>
@@ -116,24 +116,24 @@ export const ApplicantRankingPage: React.FC = () => {
         <div>
           <button
             onClick={() => navigate('/recruiter/jobs')}
-            className="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-white transition-colors cursor-pointer mb-2"
+            className="inline-flex items-center gap-1.5 text-xs text-slate-600 hover:text-slate-950 transition-colors cursor-pointer mb-2"
           >
             <ArrowLeft className="w-4 h-4" /> Back to job postings
           </button>
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="text-2xl font-bold text-white flex items-center gap-2">
-                  <Users className="w-6 h-6 text-indigo-400" />
+                <h1 className="text-2xl font-bold text-slate-950 flex items-center gap-2">
+                  <Users className="w-6 h-6 text-indigo-700" />
                   Applicant Leaderboard & ATS Rankings
                 </h1>
                 <Badge variant={job.is_active ? 'success' : 'neutral'}>
                   {job.is_active ? 'Active' : 'Closed'}
                 </Badge>
               </div>
-              <p className="text-xs text-slate-400 mt-1">
-                Role: <strong className="text-slate-200">{job.title}</strong> at {job.company_name} •{' '}
-                <span className="text-indigo-400 font-semibold">{rankings.length} total applicants</span>
+              <p className="text-xs text-slate-600 mt-1">
+                Role: <strong className="text-slate-800">{job.title}</strong> at {job.company_name} •{' '}
+                <span className="text-indigo-700 font-semibold">{rankings.length} total applicants</span>
               </p>
             </div>
 
@@ -142,7 +142,7 @@ export const ApplicantRankingPage: React.FC = () => {
                 variant="secondary"
                 size="sm"
                 onClick={loadRankings}
-                leftIcon={<Sparkles className="w-3.5 h-3.5 text-indigo-400" />}
+                leftIcon={<Sparkles className="w-3.5 h-3.5 text-indigo-700" />}
               >
                 Re-calculate Rankings
               </Button>
@@ -163,8 +163,8 @@ export const ApplicantRankingPage: React.FC = () => {
         )}
 
         {/* Explainability & Notice Banner */}
-        <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-400 flex items-start gap-2.5">
-          <HelpCircle className="w-4 h-4 text-indigo-400 shrink-0 mt-0.5" />
+        <div className="p-3.5 rounded-xl bg-white border border-slate-200 text-xs text-slate-600 flex items-start gap-2.5">
+          <HelpCircle className="w-4 h-4 text-indigo-700 shrink-0 mt-0.5" />
           <p className="text-[11px] leading-relaxed">
             Candidates are ordered strictly by their transparent, multi-signal ATS alignment score (skills, experience, education, projects, semantic fit). HireMinds AI is designed for human decision-support: review each candidate's comprehensive evidence before making recruitment decisions.
           </p>
@@ -187,7 +187,7 @@ export const ApplicantRankingPage: React.FC = () => {
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-slate-800 text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
+                  <tr className="border-b border-slate-200 text-[11px] font-semibold text-slate-600 uppercase tracking-wider">
                     <th className="py-3 px-3 w-12 text-center">Rank</th>
                     <th className="py-3 px-3">Candidate</th>
                     <th className="py-3 px-3">ATS Score</th>
@@ -196,23 +196,23 @@ export const ApplicantRankingPage: React.FC = () => {
                     <th className="py-3 px-3 text-right">Dossier & Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-800/60 text-xs">
+                <tbody className="divide-y divide-slate-200/60 text-xs">
                   {rankings.map((cand) => {
                     const score = cand.ats_score !== null ? Math.round(cand.ats_score) : 0;
                     const rankNum = cand.rank ?? '-';
 
                     return (
-                      <tr key={cand.application_id} className="hover:bg-slate-800/40 transition-colors">
+                      <tr key={cand.application_id} className="hover:bg-slate-100/40 transition-colors">
                         {/* Rank */}
                         <td className="py-3 px-3 text-center">
                           <span
                             className={`inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-bold ${
                               rankNum === 1
-                                ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
+                                ? 'bg-amber-500/20 text-amber-700 border border-amber-500/40'
                                 : rankNum === 2
-                                ? 'bg-slate-300/20 text-slate-200 border border-slate-400/40'
+                                ? 'bg-slate-300/20 text-slate-800 border border-slate-400/40'
                                 : rankNum === 3
-                                ? 'bg-amber-700/20 text-amber-400 border border-amber-700/40'
+                                ? 'bg-amber-700/20 text-amber-700 border border-amber-700/40'
                                 : 'text-slate-500 font-normal'
                             }`}
                           >
@@ -222,10 +222,10 @@ export const ApplicantRankingPage: React.FC = () => {
 
                         {/* Candidate details */}
                         <td className="py-3 px-3">
-                          <div className="font-semibold text-slate-100">
+                          <div className="font-semibold text-slate-900">
                             {cand.candidate_name || `Candidate #${cand.candidate_id}`}
                           </div>
-                          <div className="text-[11px] text-slate-400">{cand.candidate_email || 'Applicant'}</div>
+                          <div className="text-[11px] text-slate-600">{cand.candidate_email || 'Applicant'}</div>
                           <div className="text-[10px] text-slate-500 mt-0.5">
                             {cand.applied_at ? `Applied ${parseServerDate(cand.applied_at).toLocaleDateString()}` : 'Applied recently'}
                           </div>
@@ -234,7 +234,7 @@ export const ApplicantRankingPage: React.FC = () => {
                         {/* ATS Score */}
                         <td className="py-3 px-3">
                           <div className="flex items-center gap-2">
-                            <span className="text-base font-extrabold text-white">
+                            <span className="text-base font-extrabold text-slate-950">
                               {cand.ats_score !== null ? `${score}/100` : 'Pending'}
                             </span>
                             {cand.confidence && (
@@ -246,7 +246,7 @@ export const ApplicantRankingPage: React.FC = () => {
                               </Badge>
                             )}
                           </div>
-                          <div className="w-24 bg-slate-800 rounded-full h-1 mt-1.5 overflow-hidden">
+                          <div className="w-24 bg-slate-100 rounded-full h-1 mt-1.5 overflow-hidden">
                             <div
                               className={`h-full rounded-full ${
                                 score >= 70
@@ -261,13 +261,13 @@ export const ApplicantRankingPage: React.FC = () => {
                         </td>
 
                         {/* Skill Fit */}
-                        <td className="py-3 px-3 text-slate-300">
+                        <td className="py-3 px-3 text-slate-700">
                           {cand.skill_score !== null && cand.skill_score !== undefined ? (
-                            <span className="font-medium text-slate-200">
+                            <span className="font-medium text-slate-800">
                               {Math.round(cand.skill_score)}% overlap
                             </span>
                           ) : cand.component_scores && cand.component_scores.skill !== null && cand.component_scores.skill !== undefined ? (
-                            <span className="font-medium text-slate-200">
+                            <span className="font-medium text-slate-800">
                               {Math.round(cand.component_scores.skill)}% overlap
                             </span>
                           ) : (
@@ -298,7 +298,7 @@ export const ApplicantRankingPage: React.FC = () => {
                               }}
                               title="Add/Edit Recruiter Notes"
                             >
-                              <MessageSquare className="w-3.5 h-3.5 text-slate-400" />
+                              <MessageSquare className="w-3.5 h-3.5 text-slate-600" />
                             </Button>
 
                             <Button
@@ -344,7 +344,7 @@ export const ApplicantRankingPage: React.FC = () => {
               value={recruiterNotes}
               onChange={(e) => setRecruiterNotes(e.target.value)}
               placeholder="e.g. Candidate exhibited strong Python fundamentals. Advancing to round 2 technical interview..."
-              className="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs text-slate-200 focus:outline-none focus:border-indigo-500 resize-none"
+              className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-800 focus:outline-none focus:border-indigo-500 resize-none"
             />
             <div className="flex justify-end gap-2">
               <Button

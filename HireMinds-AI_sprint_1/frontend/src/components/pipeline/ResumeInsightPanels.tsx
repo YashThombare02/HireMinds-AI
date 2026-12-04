@@ -49,7 +49,7 @@ export const RecommendedJobsPanel: React.FC<{ resumeId: number }> = ({ resumeId 
         title="Recommended for you"
         subtitle="Open roles that fit your most recent resume"
         action={
-          <Link to="/candidate/jobs" className="text-xs text-indigo-400 hover:text-indigo-300 font-medium">
+          <Link to="/candidate/jobs" className="text-xs text-indigo-700 hover:text-indigo-700 font-medium">
             Browse all
           </Link>
         }
@@ -68,12 +68,12 @@ export const RecommendedJobsPanel: React.FC<{ resumeId: number }> = ({ resumeId 
             <li key={j.job_id}>
               <Link
                 to={`/candidate/jobs/${j.job_id}`}
-                className="block p-3 rounded-lg border border-slate-800 bg-slate-950/40 hover:border-slate-700 transition-colors"
+                className="block p-3 rounded-lg border border-slate-200 bg-slate-50/40 hover:border-slate-300 transition-colors"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <p className="text-xs font-semibold text-slate-200 truncate">{j.title}</p>
-                    <p className="text-[11px] text-slate-400 truncate">
+                    <p className="text-xs font-semibold text-slate-800 truncate">{j.title}</p>
+                    <p className="text-[11px] text-slate-600 truncate">
                       {j.company_name}
                       {j.location ? ` · ${j.location}` : ''}
                     </p>
@@ -117,7 +117,7 @@ export const ResumeSuggestionsPanel: React.FC<{ resumeId: number }> = ({ resumeI
         action={
           <Link
             to={`/candidate/resumes/${resumeId}`}
-            className="text-xs text-indigo-400 hover:text-indigo-300 font-medium"
+            className="text-xs text-indigo-700 hover:text-indigo-700 font-medium"
           >
             Open
           </Link>
@@ -132,17 +132,17 @@ export const ResumeSuggestionsPanel: React.FC<{ resumeId: number }> = ({ resumeI
       ) : (
         <ul className="space-y-2.5">
           {top.map((s) => (
-            <li key={s.id} className="p-3 rounded-lg border border-slate-800 bg-slate-950/40">
+            <li key={s.id} className="p-3 rounded-lg border border-slate-200 bg-slate-50/40">
               <div className="flex items-start gap-2">
-                <Lightbulb className="w-3.5 h-3.5 text-amber-400 mt-0.5 shrink-0" />
+                <Lightbulb className="w-3.5 h-3.5 text-amber-700 mt-0.5 shrink-0" />
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
-                    <p className="text-xs font-semibold text-slate-200">{s.title}</p>
+                    <p className="text-xs font-semibold text-slate-800">{s.title}</p>
                     <Badge variant={SEVERITY_VARIANT[s.severity] ?? 'neutral'} size="sm">
                       {s.severity}
                     </Badge>
                   </div>
-                  <p className="text-[11px] text-slate-400 mt-0.5 line-clamp-3">{s.detail}</p>
+                  <p className="text-[11px] text-slate-600 mt-0.5 line-clamp-3">{s.detail}</p>
                 </div>
               </div>
             </li>

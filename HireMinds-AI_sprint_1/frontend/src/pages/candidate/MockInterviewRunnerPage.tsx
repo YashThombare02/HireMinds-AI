@@ -169,7 +169,7 @@ export const MockInterviewRunnerPage: React.FC = () => {
     return (
       <AppLayout>
         <div className="text-center py-12">
-          <p className="text-slate-400">Interview session not found.</p>
+          <p className="text-slate-600">Interview session not found.</p>
           <Button
             variant="secondary"
             className="mt-4"
@@ -190,17 +190,17 @@ export const MockInterviewRunnerPage: React.FC = () => {
           <div>
             <button
               onClick={() => navigate('/candidate/interviews')}
-              className="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-white transition-colors cursor-pointer mb-2"
+              className="inline-flex items-center gap-1.5 text-xs text-slate-600 hover:text-slate-950 transition-colors cursor-pointer mb-2"
             >
               <ArrowLeft className="w-4 h-4" /> Back to mock interviews
             </button>
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <h1 className="text-2xl font-bold text-white flex items-center gap-2">
-                  <Award className="w-6 h-6 text-indigo-400" />
+                <h1 className="text-2xl font-bold text-slate-950 flex items-center gap-2">
+                  <Award className="w-6 h-6 text-indigo-700" />
                   Interview Evaluation & Rubric Feedback
                 </h1>
-                <p className="text-xs text-slate-400 mt-1">
+                <p className="text-xs text-slate-600 mt-1">
                   Session #{session.id}: {session.title || 'Technical Candidate Interview'}
                 </p>
               </div>
@@ -220,55 +220,55 @@ export const MockInterviewRunnerPage: React.FC = () => {
               {/* Primary Evaluation Scores Card */}
               <Card className="bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-950/40 border-indigo-500/30">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-indigo-300 uppercase tracking-wider flex items-center gap-1.5">
-                    <Sparkles className="w-4 h-4 text-indigo-400" />
+                  <span className="text-xs font-bold text-indigo-700 uppercase tracking-wider flex items-center gap-1.5">
+                    <Sparkles className="w-4 h-4 text-indigo-700" />
                     Overall Rubric Performance
                   </span>
                   <Badge variant="purple">Rubric {evaluation.rubric_version || 'v1.0'}</Badge>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-5 gap-4 mt-6 text-center">
-                  <div className="md:col-span-1 bg-slate-950/80 p-4 rounded-xl border border-slate-800">
-                    <div className="text-[11px] text-slate-400 uppercase tracking-wider">
+                  <div className="md:col-span-1 bg-slate-50/80 p-4 rounded-xl border border-slate-200">
+                    <div className="text-[11px] text-slate-600 uppercase tracking-wider">
                       Overall Score
                     </div>
-                    <div className="text-4xl font-extrabold text-white mt-1">
+                    <div className="text-4xl font-extrabold text-slate-950 mt-1">
                       {Math.round(evaluation.overall_score)}
                     </div>
                     <div className="text-[10px] text-slate-500 mt-0.5">out of 100</div>
                   </div>
 
-                  <div className="bg-slate-950/50 p-3 rounded-xl border border-slate-800">
-                    <div className="text-[11px] text-slate-400">Technical Correctness</div>
-                    <div className="text-2xl font-bold text-slate-200 mt-1">
+                  <div className="bg-slate-50/50 p-3 rounded-xl border border-slate-200">
+                    <div className="text-[11px] text-slate-600">Technical Correctness</div>
+                    <div className="text-2xl font-bold text-slate-800 mt-1">
                       {Number(evaluation.technical_correctness).toFixed(1)} / 5
                     </div>
                   </div>
 
-                  <div className="bg-slate-950/50 p-3 rounded-xl border border-slate-800">
-                    <div className="text-[11px] text-slate-400">Relevance</div>
-                    <div className="text-2xl font-bold text-slate-200 mt-1">
+                  <div className="bg-slate-50/50 p-3 rounded-xl border border-slate-200">
+                    <div className="text-[11px] text-slate-600">Relevance</div>
+                    <div className="text-2xl font-bold text-slate-800 mt-1">
                       {Number(evaluation.relevance).toFixed(1)} / 5
                     </div>
                   </div>
 
-                  <div className="bg-slate-950/50 p-3 rounded-xl border border-slate-800">
-                    <div className="text-[11px] text-slate-400">Clarity & Structure</div>
-                    <div className="text-2xl font-bold text-slate-200 mt-1">
+                  <div className="bg-slate-50/50 p-3 rounded-xl border border-slate-200">
+                    <div className="text-[11px] text-slate-600">Clarity & Structure</div>
+                    <div className="text-2xl font-bold text-slate-800 mt-1">
                       {Number(evaluation.clarity).toFixed(1)} / 5
                     </div>
                   </div>
 
-                  <div className="bg-slate-950/50 p-3 rounded-xl border border-slate-800">
-                    <div className="text-[11px] text-slate-400">Reasoning & Depth</div>
-                    <div className="text-2xl font-bold text-slate-200 mt-1">
+                  <div className="bg-slate-50/50 p-3 rounded-xl border border-slate-200">
+                    <div className="text-[11px] text-slate-600">Reasoning & Depth</div>
+                    <div className="text-2xl font-bold text-slate-800 mt-1">
                       {Number(evaluation.reasoning).toFixed(1)} / 5
                     </div>
                   </div>
                 </div>
 
                 {evaluation.overall_summary && (
-                  <p className="text-xs text-slate-300 mt-6 leading-relaxed bg-slate-950/60 p-4 rounded-xl border border-slate-800/80">
+                  <p className="text-xs text-slate-700 mt-6 leading-relaxed bg-slate-50/60 p-4 rounded-xl border border-slate-200/80">
                     {evaluation.overall_summary}
                   </p>
                 )}
@@ -276,28 +276,28 @@ export const MockInterviewRunnerPage: React.FC = () => {
 
               {/* Strengths and Weaknesses */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <Card className="border-emerald-500/20 bg-emerald-950/10">
-                  <h3 className="text-sm font-bold text-emerald-400 mb-3 flex items-center gap-1.5">
+                <Card className="border-emerald-500/20 bg-emerald-100/10">
+                  <h3 className="text-sm font-bold text-emerald-700 mb-3 flex items-center gap-1.5">
                     <CheckCircle2 className="w-4 h-4" /> Demonstrated Strengths
                   </h3>
                   <ul className="space-y-2">
                     {(evaluation.strengths || []).map((s, i) => (
-                      <li key={i} className="text-xs text-slate-200 flex items-start gap-2">
-                        <span className="text-emerald-400 font-bold">•</span>
+                      <li key={i} className="text-xs text-slate-800 flex items-start gap-2">
+                        <span className="text-emerald-700 font-bold">•</span>
                         <span>{s}</span>
                       </li>
                     ))}
                   </ul>
                 </Card>
 
-                <Card className="border-rose-500/20 bg-rose-950/10">
-                  <h3 className="text-sm font-bold text-rose-400 mb-3 flex items-center gap-1.5">
+                <Card className="border-rose-500/20 bg-rose-100/10">
+                  <h3 className="text-sm font-bold text-rose-700 mb-3 flex items-center gap-1.5">
                     <AlertTriangle className="w-4 h-4" /> Areas for Growth
                   </h3>
                   <ul className="space-y-2">
                     {(evaluation.weaknesses || []).map((w, i) => (
-                      <li key={i} className="text-xs text-slate-200 flex items-start gap-2">
-                        <span className="text-rose-400 font-bold">•</span>
+                      <li key={i} className="text-xs text-slate-800 flex items-start gap-2">
+                        <span className="text-rose-700 font-bold">•</span>
                         <span>{w}</span>
                       </li>
                     ))}
@@ -315,14 +315,14 @@ export const MockInterviewRunnerPage: React.FC = () => {
                 <div className="space-y-4">
                   {(evaluation.improvement_suggestions || []).length > 0 && (
                     <div>
-                      <div className="text-xs font-semibold text-slate-300 mb-2">
+                      <div className="text-xs font-semibold text-slate-700 mb-2">
                         Actionable Practice Recommendations:
                       </div>
                       <div className="space-y-1.5">
                         {(evaluation.improvement_suggestions || []).map((sug, i) => (
                           <div
                             key={i}
-                            className="text-xs text-slate-300 bg-slate-950/70 p-2.5 rounded-lg border border-slate-800"
+                            className="text-xs text-slate-700 bg-slate-50/70 p-2.5 rounded-lg border border-slate-200"
                           >
                             💡 {sug}
                           </div>
@@ -333,15 +333,15 @@ export const MockInterviewRunnerPage: React.FC = () => {
 
                   {(evaluation.recommended_topics || []).length > 0 && (
                     <div>
-                      <div className="text-xs font-semibold text-slate-300 mb-2 flex items-center gap-1.5">
-                        <BookOpen className="w-3.5 h-3.5 text-indigo-400" />
+                      <div className="text-xs font-semibold text-slate-700 mb-2 flex items-center gap-1.5">
+                        <BookOpen className="w-3.5 h-3.5 text-indigo-700" />
                         Recommended Study Topics:
                       </div>
                       <div className="flex flex-wrap gap-2">
                         {(evaluation.recommended_topics || []).map((top, i) => (
                           <span
                             key={i}
-                            className="px-2.5 py-1 rounded text-xs font-medium bg-indigo-500/15 text-indigo-300 border border-indigo-500/30"
+                            className="px-2.5 py-1 rounded text-xs font-medium bg-indigo-500/15 text-indigo-700 border border-indigo-500/30"
                           >
                             {top}
                           </span>
@@ -353,8 +353,8 @@ export const MockInterviewRunnerPage: React.FC = () => {
               </Card>
 
               {/* Legal Notice */}
-              <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-400 flex items-start gap-2.5">
-                <HelpCircle className="w-4 h-4 text-indigo-400 shrink-0 mt-0.5" />
+              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 flex items-start gap-2.5">
+                <HelpCircle className="w-4 h-4 text-indigo-700 shrink-0 mt-0.5" />
                 <p className="text-[11px] leading-relaxed">
                   {evaluation.disclaimer ||
                     'HireMinds AI mock interview evaluations are generated solely to assist candidate practice and preparation. The system does not claim perfectly objective assessments or reliably predict future job performance.'}
@@ -362,7 +362,7 @@ export const MockInterviewRunnerPage: React.FC = () => {
               </div>
             </>
           ) : (
-            <div className="p-6 bg-slate-900 border border-slate-800 rounded-xl text-center">
+            <div className="p-6 bg-white border border-slate-200 rounded-xl text-center">
               <LoadingSpinner size="sm" label="Grading interview responses against rubric..." />
             </div>
           )}
@@ -381,33 +381,33 @@ export const MockInterviewRunnerPage: React.FC = () => {
                   return (
                     <div
                       key={q.id}
-                      className="bg-slate-950/70 border border-slate-800 rounded-xl p-4 space-y-3"
+                      className="bg-slate-50/70 border border-slate-200 rounded-xl p-4 space-y-3"
                     >
                       <div className="flex items-center justify-between text-xs">
                         <div className="flex items-center gap-2">
-                          <span className="font-bold text-slate-200">Question #{idx + 1}</span>
+                          <span className="font-bold text-slate-800">Question #{idx + 1}</span>
                           {q.is_follow_up && (
                             <Badge variant="purple">Follow-up</Badge>
                           )}
                           {q.skill_tag && <Badge variant="neutral">{q.skill_tag}</Badge>}
                         </div>
                         {matchingAnswer && (
-                          <span className="text-slate-400 font-medium">
-                            Score: <strong className="text-indigo-300">{Math.round(matchingAnswer.overall_score)}/100</strong>
+                          <span className="text-slate-600 font-medium">
+                            Score: <strong className="text-indigo-700">{Math.round(matchingAnswer.overall_score)}/100</strong>
                           </span>
                         )}
                       </div>
 
-                      <div className="text-sm font-medium text-slate-100">{q.prompt}</div>
+                      <div className="text-sm font-medium text-slate-900">{q.prompt}</div>
 
                       {matchingAnswer && (
                         <div className="mt-2 space-y-2">
-                          <div className="text-xs bg-slate-900/90 p-3 rounded-lg border border-slate-800 text-slate-200 whitespace-pre-line">
+                          <div className="text-xs bg-white/90 p-3 rounded-lg border border-slate-200 text-slate-800 whitespace-pre-line">
                             <span className="text-slate-500 font-semibold block mb-1">Your Answer:</span>
                             {matchingAnswer.answer_text}
                           </div>
 
-                          <div className="text-xs bg-indigo-950/20 p-3 rounded-lg border border-indigo-500/20 text-indigo-200">
+                          <div className="text-xs bg-indigo-100/20 p-3 rounded-lg border border-indigo-500/20 text-indigo-700">
                             <span className="font-semibold block mb-1">Feedback:</span>
                             {matchingAnswer.feedback}
                           </div>
@@ -429,20 +429,20 @@ export const MockInterviewRunnerPage: React.FC = () => {
     <AppLayout>
       <div className="max-w-3xl mx-auto space-y-6">
         {/* Header bar */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-slate-900 border border-slate-800 rounded-xl p-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white border border-slate-200 rounded-xl p-4">
           <div>
-            <h1 className="text-base font-bold text-white flex items-center gap-2">
-              <Sparkles className="w-5 h-5 text-indigo-400" />
+            <h1 className="text-base font-bold text-slate-950 flex items-center gap-2">
+              <Sparkles className="w-5 h-5 text-indigo-700" />
               {session.title || 'Interactive AI Mock Interview'}
               <Badge variant="cyan" size="sm">Practice</Badge>
             </h1>
-            <div className="flex items-center gap-3 text-xs text-slate-400 mt-1">
+            <div className="flex items-center gap-3 text-xs text-slate-600 mt-1">
               <span>
-                Progress: <strong className="text-slate-200">{answeredCount}</strong> of{' '}
-                <strong className="text-slate-200">{targetCount}</strong> questions
+                Progress: <strong className="text-slate-800">{answeredCount}</strong> of{' '}
+                <strong className="text-slate-800">{targetCount}</strong> questions
               </span>
               <span>•</span>
-              <span className="capitalize text-indigo-400 font-medium">
+              <span className="capitalize text-indigo-700 font-medium">
                 {session.difficulty} Level
               </span>
             </div>
@@ -453,7 +453,7 @@ export const MockInterviewRunnerPage: React.FC = () => {
             size="sm"
             onClick={handleCompleteEarly}
             isLoading={completing}
-            className="text-slate-400 hover:text-white"
+            className="text-slate-600 hover:text-slate-950"
           >
             Finalize Early
           </Button>
@@ -470,46 +470,46 @@ export const MockInterviewRunnerPage: React.FC = () => {
           <Card className="border-indigo-500/40 bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-950/30">
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-5 h-5 text-emerald-400" />
-                <h3 className="text-base font-bold text-white">Answer Rubric Evaluation</h3>
+                <CheckCircle2 className="w-5 h-5 text-emerald-700" />
+                <h3 className="text-base font-bold text-slate-950">Answer Rubric Evaluation</h3>
               </div>
               <Badge variant="purple">
                 Score: {Math.round(latestAnswerFeedback.overall_score)}/100
               </Badge>
             </div>
 
-            <p className="text-xs text-slate-300 leading-relaxed bg-slate-950/70 p-3 rounded-lg border border-slate-800">
+            <p className="text-xs text-slate-700 leading-relaxed bg-slate-50/70 p-3 rounded-lg border border-slate-200">
               {latestAnswerFeedback.feedback}
             </p>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-4 text-center">
-              <div className="bg-slate-950/60 p-2 rounded border border-slate-800">
-                <div className="text-[10px] text-slate-400">Correctness</div>
-                <div className="text-sm font-bold text-white mt-0.5">
+              <div className="bg-slate-50/60 p-2 rounded border border-slate-200">
+                <div className="text-[10px] text-slate-600">Correctness</div>
+                <div className="text-sm font-bold text-slate-950 mt-0.5">
                   {Number(latestAnswerFeedback.technical_correctness).toFixed(1)} / 5
                 </div>
               </div>
-              <div className="bg-slate-950/60 p-2 rounded border border-slate-800">
-                <div className="text-[10px] text-slate-400">Relevance</div>
-                <div className="text-sm font-bold text-white mt-0.5">
+              <div className="bg-slate-50/60 p-2 rounded border border-slate-200">
+                <div className="text-[10px] text-slate-600">Relevance</div>
+                <div className="text-sm font-bold text-slate-950 mt-0.5">
                   {Number(latestAnswerFeedback.relevance).toFixed(1)} / 5
                 </div>
               </div>
-              <div className="bg-slate-950/60 p-2 rounded border border-slate-800">
-                <div className="text-[10px] text-slate-400">Clarity</div>
-                <div className="text-sm font-bold text-white mt-0.5">
+              <div className="bg-slate-50/60 p-2 rounded border border-slate-200">
+                <div className="text-[10px] text-slate-600">Clarity</div>
+                <div className="text-sm font-bold text-slate-950 mt-0.5">
                   {Number(latestAnswerFeedback.clarity).toFixed(1)} / 5
                 </div>
               </div>
-              <div className="bg-slate-950/60 p-2 rounded border border-slate-800">
-                <div className="text-[10px] text-slate-400">Reasoning</div>
-                <div className="text-sm font-bold text-white mt-0.5">
+              <div className="bg-slate-50/60 p-2 rounded border border-slate-200">
+                <div className="text-[10px] text-slate-600">Reasoning</div>
+                <div className="text-sm font-bold text-slate-950 mt-0.5">
                   {Number(latestAnswerFeedback.reasoning).toFixed(1)} / 5
                 </div>
               </div>
             </div>
 
-            <div className="pt-4 mt-4 border-t border-slate-800 flex justify-end">
+            <div className="pt-4 mt-4 border-t border-slate-200 flex justify-end">
               <Button
                 variant="primary"
                 onClick={handleNextQuestion}
@@ -524,7 +524,7 @@ export const MockInterviewRunnerPage: React.FC = () => {
           <Card className="p-6">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-bold text-indigo-400 uppercase tracking-wider">
+                <span className="text-xs font-bold text-indigo-700 uppercase tracking-wider">
                   Question #{answeredCount + 1}
                 </span>
                 {currentQuestion.is_follow_up && (
@@ -540,13 +540,13 @@ export const MockInterviewRunnerPage: React.FC = () => {
               </div>
             </div>
 
-            <h2 className="text-lg font-semibold text-white mb-6 leading-relaxed">
+            <h2 className="text-lg font-semibold text-slate-950 mb-6 leading-relaxed">
               {currentQuestion.prompt}
             </h2>
 
             <form onSubmit={handleSubmitAnswer} className="space-y-4">
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1.5 flex items-center justify-between">
+                <label className="block text-xs font-medium text-slate-700 mb-1.5 flex items-center justify-between">
                   <span>Your Answer:</span>
                   <span className="text-slate-500 font-normal">
                     {answerText.length} characters
@@ -557,13 +557,13 @@ export const MockInterviewRunnerPage: React.FC = () => {
                   value={answerText}
                   onChange={(e) => setAnswerText(e.target.value)}
                   placeholder="Type your structured, in-depth technical response here..."
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl p-4 text-sm text-slate-200 focus:outline-none focus:border-indigo-500 placeholder:text-slate-600 resize-y"
+                  className="w-full bg-slate-50 border border-slate-200 rounded-xl p-4 text-sm text-slate-800 focus:outline-none focus:border-indigo-500 placeholder:text-slate-500 resize-y"
                   required
                 />
               </div>
 
               <div className="flex items-center justify-between pt-2">
-                <span className="text-[11px] text-slate-400">
+                <span className="text-[11px] text-slate-600">
                   Tip: Be specific, explain your reasoning, and discuss trade-offs.
                 </span>
 
@@ -581,7 +581,7 @@ export const MockInterviewRunnerPage: React.FC = () => {
           </Card>
         ) : (
           <div className="text-center py-12">
-            <p className="text-slate-400">No active question found. You may finalize the interview.</p>
+            <p className="text-slate-600">No active question found. You may finalize the interview.</p>
             <Button variant="primary" className="mt-4" onClick={handleCompleteEarly}>
               Complete & Grade Interview
             </Button>

@@ -263,7 +263,7 @@ export const AssessmentRunnerPage: React.FC = () => {
     return (
       <AppLayout>
         <div className="max-w-xl mx-auto py-12 space-y-4 text-center">
-          {error ? <Alert variant="danger">{error}</Alert> : <p className="text-slate-400">Assessment not found or expired.</p>}
+          {error ? <Alert variant="danger">{error}</Alert> : <p className="text-slate-600">Assessment not found or expired.</p>}
           <div className="flex justify-center gap-2">
             <Button variant="secondary" onClick={() => void initAssessment()}>
               Retry
@@ -296,20 +296,20 @@ export const AssessmentRunnerPage: React.FC = () => {
   return (
     <AppLayout>
       <div className="max-w-4xl mx-auto space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-slate-900 border border-slate-800 rounded-xl p-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white border border-slate-200 rounded-xl p-4">
           <div>
-            <h1 className="text-lg font-bold text-white">{attempt.title}</h1>
-            <div className="flex flex-wrap items-center gap-3 text-xs text-slate-400 mt-1">
+            <h1 className="text-lg font-bold text-slate-950">{attempt.title}</h1>
+            <div className="flex flex-wrap items-center gap-3 text-xs text-slate-600 mt-1">
               <span>
                 Question {currentIdx + 1} of {questions.length}
               </span>
               <span aria-hidden="true">•</span>
               <span className="flex items-center gap-1">
-                <Clock className="w-3.5 h-3.5 text-indigo-400" aria-hidden="true" />
+                <Clock className="w-3.5 h-3.5 text-indigo-700" aria-hidden="true" />
                 {attempt.duration_minutes} min allowed
               </span>
               <span aria-hidden="true">•</span>
-              <span aria-live="polite" className={saveState === 'error' ? 'text-amber-300' : ''}>
+              <span aria-live="polite" className={saveState === 'error' ? 'text-amber-700' : ''}>
                 {saveLabel}
               </span>
             </div>
@@ -349,7 +349,7 @@ export const AssessmentRunnerPage: React.FC = () => {
         )}
 
         <div
-          className="w-full bg-slate-800 rounded-full h-1.5 overflow-hidden"
+          className="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden"
           role="progressbar"
           aria-label="Questions answered"
           aria-valuemin={0}
@@ -373,10 +373,10 @@ export const AssessmentRunnerPage: React.FC = () => {
                   {currentQ.skill_tag && <Badge variant="neutral">{currentQ.skill_tag}</Badge>}
                   <Badge variant="cyan">{currentQ.difficulty}</Badge>
                 </div>
-                <span className="text-xs text-slate-400 font-medium">{currentQ.points} Points</span>
+                <span className="text-xs text-slate-600 font-medium">{currentQ.points} Points</span>
               </div>
 
-              <h2 className="text-base font-medium text-slate-100 mb-6 leading-relaxed whitespace-pre-line">
+              <h2 className="text-base font-medium text-slate-900 mb-6 leading-relaxed whitespace-pre-line">
                 {currentQ.prompt}
               </h2>
 
@@ -389,8 +389,8 @@ export const AssessmentRunnerPage: React.FC = () => {
                         key={option.key}
                         className={`flex items-start gap-3 p-3.5 rounded-xl border transition-all cursor-pointer ${
                           isSelected
-                            ? 'bg-indigo-600/15 border-indigo-500 text-white shadow-sm'
-                            : 'bg-slate-950/70 border-slate-800 text-slate-300 hover:border-slate-700 hover:bg-slate-900/60'
+                            ? 'bg-indigo-600/15 border-indigo-500 text-slate-950 shadow-sm'
+                            : 'bg-slate-50/70 border-slate-200 text-slate-700 hover:border-slate-300 hover:bg-white/60'
                         }`}
                       >
                         <input
@@ -401,7 +401,7 @@ export const AssessmentRunnerPage: React.FC = () => {
                           className="mt-1 text-indigo-600 focus:ring-indigo-500"
                         />
                         <div className="text-sm">
-                          <strong className="text-slate-200 mr-2">{option.label ?? option.key}.</strong>
+                          <strong className="text-slate-800 mr-2">{option.label ?? option.key}.</strong>
                           {option.text}
                         </div>
                       </label>
@@ -412,14 +412,14 @@ export const AssessmentRunnerPage: React.FC = () => {
 
               {currentQ.question_type === 'coding' && (
                 <div className="space-y-4">
-                  <div className="bg-slate-950 border border-slate-800 rounded-lg p-3">
-                    <div className="flex items-center justify-between text-xs text-slate-400 mb-2 pb-2 border-b border-slate-800">
+                  <div className="bg-slate-50 border border-slate-200 rounded-lg p-3">
+                    <div className="flex items-center justify-between text-xs text-slate-600 mb-2 pb-2 border-b border-slate-200">
                       <span className="flex items-center gap-1 font-mono">
-                        <Code className="w-3.5 h-3.5 text-indigo-400" aria-hidden="true" /> Language:{' '}
+                        <Code className="w-3.5 h-3.5 text-indigo-700" aria-hidden="true" /> Language:{' '}
                         {currentQ.language || 'python'}
                       </span>
                       {currentQ.function_name && (
-                        <span className="font-mono text-indigo-300">Target function: {currentQ.function_name}()</span>
+                        <span className="font-mono text-indigo-700">Target function: {currentQ.function_name}()</span>
                       )}
                     </div>
                     <label htmlFor={`code-${currentQ.id}`} className="sr-only">
@@ -431,28 +431,28 @@ export const AssessmentRunnerPage: React.FC = () => {
                       value={userAnswers[currentQ.id]?.code ?? currentQ.starter_code ?? ''}
                       onChange={(e) => updateAnswer(currentQ.id, { code: e.target.value })}
                       placeholder="# Write your solution here..."
-                      className="w-full bg-slate-900 text-slate-200 font-mono text-xs p-3 rounded border border-slate-800 focus:outline-none focus:border-indigo-500 resize-y"
+                      className="w-full bg-white text-slate-800 font-mono text-xs p-3 rounded border border-slate-200 focus:outline-none focus:border-indigo-500 resize-y"
                       spellCheck={false}
                     />
                   </div>
 
                   {currentQ.sample_test_cases && currentQ.sample_test_cases.length > 0 && (
-                    <div className="bg-slate-950/60 border border-slate-800/80 rounded-lg p-3">
-                      <div className="text-xs font-semibold text-slate-400 mb-2 uppercase tracking-wider">
+                    <div className="bg-slate-50/60 border border-slate-200/80 rounded-lg p-3">
+                      <div className="text-xs font-semibold text-slate-600 mb-2 uppercase tracking-wider">
                         Sample Test Cases:
                       </div>
                       <div className="space-y-2">
                         {currentQ.sample_test_cases.map((tc, i) => (
                           <div
                             key={i}
-                            className="text-xs font-mono bg-slate-900/90 p-2 rounded border border-slate-800 text-slate-300 flex items-center justify-between"
+                            className="text-xs font-mono bg-white/90 p-2 rounded border border-slate-200 text-slate-700 flex items-center justify-between"
                           >
                             <div>
                               <span className="text-slate-500">Input:</span> {JSON.stringify(tc.input)}
                             </div>
                             <div>
                               <span className="text-slate-500">Expected:</span>{' '}
-                              <span className="text-indigo-300">{JSON.stringify(tc.expected)}</span>
+                              <span className="text-indigo-700">{JSON.stringify(tc.expected)}</span>
                             </div>
                           </div>
                         ))}
@@ -462,7 +462,7 @@ export const AssessmentRunnerPage: React.FC = () => {
                 </div>
               )}
 
-              <div className="flex items-center justify-between gap-4 mt-8 pt-4 border-t border-slate-800">
+              <div className="flex items-center justify-between gap-4 mt-8 pt-4 border-t border-slate-200">
                 <Button
                   variant="secondary"
                   size="sm"
@@ -483,10 +483,10 @@ export const AssessmentRunnerPage: React.FC = () => {
                       aria-current={idx === currentIdx ? 'step' : undefined}
                       className={`w-7 h-7 rounded text-xs font-medium transition-all ${
                         idx === currentIdx
-                          ? 'bg-indigo-600 text-white font-bold ring-2 ring-indigo-400 ring-offset-1 ring-offset-slate-900'
+                          ? 'bg-indigo-600 text-white font-bold ring-2 ring-indigo-400 ring-offset-1 ring-offset-white'
                           : isAnswered(q)
-                          ? 'bg-emerald-950/80 text-emerald-400 border border-emerald-500/40'
-                          : 'bg-slate-800 text-slate-400 hover:text-white'
+                          ? 'bg-emerald-100/80 text-emerald-700 border border-emerald-500/40'
+                          : 'bg-slate-100 text-slate-600 hover:text-slate-950'
                       }`}
                     >
                       {idx + 1}

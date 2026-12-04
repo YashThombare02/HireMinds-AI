@@ -117,7 +117,7 @@ export const JobDetailPage: React.FC = () => {
     return (
       <AppLayout>
         <div className="text-center py-12">
-          <p className="text-slate-400">Position not found or no longer active.</p>
+          <p className="text-slate-600">Position not found or no longer active.</p>
           <Button
             variant="secondary"
             className="mt-4"
@@ -137,7 +137,7 @@ export const JobDetailPage: React.FC = () => {
         <div>
           <button
             onClick={() => navigate('/jobs')}
-            className="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-white transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-xs text-slate-600 hover:text-slate-950 transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" /> Back to job search
           </button>
@@ -165,19 +165,19 @@ export const JobDetailPage: React.FC = () => {
                 </Badge>
                 <Badge variant="cyan">{job.job_type}</Badge>
               </div>
-              <h1 className="text-2xl font-bold text-white">{job.title}</h1>
-              <div className="flex flex-wrap items-center gap-4 text-xs text-slate-300 mt-2">
-                <span className="flex items-center gap-1.5 font-medium text-slate-200">
-                  <Building className="w-4 h-4 text-slate-400" />
+              <h1 className="text-2xl font-bold text-slate-950">{job.title}</h1>
+              <div className="flex flex-wrap items-center gap-4 text-xs text-slate-700 mt-2">
+                <span className="flex items-center gap-1.5 font-medium text-slate-800">
+                  <Building className="w-4 h-4 text-slate-600" />
                   {job.company_name}
                 </span>
-                <span className="text-slate-600">•</span>
-                <span className="flex items-center gap-1.5 text-slate-400">
+                <span className="text-slate-500">•</span>
+                <span className="flex items-center gap-1.5 text-slate-600">
                   <MapPin className="w-4 h-4 text-slate-500" />
                   {job.location}
                 </span>
-                <span className="text-slate-600">•</span>
-                <span className="flex items-center gap-1.5 text-slate-400">
+                <span className="text-slate-500">•</span>
+                <span className="flex items-center gap-1.5 text-slate-600">
                   <Clock className="w-4 h-4 text-slate-500" />
                   Posted {parseServerDate(job.created_at).toLocaleDateString()}
                 </span>
@@ -187,13 +187,13 @@ export const JobDetailPage: React.FC = () => {
             {/* Application action button */}
             <div className="flex flex-col sm:flex-row md:flex-col items-stretch sm:items-center md:items-end gap-2.5 shrink-0">
               {existingApplication ? (
-                <div className="bg-emerald-950/40 border border-emerald-500/30 rounded-lg p-3 text-right">
-                  <div className="flex items-center gap-1.5 text-emerald-400 text-xs font-semibold justify-end">
+                <div className="bg-emerald-100/40 border border-emerald-500/30 rounded-lg p-3 text-right">
+                  <div className="flex items-center gap-1.5 text-emerald-700 text-xs font-semibold justify-end">
                     <CheckCircle2 className="w-4 h-4" /> Application Submitted
                   </div>
-                  <div className="text-[11px] text-slate-400 mt-1">
+                  <div className="text-[11px] text-slate-600 mt-1">
                     Status:{' '}
-                    <span className="text-white capitalize font-medium">
+                    <span className="text-slate-950 capitalize font-medium">
                       {existingApplication.status.replace('_', ' ')}
                     </span>
                   </div>
@@ -236,7 +236,7 @@ export const JobDetailPage: React.FC = () => {
                   variant="outline"
                   size="sm"
                   onClick={() => navigate(`/candidate/jobs/${job.id}/match`)}
-                  leftIcon={<Sparkles className="w-4 h-4 text-indigo-400" />}
+                  leftIcon={<Sparkles className="w-4 h-4 text-indigo-700" />}
                 >
                   Inspect ATS Alignment
                 </Button>
@@ -245,7 +245,7 @@ export const JobDetailPage: React.FC = () => {
                   variant="outline"
                   size="sm"
                   onClick={() => navigate('/login')}
-                  leftIcon={<Sparkles className="w-4 h-4 text-indigo-400" />}
+                  leftIcon={<Sparkles className="w-4 h-4 text-indigo-700" />}
                 >
                   Sign In for ATS Match
                 </Button>
@@ -256,8 +256,8 @@ export const JobDetailPage: React.FC = () => {
                   variant="secondary"
                   size="sm"
                   onClick={() => navigate(`/candidate/assessments/${assessmentInfo.id}`)}
-                  leftIcon={<Layers className="w-4 h-4 text-cyan-400" />}
-                  className="border-cyan-500/40 text-cyan-300 hover:bg-cyan-950/40"
+                  leftIcon={<Layers className="w-4 h-4 text-cyan-700" />}
+                  className="border-cyan-500/40 text-cyan-700 hover:bg-cyan-100/40"
                 >
                   {assessmentInfo.attempt?.status === 'evaluated' || assessmentInfo.attempt?.status === 'submitted'
                     ? `Assessment Done (${Math.round(assessmentInfo.attempt?.score ?? 0)}%)`
@@ -270,30 +270,30 @@ export const JobDetailPage: React.FC = () => {
           </div>
 
           {/* Quick Metrics */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-6 pt-5 border-t border-slate-800">
-            <div className="bg-slate-950/60 rounded-lg p-3 border border-slate-800/80">
-              <div className="text-[11px] text-slate-400 uppercase tracking-wider flex items-center gap-1">
-                <Clock className="w-3.5 h-3.5 text-indigo-400" /> Experience
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-6 pt-5 border-t border-slate-200">
+            <div className="bg-slate-50/60 rounded-lg p-3 border border-slate-200/80">
+              <div className="text-[11px] text-slate-600 uppercase tracking-wider flex items-center gap-1">
+                <Clock className="w-3.5 h-3.5 text-indigo-700" /> Experience
               </div>
-              <div className="text-sm font-semibold text-slate-100 mt-1">
+              <div className="text-sm font-semibold text-slate-900 mt-1">
                 {job.min_experience_years === 0 ? 'No minimum' : `${job.min_experience_years}+ years`}
               </div>
             </div>
 
-            <div className="bg-slate-950/60 rounded-lg p-3 border border-slate-800/80">
-              <div className="text-[11px] text-slate-400 uppercase tracking-wider flex items-center gap-1">
-                <GraduationCap className="w-3.5 h-3.5 text-violet-400" /> Required Education
+            <div className="bg-slate-50/60 rounded-lg p-3 border border-slate-200/80">
+              <div className="text-[11px] text-slate-600 uppercase tracking-wider flex items-center gap-1">
+                <GraduationCap className="w-3.5 h-3.5 text-violet-700" /> Required Education
               </div>
-              <div className="text-sm font-semibold text-slate-100 mt-1">
+              <div className="text-sm font-semibold text-slate-900 mt-1">
                 {job.required_education || 'Any degree / equivalent'}
               </div>
             </div>
 
-            <div className="bg-slate-950/60 rounded-lg p-3 border border-slate-800/80 col-span-2 sm:col-span-1">
-              <div className="text-[11px] text-slate-400 uppercase tracking-wider flex items-center gap-1">
-                <Briefcase className="w-3.5 h-3.5 text-cyan-400" /> Job Type
+            <div className="bg-slate-50/60 rounded-lg p-3 border border-slate-200/80 col-span-2 sm:col-span-1">
+              <div className="text-[11px] text-slate-600 uppercase tracking-wider flex items-center gap-1">
+                <Briefcase className="w-3.5 h-3.5 text-cyan-700" /> Job Type
               </div>
-              <div className="text-sm font-semibold text-slate-100 mt-1 capitalize">
+              <div className="text-sm font-semibold text-slate-900 mt-1 capitalize">
                 {job.job_type}
               </div>
             </div>
@@ -305,20 +305,20 @@ export const JobDetailPage: React.FC = () => {
           <div className="lg:col-span-2 space-y-6">
             {/* Description */}
             <Card>
-              <h2 className="text-base font-semibold text-white mb-3">Job Description</h2>
-              <div className="text-sm text-slate-300 leading-relaxed whitespace-pre-line">
+              <h2 className="text-base font-semibold text-slate-950 mb-3">Job Description</h2>
+              <div className="text-sm text-slate-700 leading-relaxed whitespace-pre-line">
                 {job.description}
               </div>
             </Card>
 
             {/* Application Notes if already applied */}
             {existingApplication && existingApplication.recruiter_notes && (
-              <Card className="border-indigo-500/30 bg-indigo-950/20">
+              <Card className="border-indigo-500/30 bg-indigo-100/20">
                 <CardHeader
                   title="Recruiter Feedback / Notes"
                   subtitle="Notes left by the hiring team regarding your submission"
                 />
-                <p className="text-sm text-slate-200 bg-slate-900/80 p-3 rounded-lg border border-slate-800">
+                <p className="text-sm text-slate-800 bg-white/80 p-3 rounded-lg border border-slate-200">
                   {existingApplication.recruiter_notes}
                 </p>
               </Card>
@@ -330,8 +330,8 @@ export const JobDetailPage: React.FC = () => {
             {assessmentInfo && (
               <Card className="border-cyan-500/30 bg-gradient-to-b from-cyan-950/25 to-slate-900 shadow-lg shadow-cyan-950/10">
                 <div className="flex items-center justify-between mb-3">
-                  <div className="flex items-center gap-1.5 text-xs font-semibold text-cyan-300 uppercase tracking-wider">
-                    <Layers className="w-4 h-4 text-cyan-400" />
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-cyan-700 uppercase tracking-wider">
+                    <Layers className="w-4 h-4 text-cyan-700" />
                     <span>Technical Assessment</span>
                   </div>
                   {assessmentInfo.attempt?.status ? (
@@ -351,26 +351,26 @@ export const JobDetailPage: React.FC = () => {
                   )}
                 </div>
 
-                <h4 className="text-sm font-bold text-white mb-1.5">{assessmentInfo.title}</h4>
-                <p className="text-xs text-slate-400 mb-4 leading-relaxed">
+                <h4 className="text-sm font-bold text-slate-950 mb-1.5">{assessmentInfo.title}</h4>
+                <p className="text-xs text-slate-600 mb-4 leading-relaxed">
                   The hiring team has posted an AI-validated evaluation ({assessmentInfo.question_count} questions) including MCQs and coding challenges for this role.
                 </p>
 
-                <div className="grid grid-cols-2 gap-2 text-xs text-slate-300 pt-3 border-t border-slate-800/80 mb-4">
-                  <div className="bg-slate-950/60 p-2 rounded border border-slate-800">
+                <div className="grid grid-cols-2 gap-2 text-xs text-slate-700 pt-3 border-t border-slate-200/80 mb-4">
+                  <div className="bg-slate-50/60 p-2 rounded border border-slate-200">
                     <span className="text-[10px] text-slate-500 uppercase block">Duration</span>
-                    <span className="font-semibold text-slate-200">{assessmentInfo.duration_minutes} Mins</span>
+                    <span className="font-semibold text-slate-800">{assessmentInfo.duration_minutes} Mins</span>
                   </div>
-                  <div className="bg-slate-950/60 p-2 rounded border border-slate-800">
+                  <div className="bg-slate-50/60 p-2 rounded border border-slate-200">
                     <span className="text-[10px] text-slate-500 uppercase block">Passing Score</span>
-                    <span className="font-semibold text-slate-200">{assessmentInfo.passing_score}%</span>
+                    <span className="font-semibold text-slate-800">{assessmentInfo.passing_score}%</span>
                   </div>
                 </div>
 
                 {assessmentInfo.attempt?.score !== undefined && assessmentInfo.attempt?.score !== null && (
-                  <div className="mb-4 p-2.5 rounded bg-slate-950 border border-slate-800 flex items-center justify-between text-xs">
-                    <span className="text-slate-400">Your Grade:</span>
-                    <span className={`font-bold ${assessmentInfo.attempt.passed ? 'text-emerald-400' : 'text-amber-400'}`}>
+                  <div className="mb-4 p-2.5 rounded bg-slate-50 border border-slate-200 flex items-center justify-between text-xs">
+                    <span className="text-slate-600">Your Grade:</span>
+                    <span className={`font-bold ${assessmentInfo.attempt.passed ? 'text-emerald-700' : 'text-amber-700'}`}>
                       {Math.round(assessmentInfo.attempt.score)}%
                     </span>
                   </div>
@@ -392,15 +392,15 @@ export const JobDetailPage: React.FC = () => {
             )}
 
             <Card>
-              <h3 className="text-sm font-semibold text-white mb-3 flex items-center gap-1.5">
-                <Sparkles className="w-4 h-4 text-indigo-400" />
+              <h3 className="text-sm font-semibold text-slate-950 mb-3 flex items-center gap-1.5">
+                <Sparkles className="w-4 h-4 text-indigo-700" />
                 Required Competencies ({(job.required_skills || []).length})
               </h3>
               <div className="flex flex-wrap gap-1.5">
                 {(job.required_skills || []).map((skill, idx) => (
                   <span
                     key={idx}
-                    className="px-2.5 py-1 rounded-md text-xs font-medium bg-indigo-500/15 text-indigo-300 border border-indigo-500/30"
+                    className="px-2.5 py-1 rounded-md text-xs font-medium bg-indigo-500/15 text-indigo-700 border border-indigo-500/30"
                   >
                     {skill}
                   </span>
@@ -408,15 +408,15 @@ export const JobDetailPage: React.FC = () => {
               </div>
 
               {(job.preferred_skills || []).length > 0 && (
-                <div className="mt-5 pt-4 border-t border-slate-800">
-                  <h3 className="text-xs font-semibold text-slate-300 mb-2 uppercase tracking-wider">
+                <div className="mt-5 pt-4 border-t border-slate-200">
+                  <h3 className="text-xs font-semibold text-slate-700 mb-2 uppercase tracking-wider">
                     Preferred / Nice to Have ({(job.preferred_skills || []).length})
                   </h3>
                   <div className="flex flex-wrap gap-1.5">
                     {(job.preferred_skills || []).map((skill, idx) => (
                       <span
                         key={idx}
-                        className="px-2 py-0.5 rounded text-xs bg-slate-800 text-slate-300 border border-slate-700/60"
+                        className="px-2 py-0.5 rounded text-xs bg-slate-100 text-slate-700 border border-slate-300/60"
                       >
                         {skill}
                       </span>
@@ -428,8 +428,8 @@ export const JobDetailPage: React.FC = () => {
 
             {/* Preparation Helper */}
             <Card className="bg-gradient-to-br from-indigo-950/30 to-slate-900 border-indigo-500/20">
-              <h3 className="text-sm font-semibold text-indigo-200 mb-2">Practice for this Role</h3>
-              <p className="text-xs text-slate-300 leading-relaxed mb-4">
+              <h3 className="text-sm font-semibold text-indigo-700 mb-2">Practice for this Role</h3>
+              <p className="text-xs text-slate-700 leading-relaxed mb-4">
                 Test your skills with an AI mock interview tailored to this role's required skills and difficulty.
               </p>
               <Button
@@ -453,8 +453,8 @@ export const JobDetailPage: React.FC = () => {
         >
           <form onSubmit={handleApply} className="space-y-4">
             {resumes.length === 0 ? (
-              <div className="p-4 rounded-lg bg-amber-500/10 border border-amber-500/20 text-xs text-amber-300">
-                <AlertTriangle className="w-4 h-4 inline mr-1 text-amber-400" />
+              <div className="p-4 rounded-lg bg-amber-500/10 border border-amber-500/20 text-xs text-amber-700">
+                <AlertTriangle className="w-4 h-4 inline mr-1 text-amber-700" />
                 You haven't uploaded any resumes yet. Please upload a resume first before applying.
                 <div className="mt-3">
                   <Button
@@ -469,14 +469,14 @@ export const JobDetailPage: React.FC = () => {
             ) : (
               <>
                 <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1.5">
-                    Select Resume to Submit <span className="text-rose-400">*</span>
+                  <label className="block text-xs font-medium text-slate-700 mb-1.5">
+                    Select Resume to Submit <span className="text-rose-700">*</span>
                   </label>
                   <select
                     value={selectedResumeId}
                     onChange={(e) => setSelectedResumeId(Number(e.target.value))}
                     required
-                    className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-indigo-500"
+                    className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-800 focus:outline-none focus:border-indigo-500"
                   >
                     {resumes.map((r) => (
                       <option key={r.id} value={r.id}>
@@ -488,7 +488,7 @@ export const JobDetailPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                  <label className="block text-xs font-medium text-slate-700 mb-1.5">
                     Cover Note / Additional Remarks (Optional)
                   </label>
                   <textarea
@@ -496,7 +496,7 @@ export const JobDetailPage: React.FC = () => {
                     value={coverLetter}
                     onChange={(e) => setCoverLetter(e.target.value)}
                     placeholder="Briefly state why you're a great fit for this position..."
-                    className="w-full bg-slate-950 border border-slate-800 rounded-lg p-3 text-xs text-slate-200 focus:outline-none focus:border-indigo-500 placeholder:text-slate-500 resize-none"
+                    className="w-full bg-slate-50 border border-slate-200 rounded-lg p-3 text-xs text-slate-800 focus:outline-none focus:border-indigo-500 placeholder:text-slate-500 resize-none"
                   />
                 </div>
 

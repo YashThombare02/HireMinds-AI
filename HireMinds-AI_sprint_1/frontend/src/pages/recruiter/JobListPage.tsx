@@ -97,11 +97,11 @@ export const JobListPage: React.FC = () => {
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold text-white flex items-center gap-2.5">
-              <Briefcase className="w-6 h-6 text-indigo-400" />
+            <h1 className="text-2xl font-bold text-slate-950 flex items-center gap-2.5">
+              <Briefcase className="w-6 h-6 text-indigo-700" />
               Job Postings Management
             </h1>
-            <p className="text-sm text-slate-400 mt-1">
+            <p className="text-sm text-slate-600 mt-1">
               Create and oversee your open requisitions, view ATS candidate rankings, and update job criteria.
             </p>
           </div>
@@ -122,22 +122,22 @@ export const JobListPage: React.FC = () => {
         )}
 
         {/* Filter & Search Bar */}
-        <div className="bg-slate-900 border border-slate-800 rounded-xl p-4 flex flex-col sm:flex-row gap-3 items-center justify-between">
+        <div className="bg-white border border-slate-200 rounded-xl p-4 flex flex-col sm:flex-row gap-3 items-center justify-between">
           <div className="w-full sm:w-80">
             <Input
               placeholder="Search by title or location..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              leftIcon={<Search className="w-4 h-4 text-slate-400" />}
+              leftIcon={<Search className="w-4 h-4 text-slate-600" />}
             />
           </div>
 
           <div className="flex items-center gap-2 w-full sm:w-auto">
-            <span className="text-xs text-slate-400">Filter:</span>
+            <span className="text-xs text-slate-600">Filter:</span>
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value as any)}
-              className="bg-slate-950 border border-slate-800 rounded-lg px-3 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-indigo-500"
+              className="bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5 text-xs text-slate-800 focus:outline-none focus:border-indigo-500"
             >
               <option value="all">All Jobs ({jobs.length})</option>
               <option value="active">Active Only ({jobs.filter((j) => j.is_active).length})</option>
@@ -186,11 +186,11 @@ export const JobListPage: React.FC = () => {
             {filteredJobs.map((job) => (
               <Card
                 key={job.id}
-                className="hover:border-slate-700 transition-colors flex flex-col md:flex-row md:items-center justify-between gap-4"
+                className="hover:border-slate-300 transition-colors flex flex-col md:flex-row md:items-center justify-between gap-4"
               >
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
-                    <h3 className="text-base font-bold text-white hover:text-indigo-400 transition-colors">
+                    <h3 className="text-base font-bold text-slate-950 hover:text-indigo-700 transition-colors">
                       <Link to={`/recruiter/jobs/${job.id}/applicants`}>{job.title}</Link>
                     </h3>
                     <Badge variant={job.is_active ? 'success' : 'neutral'}>
@@ -199,8 +199,8 @@ export const JobListPage: React.FC = () => {
                     <Badge variant="cyan">{job.job_type}</Badge>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-3 text-xs text-slate-400">
-                    <span className="text-slate-300 font-medium">{job.company_name}</span>
+                  <div className="flex flex-wrap items-center gap-3 text-xs text-slate-600">
+                    <span className="text-slate-700 font-medium">{job.company_name}</span>
                     <span>•</span>
                     <span className="flex items-center gap-1">
                       <MapPin className="w-3 h-3 text-slate-500" />
@@ -220,13 +220,13 @@ export const JobListPage: React.FC = () => {
                     {job.required_skills.slice(0, 4).map((s, idx) => (
                       <span
                         key={idx}
-                        className="px-2 py-0.5 rounded text-[10px] bg-slate-800 text-slate-300 border border-slate-700"
+                        className="px-2 py-0.5 rounded text-[10px] bg-slate-100 text-slate-700 border border-slate-300"
                       >
                         {s}
                       </span>
                     ))}
                     {job.required_skills.length > 4 && (
-                      <span className="px-1.5 py-0.5 rounded text-[10px] bg-slate-900 text-slate-400">
+                      <span className="px-1.5 py-0.5 rounded text-[10px] bg-white text-slate-600">
                         +{job.required_skills.length - 4}
                       </span>
                     )}
@@ -234,7 +234,7 @@ export const JobListPage: React.FC = () => {
                 </div>
 
                 {/* Right side actions */}
-                <div className="flex items-center gap-2 shrink-0 pt-3 md:pt-0 border-t md:border-t-0 border-slate-800">
+                <div className="flex items-center gap-2 shrink-0 pt-3 md:pt-0 border-t md:border-t-0 border-slate-200">
                   <Button
                     variant="primary"
                     size="sm"
@@ -251,7 +251,7 @@ export const JobListPage: React.FC = () => {
                     title={job.is_active ? 'Close job' : 'Reactivate job'}
                   >
                     {job.is_active ? (
-                      <ToggleRight className="w-4 h-4 text-emerald-400" />
+                      <ToggleRight className="w-4 h-4 text-emerald-700" />
                     ) : (
                       <ToggleLeft className="w-4 h-4 text-slate-500" />
                     )}
@@ -263,14 +263,14 @@ export const JobListPage: React.FC = () => {
                     onClick={() => navigate(`/recruiter/jobs/${job.id}/edit`)}
                     title="Edit job"
                   >
-                    <Edit className="w-4 h-4 text-slate-300" />
+                    <Edit className="w-4 h-4 text-slate-700" />
                   </Button>
 
                   <Button
                     variant="ghost"
                     size="sm"
                     onClick={() => handleDeleteJob(job.id)}
-                    className="text-slate-400 hover:text-rose-400"
+                    className="text-slate-600 hover:text-rose-700"
                     title="Delete job"
                   >
                     <Trash2 className="w-4 h-4" />

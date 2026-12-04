@@ -3,9 +3,17 @@ import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { Button } from '../ui/Button';
 import { Badge } from '../ui/Badge';
-import { BrainCircuit, LogOut, Menu, X } from 'lucide-react';
+import { Bell, Briefcase, LogOut, Menu, UserRound, X } from 'lucide-react';
 import { getNavItems } from '../../nav';
 import { NotificationBell } from '../pipeline/NotificationBell';
+
+// These links begin a new group in the ordered navigation for their role.
+const sectionStarts = new Set([
+  '/candidate/resumes',
+  '/candidate/interviews',
+  '/recruiter/jobs',
+  '/recruiter/assessments',
+]);
 
 export const Navbar: React.FC = () => {
   const { user, isAuthenticated, isCandidate, isRecruiter, logout } = useAuth();
@@ -18,6 +26,15 @@ export const Navbar: React.FC = () => {
     navigate('/login');
   };
 
+  const ProfileIcon = isRecruiter ? Briefcase : UserRound;
+  const avatar = (
+    <span className={`grid size-9 shrink-0 place-items-center rounded-full ring-1 ring-inset ${
+      isRecruiter ? 'bg-cyan-50 text-cyan-800 ring-cyan-200' : 'bg-indigo-50 text-indigo-700 ring-indigo-200'
+    }`} aria-hidden="true">
+      <ProfileIcon size={17} />
+    </span>
+  );
+
   const isActive = (path: string) => location.pathname === path;
 
   // Links come from src/nav/*, one file per lane, so lanes never edit this file.
@@ -25,20 +42,24 @@ export const Navbar: React.FC = () => {
   const recruiterItems = isRecruiter ? getNavItems('recruiter') : [];
 
   const renderDesktopLinks = (items: ReturnType<typeof getNavItems>) =>
-    items.map(({ to, label, icon: Icon }) => (
-      <Link
-        key={to}
-        to={to}
-        className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
-          isActive(to)
-            ? 'bg-indigo-600/10 text-indigo-400 border border-indigo-500/20'
-            : 'text-slate-300 hover:text-white hover:bg-slate-900'
-        }`}
-      >
-        <span className="flex items-center gap-1.5">
-          <Icon className="w-3.5 h-3.5" /> {label}
-        </span>
-      </Link>
+    items.filter(({ to }) => to !== '/settings/notifications').map(({ to, label, icon: Icon }) => (
+      <React.Fragment key={to}>
+        {sectionStarts.has(to) && (
+          <span aria-hidden="true" className="mx-1 h-5 w-px shrink-0 bg-slate-400/60" />
+        )}
+        <Link
+          to={to}
+          className={`px-2 py-2 whitespace-nowrap rounded-lg text-sm font-medium transition-colors ${
+            isActive(to)
+              ? 'bg-indigo-600/10 text-indigo-700 border border-indigo-500/20'
+              : 'text-slate-700 hover:text-slate-950 hover:bg-slate-100'
+          }`}
+        >
+          <span className="flex items-center gap-1.5">
+            <Icon className="w-3.5 h-3.5" /> {label}
+          </span>
+        </Link>
+      </React.Fragment>
     ));
 
   const renderMobileLinks = (items: ReturnType<typeof getNavItems>) =>
@@ -49,29 +70,25 @@ export const Navbar: React.FC = () => {
           key={to}
           to={to}
           onClick={() => setMobileMenuOpen(false)}
-          className="block px-3 py-2 text-xs font-medium text-slate-300 hover:text-white rounded-lg hover:bg-slate-900"
+          className={`block px-3 py-2 text-xs font-medium text-slate-700 hover:text-slate-950 hover:bg-slate-100 ${sectionStarts.has(to) ? 'mt-2 border-t border-slate-300/70 pt-3' : 'rounded-lg'}`}
         >
           {label}
         </Link>
       ));
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-slate-800 bg-slate-950/85 backdrop-blur-md">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+    <header className="sticky top-3 z-40 mx-auto mt-3 w-[calc(100%_-_1.5rem)] max-w-7xl rounded-full navbar-glass sm:top-4 sm:mt-4 sm:w-[calc(100%_-_2rem)]">
+      <div className="flex min-h-16 items-center justify-between gap-3 px-4 sm:px-6">
         {/* Brand */}
-        <Link to="/" className="flex items-center gap-2.5 group">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center text-white shadow-lg shadow-indigo-500/20 group-hover:scale-105 transition-transform">
-            <BrainCircuit className="w-5 h-5" />
-          </div>
-          <div>
-            <span className="font-bold text-base tracking-tight text-white flex items-center gap-1.5">
-              HireMinds <span className="text-indigo-400 font-extrabold text-xs uppercase px-1.5 py-0.5 rounded bg-indigo-500/10 border border-indigo-500/20">AI</span>
-            </span>
-          </div>
+        <Link to="/" className="flex items-center gap-2.5 shrink-0 xl:border-r xl:border-slate-400/60 xl:pr-4">
+          <img src="/favicon.svg" alt="" className="size-9 shrink-0" width="36" height="36" />
+          <span className="whitespace-nowrap text-base font-semibold tracking-tight text-slate-950">
+            HireMinds <span className="text-indigo-700">AI</span>
+          </span>
         </Link>
 
         {/* Desktop Navigation Links */}
-        <nav className="hidden md:flex items-center gap-1">
+        <nav className="hidden xl:flex flex-nowrap justify-center items-center gap-1" aria-label="Main navigation">
           {isAuthenticated ? (
             <>
               {isCandidate && <>{renderDesktopLinks(candidateItems)}</>}
@@ -81,7 +98,7 @@ export const Navbar: React.FC = () => {
             <>
               <Link
                 to="/jobs"
-                className="px-3 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-900 transition-colors"
+                className="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-slate-950 hover:bg-slate-100 transition-colors"
               >
                 Browse Jobs
               </Link>
@@ -90,26 +107,24 @@ export const Navbar: React.FC = () => {
         </nav>
 
         {/* User profile / Auth buttons */}
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden xl:flex shrink-0 items-center gap-2">
           {isAuthenticated && user ? (
-            <div className="flex items-center gap-3 pl-3 border-l border-slate-800">
+            <div className="flex items-center gap-2.5 pl-4 border-l border-slate-400/60">
               <NotificationBell />
-              <div className="text-right">
-                <div className="text-xs font-medium text-slate-200">{user.full_name}</div>
-                <div className="flex items-center justify-end gap-1 mt-0.5">
-                  <Badge
-                    size="sm"
-                    variant={isCandidate ? 'purple' : isRecruiter ? 'cyan' : 'warning'}
-                  >
-                    {user.role}
-                  </Badge>
+              <div className="flex items-center gap-2">
+                {avatar}
+                <div className="min-w-0">
+                  <div className="max-w-24 truncate text-sm font-semibold text-slate-900" title={user.full_name}>
+                    {user.full_name}
+                  </div>
+                  <div className="capitalize text-xs text-slate-600">{user.role}</div>
                 </div>
               </div>
               <Button
                 variant="ghost"
                 size="sm"
                 onClick={handleLogout}
-                className="text-slate-400 hover:text-rose-400"
+                className="text-slate-600 hover:text-rose-700"
                 title="Log out"
               >
                 <LogOut className="w-4 h-4" />
@@ -128,10 +143,13 @@ export const Navbar: React.FC = () => {
         </div>
 
         {/* Mobile menu trigger */}
-        <div className="md:hidden flex items-center">
+        <div className="xl:hidden flex items-center">
           <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="text-slate-400 hover:text-white p-2 rounded-lg hover:bg-slate-900"
+            onClick={() => setMobileMenuOpen((open) => !open)}
+            aria-expanded={mobileMenuOpen}
+            aria-controls={mobileMenuOpen ? 'mobile-navigation' : undefined}
+            aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+            className="text-slate-600 hover:text-slate-950 p-2 rounded-lg hover:bg-slate-100"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -140,13 +158,19 @@ export const Navbar: React.FC = () => {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-b border-slate-800 bg-slate-950 px-4 py-4 space-y-3">
+        <div
+          id="mobile-navigation"
+          className="absolute inset-x-0 top-full mt-2 max-h-[calc(100dvh_-_6rem)] space-y-3 overflow-y-auto rounded-3xl border border-slate-200 bg-white px-4 py-4 shadow-lg xl:hidden"
+        >
           {isAuthenticated && user ? (
             <>
-              <div className="flex items-center justify-between pb-3 border-b border-slate-800">
-                <div>
-                  <p className="text-sm font-semibold text-white">{user.full_name}</p>
-                  <p className="text-xs text-slate-400">{user.email}</p>
+              <div className="flex items-center justify-between pb-3 border-b border-slate-200">
+                <div className="flex min-w-0 items-center gap-2">
+                  {avatar}
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-semibold text-slate-950">{user.full_name}</p>
+                    <p className="truncate text-xs text-slate-600">{user.email}</p>
+                  </div>
                 </div>
                 <Badge variant={isCandidate ? 'purple' : isRecruiter ? 'cyan' : 'warning'}>
                   {user.role}
@@ -156,6 +180,15 @@ export const Navbar: React.FC = () => {
               {isCandidate && <div className="space-y-1">{renderMobileLinks(candidateItems)}</div>}
 
               {isRecruiter && <div className="space-y-1">{renderMobileLinks(recruiterItems)}</div>}
+
+              <Link
+                to="/settings/notifications"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-slate-700 hover:bg-slate-100"
+              >
+                <Bell size={16} aria-hidden="true" />
+                Notification settings
+              </Link>
 
               <Button
                 variant="danger"
@@ -174,7 +207,7 @@ export const Navbar: React.FC = () => {
               <Link
                 to="/jobs"
                 onClick={() => setMobileMenuOpen(false)}
-                className="block px-3 py-2 text-xs font-medium text-slate-300 hover:text-white rounded-lg hover:bg-slate-900 border border-slate-800 text-center"
+                className="block px-3 py-2 text-xs font-medium text-slate-700 hover:text-slate-950 rounded-lg hover:bg-slate-100 border border-slate-200 text-center"
               >
                 Browse All Open Jobs
               </Link>

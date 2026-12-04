@@ -47,10 +47,10 @@ export const PipelineSettingsForm: React.FC<Props> = ({ values, errors, onChange
         role="switch"
         checked={values.pipeline_enabled}
         onChange={(e) => onChange({ ...values, pipeline_enabled: e.target.checked })}
-        className="mt-0.5 rounded bg-slate-950 border-slate-800 text-indigo-600 focus:ring-indigo-500 w-4 h-4"
+        className="mt-0.5 rounded bg-slate-50 border-slate-200 text-indigo-600 focus:ring-indigo-500 w-4 h-4"
       />
       <span>
-        <span className="block text-xs text-slate-200 font-medium">Automated hiring pipeline</span>
+        <span className="block text-xs text-slate-800 font-medium">Automated hiring pipeline</span>
         <span className="block text-[11px] text-slate-500">
           On: applicants are screened, tested and interviewed automatically. Off: you move candidates between
           stages by hand.
