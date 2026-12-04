@@ -11,3 +11,5 @@ Non-negotiable summary:
 5. Run the checks in Section 5 of the playbook before every pull request, and report what you actually ran and saw.
 6. Never commit secrets, `.env`, `venv/` or `node_modules/`. Never force-push or reset shared branches.
 7. If something is unclear or needs a change in another lane's file, stop and ask your human.
+
+Paste-ready, step-by-step prompts for each person live in `TEAM_PROMPTS.md`. Follow it in order.
