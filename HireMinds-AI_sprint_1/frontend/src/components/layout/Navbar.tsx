@@ -3,22 +3,11 @@ import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { Button } from '../ui/Button';
 import { Badge } from '../ui/Badge';
-import {
-  BrainCircuit,
-  LogOut,
-  Menu,
-  X,
-  FileText,
-  Briefcase,
-  Layers,
-  Sparkles,
-  LayoutDashboard,
-  ShieldCheck,
-  Search,
-} from 'lucide-react';
+import { BrainCircuit, LogOut, Menu, X } from 'lucide-react';
+import { getNavItems } from '../../nav';
 
 export const Navbar: React.FC = () => {
-  const { user, isAuthenticated, isCandidate, isRecruiter, isAdmin, logout } = useAuth();
+  const { user, isAuthenticated, isCandidate, isRecruiter, logout } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -29,6 +18,41 @@ export const Navbar: React.FC = () => {
   };
 
   const isActive = (path: string) => location.pathname === path;
+
+  // Links come from src/nav/*, one file per lane, so lanes never edit this file.
+  const candidateItems = isCandidate ? getNavItems('candidate') : [];
+  const recruiterItems = isRecruiter ? getNavItems('recruiter') : [];
+
+  const renderDesktopLinks = (items: ReturnType<typeof getNavItems>) =>
+    items.map(({ to, label, icon: Icon }) => (
+      <Link
+        key={to}
+        to={to}
+        className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+          isActive(to)
+            ? 'bg-indigo-600/10 text-indigo-400 border border-indigo-500/20'
+            : 'text-slate-300 hover:text-white hover:bg-slate-900'
+        }`}
+      >
+        <span className="flex items-center gap-1.5">
+          <Icon className="w-3.5 h-3.5" /> {label}
+        </span>
+      </Link>
+    ));
+
+  const renderMobileLinks = (items: ReturnType<typeof getNavItems>) =>
+    items
+      .filter((item) => item.mobile !== false)
+      .map(({ to, label }) => (
+        <Link
+          key={to}
+          to={to}
+          onClick={() => setMobileMenuOpen(false)}
+          className="block px-3 py-2 text-xs font-medium text-slate-300 hover:text-white rounded-lg hover:bg-slate-900"
+        >
+          {label}
+        </Link>
+      ));
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-slate-800 bg-slate-950/85 backdrop-blur-md">
@@ -49,123 +73,8 @@ export const Navbar: React.FC = () => {
         <nav className="hidden md:flex items-center gap-1">
           {isAuthenticated ? (
             <>
-              {isCandidate && (
-                <>
-                  <Link
-                    to="/candidate/dashboard"
-                    className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
-                      isActive('/candidate/dashboard')
-                        ? 'bg-indigo-600/10 text-indigo-400 border border-indigo-500/20'
-                        : 'text-slate-300 hover:text-white hover:bg-slate-900'
-                    }`}
-                  >
-                    <span className="flex items-center gap-1.5">
-                      <LayoutDashboard className="w-3.5 h-3.5" /> Dashboard
-                    </span>
-                  </Link>
-                  <Link
-                    to="/candidate/resumes"
-                    className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
-                      isActive('/candidate/resumes')
-                        ? 'bg-indigo-600/10 text-indigo-400 border border-indigo-500/20'
-                        : 'text-slate-300 hover:text-white hover:bg-slate-900'
-                    }`}
-                  >
-                    <span className="flex items-center gap-1.5">
-                      <FileText className="w-3.5 h-3.5" /> My Resumes
-                    </span>
-                  </Link>
-                  <Link
-                    to="/candidate/jobs"
-                    className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
-                      isActive('/candidate/jobs')
-                        ? 'bg-indigo-600/10 text-indigo-400 border border-indigo-500/20'
-                        : 'text-slate-300 hover:text-white hover:bg-slate-900'
-                    }`}
-                  >
-                    <span className="flex items-center gap-1.5">
-                      <Briefcase className="w-3.5 h-3.5" /> Browse Jobs
-                    </span>
-                  </Link>
-                  <Link
-                    to="/candidate/interviews"
-                    className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
-                      isActive('/candidate/interviews')
-                        ? 'bg-indigo-600/10 text-indigo-400 border border-indigo-500/20'
-                        : 'text-slate-300 hover:text-white hover:bg-slate-900'
-                    }`}
-                  >
-                    <span className="flex items-center gap-1.5">
-                      <Sparkles className="w-3.5 h-3.5" /> Mock Interviews
-                    </span>
-                  </Link>
-                  <Link
-                    to="/candidate/assessments"
-                    className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
-                      isActive('/candidate/assessments')
-                        ? 'bg-indigo-600/10 text-indigo-400 border border-indigo-500/20'
-                        : 'text-slate-300 hover:text-white hover:bg-slate-900'
-                    }`}
-                  >
-                    <span className="flex items-center gap-1.5">
-                      <Layers className="w-3.5 h-3.5" /> Assessments
-                    </span>
-                  </Link>
-                </>
-              )}
-
-              {isRecruiter && (
-                <>
-                  <Link
-                    to="/recruiter/dashboard"
-                    className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
-                      isActive('/recruiter/dashboard')
-                        ? 'bg-indigo-600/10 text-indigo-400 border border-indigo-500/20'
-                        : 'text-slate-300 hover:text-white hover:bg-slate-900'
-                    }`}
-                  >
-                    <span className="flex items-center gap-1.5">
-                      <LayoutDashboard className="w-3.5 h-3.5" /> Dashboard
-                    </span>
-                  </Link>
-                  <Link
-                    to="/recruiter/jobs"
-                    className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
-                      isActive('/recruiter/jobs')
-                        ? 'bg-indigo-600/10 text-indigo-400 border border-indigo-500/20'
-                        : 'text-slate-300 hover:text-white hover:bg-slate-900'
-                    }`}
-                  >
-                    <span className="flex items-center gap-1.5">
-                      <Briefcase className="w-3.5 h-3.5" /> Job Postings
-                    </span>
-                  </Link>
-                  <Link
-                    to="/recruiter/assessments"
-                    className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
-                      isActive('/recruiter/assessments')
-                        ? 'bg-indigo-600/10 text-indigo-400 border border-indigo-500/20'
-                        : 'text-slate-300 hover:text-white hover:bg-slate-900'
-                    }`}
-                  >
-                    <span className="flex items-center gap-1.5">
-                      <Layers className="w-3.5 h-3.5" /> Assessments
-                    </span>
-                  </Link>
-                  <Link
-                    to="/jobs"
-                    className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
-                      isActive('/jobs')
-                        ? 'bg-indigo-600/10 text-indigo-400 border border-indigo-500/20'
-                        : 'text-slate-300 hover:text-white hover:bg-slate-900'
-                    }`}
-                  >
-                    <span className="flex items-center gap-1.5">
-                      <Search className="w-3.5 h-3.5" /> Explore Jobs
-                    </span>
-                  </Link>
-                </>
-              )}
+              {isCandidate && <>{renderDesktopLinks(candidateItems)}</>}
+              {isRecruiter && <>{renderDesktopLinks(recruiterItems)}</>}
             </>
           ) : (
             <>
@@ -242,71 +151,9 @@ export const Navbar: React.FC = () => {
                 </Badge>
               </div>
 
-              {isCandidate && (
-                <div className="space-y-1">
-                  <Link
-                    to="/candidate/dashboard"
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="block px-3 py-2 text-xs font-medium text-slate-300 hover:text-white rounded-lg hover:bg-slate-900"
-                  >
-                    Dashboard
-                  </Link>
-                  <Link
-                    to="/candidate/resumes"
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="block px-3 py-2 text-xs font-medium text-slate-300 hover:text-white rounded-lg hover:bg-slate-900"
-                  >
-                    My Resumes
-                  </Link>
-                  <Link
-                    to="/candidate/jobs"
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="block px-3 py-2 text-xs font-medium text-slate-300 hover:text-white rounded-lg hover:bg-slate-900"
-                  >
-                    Browse Jobs
-                  </Link>
-                  <Link
-                    to="/candidate/interviews"
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="block px-3 py-2 text-xs font-medium text-slate-300 hover:text-white rounded-lg hover:bg-slate-900"
-                  >
-                    Mock Interviews
-                  </Link>
-                  <Link
-                    to="/candidate/assessments"
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="block px-3 py-2 text-xs font-medium text-slate-300 hover:text-white rounded-lg hover:bg-slate-900"
-                  >
-                    Assessments
-                  </Link>
-                </div>
-              )}
+              {isCandidate && <div className="space-y-1">{renderMobileLinks(candidateItems)}</div>}
 
-              {isRecruiter && (
-                <div className="space-y-1">
-                  <Link
-                    to="/recruiter/dashboard"
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="block px-3 py-2 text-xs font-medium text-slate-300 hover:text-white rounded-lg hover:bg-slate-900"
-                  >
-                    Dashboard
-                  </Link>
-                  <Link
-                    to="/recruiter/jobs"
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="block px-3 py-2 text-xs font-medium text-slate-300 hover:text-white rounded-lg hover:bg-slate-900"
-                  >
-                    Job Postings
-                  </Link>
-                  <Link
-                    to="/recruiter/assessments"
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="block px-3 py-2 text-xs font-medium text-slate-300 hover:text-white rounded-lg hover:bg-slate-900"
-                  >
-                    Assessments
-                  </Link>
-                </div>
-              )}
+              {isRecruiter && <div className="space-y-1">{renderMobileLinks(recruiterItems)}</div>}
 
               <Button
                 variant="danger"
