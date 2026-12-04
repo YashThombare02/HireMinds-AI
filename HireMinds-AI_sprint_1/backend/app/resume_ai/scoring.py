@@ -82,6 +82,8 @@ for _i, _fam in enumerate(FAMILIES):
     for _name in _fam:
         _FAMILY_OF.setdefault(_name, []).append(_i)
 FAMILY_CREDIT = 0.45
+# A skill that only appears in a skills list, with no job or project using it, is the cheapest claim to make.
+LISTED_CREDIT = 0.7
 
 _SENIORITY = {"senior", "sr", "junior", "jr", "lead", "principal", "staff", "associate", "intern", "trainee", "head", "chief", "i", "ii", "iii",
               "iv", "contract", "freelance", "the", "and", "of", "at", "for", "in", "a", "an", "internship", "summer", "graduate", "entry", "level"}
@@ -189,7 +191,7 @@ def _usage_factor(rec: Dict[str, Any]) -> Tuple[float, str]:
     if rec.get("months", 0) > 0 or sections & {"experience", "projects"}:
         factor, how = 1.0, "used in work or projects"
     elif "skills" in sections:
-        factor, how = 0.9, "listed in skills"
+        factor, how = LISTED_CREDIT, "listed in skills (no work or project evidence)"
     else:
         factor, how = 0.7, "mentioned in passing"
     if rec.get("tier") == "concept" and "skills" not in sections:

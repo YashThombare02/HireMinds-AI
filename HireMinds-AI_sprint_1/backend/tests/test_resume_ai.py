@@ -127,3 +127,11 @@ def test_ranking_quality_floor_on_labelled_pairs():
     rows = run(use_semantic=False, today=None)
     m = metrics(rows, lambda r: r["ats"])
     assert m["spearman"] >= 0.70 and m["ndcg10"] >= 0.97 and m["top3_hit"] == 1.0
+
+
+def test_keyword_stuffed_resume_scores_well_below_genuine():
+    stuffed = ("MALLORY STUFF\nm@x.com\n\nSKILLS\nPython, FastAPI, PostgreSQL, Docker, Redis, Kubernetes, Java, React, Node.js, MongoDB\n\n"
+               "EXPERIENCE\nSales Associate, Corner Store Ltd (Jan 2023 - Present)\n- Handled the till and stock.\n")
+    genuine = scoring.score(parse(RESUME, TODAY), job(), resume_text=RESUME, use_semantic=False)["ats_score"]
+    fake = scoring.score(parse(stuffed, TODAY), job(), resume_text=stuffed, use_semantic=False)["ats_score"]
+    assert genuine - fake >= 25
