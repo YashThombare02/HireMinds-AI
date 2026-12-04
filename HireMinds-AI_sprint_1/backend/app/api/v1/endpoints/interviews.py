@@ -11,6 +11,7 @@ GET  /interviews/{session_id}/current-question    Gets current unanswered questi
 POST /interviews/{session_id}/questions/{question_id}/answer  Candidate submits an answer
 POST /interviews/{session_id}/complete            Candidate finalizes session
 GET  /interviews/{session_id}/evaluation          Retrieves session evaluation report
+GET  /interviews/{session_id}/report              Transcript + per-criterion rubric report
 
 Security & Authorization
 ------------------------
@@ -22,7 +23,7 @@ Security & Authorization
 from __future__ import annotations
 
 import logging
-from typing import List, Optional
+from typing import Any, Dict, List, Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
 from sqlalchemy.orm import Session
@@ -362,3 +363,23 @@ def get_interview_evaluation(
         )
 
     return InterviewEvaluationResponse.model_validate(session.evaluation)
+
+
+@router.get(
+    "/{session_id}/report",
+    response_model=Dict[str, Any],
+    summary="Get the interview transcript and rubric report",
+    description=(
+        "Transcript with each answer's rubric in the fixed order correctness, relevance, "
+        "clarity, reasoning (score + written justification), plus the session summary. "
+        "needs_review is true when the result was not allowed to move the application."
+    ),
+)
+def get_interview_report(
+    session_id: int,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    session = _get_session_or_404(db, session_id)
+    _assert_can_view_session(session, current_user)
+    return official_interview_service.build_report(session)

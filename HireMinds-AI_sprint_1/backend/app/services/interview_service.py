@@ -560,13 +560,20 @@ def submit_interview_answer(
     client = llm_client or get_llm_client()
     job = session.job
 
-    # 1. Evaluate answer using rubric
-    eval_result = evaluate_answer_with_rubric(
-        question=question,
-        answer_text=answer_text,
-        job=job,
-        llm_client=client,
-    )
+    official = session.application_id is not None
+    if official:
+        from app.services import official_interview_service
+
+    # 1. Evaluate answer using rubric (official: justified rubric, falls back instead of failing)
+    if official:
+        eval_result = official_interview_service.evaluate_answer(question, answer_text, job, client)
+    else:
+        eval_result = evaluate_answer_with_rubric(
+            question=question,
+            answer_text=answer_text,
+            job=job,
+            llm_client=client,
+        )
 
     answer = InterviewAnswer(
         session_id=session.id,
@@ -602,13 +609,18 @@ def submit_interview_answer(
         follow_ups_so_far = sum(1 for q in session.questions if q.is_follow_up)
         can_follow_up = follow_ups_so_far < session.max_follow_ups
 
-        next_q_data = generate_next_or_follow_up_question(
-            session=session,
-            previous_question=question,
-            previous_answer_text=answer_text,
-            can_follow_up=can_follow_up,
-            llm_client=client,
-        )
+        if official:
+            next_q_data = official_interview_service.next_question(
+                session, question, answer_text, can_follow_up, client
+            )
+        else:
+            next_q_data = generate_next_or_follow_up_question(
+                session=session,
+                previous_question=question,
+                previous_answer_text=answer_text,
+                can_follow_up=can_follow_up,
+                llm_client=client,
+            )
 
         next_question = InterviewQuestion(
             session_id=session.id,
@@ -641,6 +653,22 @@ def submit_interview_answer(
 
 
 def finalize_interview_session(
+    db: Session,
+    session: InterviewSession,
+    llm_client: Optional[BaseLLMClient] = None,
+) -> Optional[InterviewEvaluation]:
+    """
+    Finalize a session. Official sessions (``application_id`` set) also report to the
+    pipeline and never raise for a system fault; practice sessions are unchanged.
+    """
+    if session.application_id is not None:
+        from app.services import official_interview_service  # lazy: it imports this module
+
+        return official_interview_service.finalize_official(db, session, llm_client)
+    return _finalize_core(db, session, llm_client)
+
+
+def _finalize_core(
     db: Session,
     session: InterviewSession,
     llm_client: Optional[BaseLLMClient] = None,
