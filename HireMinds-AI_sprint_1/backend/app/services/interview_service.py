@@ -429,6 +429,8 @@ def start_or_resume_interview_session(
             InterviewSession.candidate_id == candidate.id,
             InterviewSession.job_id == request.job_id,
             InterviewSession.status == InterviewStatus.IN_PROGRESS,
+            # Practice only: an official session is resumed through /official/start.
+            InterviewSession.application_id.is_(None),
         )
         .first()
     )

@@ -68,6 +68,13 @@ class InterviewSession(Base):
         comment="Application this official interview belongs to; null for practice",
     )
 
+    # Time box for an official interview; null for practice (no limit).
+    deadline_at: Mapped[Optional[datetime]] = mapped_column(
+        DateTime(timezone=True),
+        nullable=True,
+        comment="When the official interview stops accepting answers",
+    )
+
     status: Mapped[InterviewStatus] = mapped_column(
         Enum(
             InterviewStatus,

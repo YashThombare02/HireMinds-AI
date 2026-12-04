@@ -153,6 +153,12 @@ class Settings(BaseSettings):
     # (application status assessment_pending). Set false to require the invite
     # for every assessment.
     ASSESSMENT_LEGACY_OPEN_ACCESS: bool = True
+    # Official (recruiter-gated) interview: total time box, how many main
+    # questions, and the extra seconds after the deadline during which an answer
+    # that was already in flight is still accepted.
+    OFFICIAL_INTERVIEW_DURATION_MINUTES: int = 45
+    OFFICIAL_INTERVIEW_QUESTION_COUNT: int = 5
+    OFFICIAL_INTERVIEW_GRACE_SECONDS: int = 30
     # ---- end lane L settings ----
 
     # ---- lane Y settings ----

@@ -138,6 +138,8 @@ class InterviewSessionResponse(BaseModel):
     job_id: int
     candidate_id: int
     resume_id: Optional[int] = None
+    application_id: Optional[int] = None
+    deadline_at: Optional[datetime] = None
     status: InterviewStatus
     title: str
     description: Optional[str] = None
@@ -158,6 +160,12 @@ class InterviewSessionResponse(BaseModel):
     current_question: Optional[InterviewQuestionPublic] = None
 
     model_config = ConfigDict(from_attributes=True)
+
+
+class OfficialInterviewStartRequest(BaseModel):
+    """Start (or resume) the official interview for an application in interview_pending."""
+
+    application_id: int = Field(..., gt=0)
 
 
 class InterviewSessionListResponse(BaseModel):
